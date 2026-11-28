@@ -38,6 +38,8 @@ DAYS, EXCHANGES, DAY_BUDGET, TEST = E("DAYS", 30), E("EXCHANGES", 24), E("DAY_BU
 HORIZON = E("HORIZON", 3.0)     # days: how fast hunger rises after a Numa (aidos/hunger.py's saturating form)
 NEED = E("NEED", 3)             # a thing is fed when its Numa less its Mima reach this, and it is not hungry
 FRESH = E("FRESH", 5)           # a wording not heard for this many days asks again whether it stayed
+COURT = E("COURT", 0)           # read at birth only: 1 = the fourth organ on the body sense and the sense of change from birth on
+SHARPEN = E("SHARPEN", 0)       # 1 = on a day she was corrected on a thing she has, her ear sees one reading one step sharper (rule 17)
 HUNGRY = 0.5                    # hunger above this = hungry (about two days without a Numa at HORIZON=3)
 LOG, TALK = f"{vb.HOME}/birth_log.pt", f"{vb.HOME}/birth_exchanges.jsonl"
 UNKNOWN, SILENT = "(I do not know that yet.)", "(says nothing)"
@@ -48,8 +50,9 @@ def material(name: str):
     """What the matron has to say at this stage (written by the matron in s066, read by the
     reflex then): six things about herself in 24 wordings each, 6 more wordings held back for
     the gate; and things she is not taught, to which the right reply is "I do not know"."""
-    rows = [json.loads(l) for l in open(f"{vb.OUT}/self_wordings.jsonl")]
-    keys = torch.load(f"{vb.OUT}/self_keys.pt", weights_only=False)
+    m = os.environ.get("MATERIAL", "")                          # "" = the s066 wordings; "_rich" = with the s073 further wordings
+    rows = [json.loads(l) for l in open(f"{vb.OUT}/self_wordings{m}.jsonl")]
+    keys = torch.load(f"{vb.OUT}/self_keys{m}.pt", weights_only=False)
     S = vb.language_sense()(torch.stack([keys[r["text"]] for r in rows]))
     U = len(ORDER)
     lab, held, k = [], [], 0
@@ -57,7 +60,9 @@ def material(name: str):
         if r["kind"] in ("train", "test"):
             lab.append(ORDER.index(r["fact"])); held.append(r["kind"] == "test")
         else:                                               # near / other: every third is held back for the gate
-            lab.append(U); held.append(k % 3 == 2); k += 1
+            lab.append(U)
+            if r.get("extra"): held.append(False)             # a further wording: never held back, so the gate's wordings stay the same
+            else: held.append(k % 3 == 2); k += 1
     answers = {ORDER.index(r["fact"]): (name if r["fact"] == "name" else r["answer"]) for r in rows if r["kind"] == "train"}
     answers[U] = UNKNOWN
     return [r["text"] for r in rows], S, torch.tensor(lab), torch.tensor(held), answers
@@ -114,6 +119,11 @@ def live(ambient):
                        "ledger": {f: {"numa": 0, "mima": 0, "last": None, "right": False} for f in range(U)}}
         log = {"X": [], "hidden": [], "text": [], "action": [], "said": [], "classes": [], "secs": [], "ledger": []}
         print(f"[born: she is {ex['day']} days old; her name is {ex['name']}]", flush=True)
+        if COURT:
+            from trioron.organs import FourthOrgan
+            on = [k for k in body.organs() if k != "ear" and getattr(body.organs()[k].mixed, "court", None) is None]
+            for k in on: body.organs()[k].mixed.court = FourthOrgan()
+            print(f"[the fourth organ is switched on in {on}]", flush=True)
     else:
         log = torch.load(LOG, weights_only=False)
     st = ex["birth"]
@@ -145,6 +155,9 @@ def live(ambient):
                     out.write(json.dumps({"day": st["day"] + 1, "moment": int(m), "matron": texts[i], "she": answers.get(r, SILENT),
                                           "right": bool(ok), "matron_replies": answers[want], "fresh": bool(fresh)}, ensure_ascii=False) + "\n")
                 body.live(X[s:s + vb.WINDOW], labels=labels[s:s + vb.WINDOW])     # ... then lives what the matron replied
+        if SHARPEN and body.blur is not None and any(said[m] != int(lab[i]) for m, i in zip(at, today) if int(lab[i]) < U):
+            P = body.part("ear", X); j = body.blur["ear"].sharpen(P[P.abs().sum(1) > 0], body.mature["ear"]["sittings"])
+            if j is not None: st.setdefault("sharpened", []).append((st["day"], int(j)))
         ex["day"] += 1; st["day"] += 1
         for key, v in (("X", X), ("hidden", Hd), ("text", T), ("action", A), ("said", said)): log[key].append(v)
         log["classes"].append(dict(body.classes)); log["secs"].append(time.time() - t0); log["ledger"].append(copy.deepcopy(st["ledger"]))
@@ -152,7 +165,7 @@ def live(ambient):
         net = {ORDER[f]: st["ledger"][f]["numa"] - st["ledger"][f]["mima"] for f in st["open"]}
         hung = max(st["open"], key=lambda f: hunger(st, f))
         print(f"  day {st['day']:3}: right before told {right:2} of {n_ex}; has {[ORDER[f] for f in st['open']]}; net (Numa - Mima) {net}; "
-              f"hungriest {ORDER[hung]} {hunger(st, hung):.2f}; classes {body.classes}, {log['secs'][-1]:.1f} s", flush=True)
+              f"hungriest {ORDER[hung]} {hunger(st, hung):.2f}; classes {body.classes}{', ear sharpened ' + str(len(st.get('sharpened', []))) if SHARPEN else ''}, {log['secs'][-1]:.1f} s", flush=True)
         if log["secs"][-1] > DAY_BUDGET:
             raise SystemExit(f"ALARM: day {st['day']} took {log['secs'][-1]:.1f} s, over the budget of {DAY_BUDGET:.0f} s; stopped, state kept")
 

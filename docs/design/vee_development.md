@@ -1826,3 +1826,40 @@ speaking; she herself hears nothing of them. Stage 4a closes that:
 4. Gate (proposal): kept answers on unheard wordings against a class mean; the six self
    facts still held; untaught still refused; nothing lost of stage 3 and the fetal rows.
 5. Before any of it: stage 3's gate must pass on her, which it does not on her copy.
+
+### 16.8 Diagnosis on copies (s073, Rocky: "Lets do your suggestion"); all from her fetal day-70 body, one copy and one seed each
+
+Read-only, on the first birth copy: her ear sees 62 of 64 language readings in two steps; the
+class mean given what she sees scores .86 on unheard wordings, not .92; the 164 taught
+wordings sit in 28 ear classes, several holding two or three facts; each wording had been
+heard 3 (memory) to 10 (name) times. The body sense was already accelerating before birth.
+
+| copy (`copies/xofie70_birth_*`) | stopped | unheard (control) | name | untaught (control) | memory full | body-sense classes |
+|---|---|---|---|---|---|---|
+| as built (`xofie70_birth`) | guard, day 43 | .72 (.92) | .83 | .50 (.40) | .90 | 7,897 |
+| `sharp`: `SHARPEN=1` | guard, day 42 | .78 (.92) | .83 | .20 (.40) | .89 | 8,062 |
+| `court`: `SHARPEN=1 COURT=1` | by Chloe, day 24 | .75 of 24 (.96) | 1.00 | .50 (.70) | .93 | 2,067 |
+| `rich`: `MATERIAL=_rich` | guard, day 37 | .81 (.92) | .83 | .30 (.30) | .86 | 7,574 |
+| `gated`: `MATERIAL=_rich COURT=1`, budget 1,500 s | ran to day 60 | **.92 (.92)** | .83 | .30 (.30) | .90 | 2,067 |
+
+`gated`, read every 15 days: unheard .60 → .69 → .94 → .92; name .33 → .83 → .83 → .83;
+untaught .30 at every reading; memory full .92 / .91 / .91 / .90 (the row passes at .91 and
+fails at .90; embryo .95); kicks 5 of 5 at every reading ("work" 18 of 18, never known
+before). Ledger at day 60: Numa 755, Mima 15x. Days about 650–750 s from day 8 on, flat.
+
+- `MATERIAL=_rich` (Rocky: "they'll learn by variation ... richer training"):
+  `self_wordings_rich.jsonl`, Chloe's 173 further taught wordings and 40 further untaught
+  ones, read by the reflex; none held back, so the gate's 46 wordings are the same.
+- `COURT=1` at birth = Rocky's option 1 ("Let's try 1"): no division of the body sense or the
+  sense of change is carried out unless the fourth organ settled it. In 60 days: body sense
+  0 settled of 10,487 held (8,117 asleep unfed), sense of change 1 settled. A pair sleeps as
+  unfed only after 60 sittings (30 days), so nothing slept before day 30.
+- Ear sharpening on every corrected day did not help and raised Mima (55 → 82); not pursued.
+- **What still fails.** (1) Untaught: .30 on unheard near questions, the control equally.
+  **Chloe's error in the gate:** rule 21 says what is measured is whether correction
+  separates a near question from the known fact, and row 3 tests near questions she was never
+  corrected on. Measured as rule 21 says (taught near questions, asked again after resting,
+  `gated` copy, per 15 days): .33, .15, .21, .21 — correction does NOT separate them; other
+  untaught questions .54, .64, .77, .69. (2) Memory full sits at .90–.92 against the bar .90.
+- Early in `gated` five facts opened in 14 days and her name fell to .33 at day 15 (recovered
+  by day 30): with more wordings NEED=3 is reached in two days. Chloe's setting, too easy.
