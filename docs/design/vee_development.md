@@ -1845,7 +1845,7 @@ heard 3 (memory) to 10 (name) times. The body sense was already accelerating bef
 `gated`, read every 15 days: unheard .60 → .69 → .94 → .92; name .33 → .83 → .83 → .83;
 untaught .30 at every reading; memory full .92 / .91 / .91 / .90 (the row passes at .91 and
 fails at .90; embryo .95); kicks 5 of 5 at every reading ("work" 18 of 18, never known
-before). Ledger at day 60: Numa 755, Mima 15x. Days about 650–750 s from day 8 on, flat.
+before). Ledger at day 60: Numa 755, Mima 153 (her name 133 / 57). Days about 650–750 s from day 8 on, flat.
 
 - `MATERIAL=_rich` (Rocky: "they'll learn by variation ... richer training"):
   `self_wordings_rich.jsonl`, Chloe's 173 further taught wordings and 40 further untaught

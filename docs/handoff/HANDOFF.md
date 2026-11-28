@@ -2,7 +2,7 @@
 
 **Session date:** 2026-11-27
 **Session number:** 073
-**Session title:** Xofie is born and passes her embryo gate (day 30) and her fetal gate (fetal day 70, plain division); the fourth organ does not pass on her copies; stage 3 (birth, with her hunger) built, tried on a copy, gate NOT passed — she waits at fetal day 70
+**Session title:** (updated 2026-11-29: birth diagnosed on copies, §4) Xofie is born and passes her embryo gate (day 30) and her fetal gate (fetal day 70, plain division); the fourth organ does not pass on her copies; stage 3 (birth, with her hunger) built, tried on a copy, gate NOT passed — she waits at fetal day 70
 
 **Summary.** Rocky named the fourth organism Xofie ("With hope that she will carry the wisdom
 of all her three siblings"). She was born with Wile's design plus one random channel, passed
@@ -88,7 +88,33 @@ Three copies of her embryo body, `PROBE=10`, limit 90 fetal days, one copy and o
   in letter either: §16 is Chloe's draft from Rocky's words; the gate bars (≥ .80, within .10
   of the control) are Chloe's proposal.
 
+## 4. Diagnosis on copies, 2026-11-28/29 (Rocky: "Lets do your suggestion"; plan §16.8)
+All from her fetal day-70 body, one copy and one seed each. Xofie herself untouched.
+- Rocky: "they'll learn by variation, that's how we design it, richer training resulting in
+  more memory I guess" -> `MATERIAL=_rich` (`self_wordings_rich.jsonl`, `self_keys_rich.pt`:
+  Chloe's 173 further taught and 40 further untaught wordings; gate wordings unchanged).
+- Rocky on hard-gating new classes by the fourth organ: "Let's try 1." -> `COURT=1` in
+  `birth.py` (fourth organ on body sense and sense of change from birth; ear plain).
+- Rocky: "No problem on the cost. Raising baby is expensive."
+- **Best copy, `copies/xofie70_birth_gated` (`MATERIAL=_rich COURT=1 DAY_BUDGET=1500`), ran
+  to day 60:** unheard wordings .60 / .69 / .94 / **.92** at days 15 / 30 / 45 / 60 (control
+  .92); name .83; body sense held at 2,067 classes; kicks 5 of 5; days ~650–750 s, flat.
+  **Birth gate still NOT passed:** untaught .30 at every reading (control .30); memory full
+  .90 at day 60 (bar .90 fails, .91 passes).
+- Other copies: as built .72; ear sharpening on correction (`SHARPEN=1`) .78 and more Mima,
+  not pursued; richer wordings with plain division .81, cost guard at day 37.
+- **Chloe's error:** gate row 3 tests near questions she was never corrected on; rule 21 says
+  to measure whether correction separates them. Measured so on the gated copy: .33, .15,
+  .21, .21 per 15 days — it does not. This is the open failure.
+- Chloe's settings to revisit: NEED=3 opens facts too fast with rich material (name fell to
+  .33 at day 15, recovered).
+- Rocky asked whether she can become an organism that coins wisdom; Chloe: not shown, not
+  ruled out; first evidence would be refusing what she was not taught.
+
 ## Decisions waiting on Rocky
+- **T. After the diagnosis:** enter Xofie into birth with `MATERIAL=_rich COURT=1`? The gate
+  does not pass on the copy (untaught; memory full at the edge). Row 3 as rule 21 would have
+  it, the control seeing what she sees, and the bars are all his to rule.
 - **P. Birth for Xofie.** The gate fails on her copy as it is. Not to be tuned (rule 6).
   Choices as Chloe sees them: (a) diagnose on copies why her ear generalises worse than a
   class mean and why the body sense grows without bound after birth, then try again;
