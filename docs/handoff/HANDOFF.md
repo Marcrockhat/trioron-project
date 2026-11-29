@@ -2,7 +2,7 @@
 
 **Session date:** 2026-11-29 to 2026-11-30
 **Session number:** 074
-**Session title:** Xofie still held at fetal day 70; the organ of expectation tried on toy leaves (plan §21) and NOT passed — her world gives no warning before unease, and a leaf cannot yet tell what an act will bring
+**Session title:** Xofie still held at fetal day 70; the organ of expectation tried on toy leaves (plan §21) and NOT passed; Rocky's turn: unease is her feeling and depends on Mima, Numa and Mima are read from her internal state, division is never decided by them — a first inner measure found read-only (plan §22)
 
 **Summary.** Rocky: "lets build Xofie and try to improve her learning again". Asked, he chose:
 she stays held and work goes on copies; the organ of expectation first. §19's toy leaf was
@@ -10,12 +10,14 @@ written and run (no organism touched, the unease copy only read). It does not te
 ahead better than the base rate, and the reason is mostly her world: unease starts on a
 random switch with nothing before it. What has a consequence is her own act (letting go
 eases, holding tightens); a leaf that reads the moment with the act gets the order of the
-acts right but is under a k-means on the same numbers. Nothing is built on an organism or a
-copy. Nothing is running.
+acts right but is under a k-means on the same numbers. Rocky then redirected: unease should be her feeling, tied to Mima, with Numa and
+Mima computed from her internal state and division left alone. A read-only probe shows such
+a measure exists: her lost distinctions jump thirteenfold exactly where "memory full" was
+lost. Nothing is built on an organism or a copy. Nothing is running.
 
 ## READ THIS FIRST (s075)
-- Read `docs/design/matron_rules.md` and `docs/design/vee_development.md` **§21** (this
-  session), **§19** (the draft and its unsigned safety condition), **§18** (unease), **§16.8**
+- Read `docs/design/matron_rules.md` and `docs/design/vee_development.md` **§21 and §22** (this
+  session; §21.6 and §22.2 hold Rocky's latest words and Chloe's unconfirmed reading), **§19** (the draft and its unsigned safety condition), **§18** (unease), **§16.8**
   (birth diagnosed), **§15** (Xofie).
 - **One living organism, on this PC only, uncommitted:** `outputs/incubator/xofie/` — Xofie
   ("she"), 100 days old, held at fetal day 70, stage file `fetal`, never addressed. `body.pt`
@@ -39,6 +41,9 @@ copy. Nothing is running.
   we need to reward kicks with mima and numa and make it depended on mima?"
 - On §19's safety condition with the added sentence (dormancy stays outside her, unseen):
   **"Okay."** — read by Chloe as his signature; he may correct it. Nothing is built on it yet.
+- "i think there's internal state that can be calculated to calculate the mima and numa. The
+  division is not numa and mima, it will be a loop if decided by numa and mima hence it
+  shouldn't be that way."
 - Earlier words that still bind are in the plan (§15.5, §16.8, §18.4, §19) and in the s073
   handoff (`abbab3f`).
 
@@ -85,6 +90,30 @@ follows a given moment. §19's leaf is not a design yet. Chloe's untested readin
 §21.3 and §21.5 (the reading wanders as much as an act moves it; restlessness confounds the
 label; 95 let-go's in 30 days are few).
 
+## 1e. Numa and Mima from her internal state (plan §22; read-only, one copy, seed 0)
+`experiments/incubator/inner_numa_probe.py` (new): the fetal gate's 480 unseen moments shown
+to her fetal day-70 body and to the `gated` copy's bodies at days 15..90, no learning. For
+every pair of moments: together (one class of her body sense) or apart. Gained = together →
+apart; **Numa** = still apart at the next reading; **Mima** = together again; lost = apart →
+together. No label, no hidden state, no matron.
+
+| between readings | lost | Numa / Mima of what was gained at the earlier day | Mima share |
+|---|---|---|---|
+| 15 → 30 | 623 | 710 / 256 | .27 |
+| 30 → 45 | 405 | 1,536 / 379 | .20 |
+| 45 → 60 | 700 | 159 / 264 | .62 |
+| **60 → 75** | **9,004** | **0 / 588** | **1.00** |
+| 75 → 90 | 456 | 1,003 / 209 | .17 |
+
+- The jump sits exactly where §16.8 found "memory full" running together (days 60–75), which
+  until now only the hidden world showed. The Mima share rose one reading earlier (not claimed).
+- Limits: 480 moments use only 32–46 of 2,070 classes; readings 15 days apart; she also gains
+  and loses distinctions that mean nothing in the world. Not built into anything.
+- **Chloe's reading of Rocky's design (plan §22.2, unconfirmed):** division unchanged; Numa
+  and Mima read from her distinctions before and after birth; unease on her reserved channel
+  rises with her Mima, not with a memory reading; how a kick is "rewarded with Mima and Numa"
+  is NOT understood yet.
+
 ## 2. Carried from s073, unchanged (details in the plan)
 - **Embryo** (§15.1–15.3): gate passed at day 30. **Fetal** (§15.6–15.7): entered with plain
   division (the fourth organ never passed on her copies), gate passed at fetal day 70, every
@@ -105,6 +134,12 @@ label; 95 let-go's in 30 days are few).
   never her. She must feel uneasy. Aldarof is an example only.
 
 ## Decisions waiting on Rocky
+- **Y (new). Is §22.2 what he means?** In particular: unease = her Mima (lost distinctions),
+  replacing the memory reading of §18.5; and what "reward kicks with mima and numa" means —
+  how a kick is credited with a Numa known only a re-test later.
+- **Z (new).** If yes: the first trial on a copy (never on her) — a standing set of lived
+  moments re-read at each sleep, Numa / Mima kept beside her body, unease from Mima on
+  channel 141. Needs his yes; W below then falls away (unease no longer comes from the world).
 - **W (new). Her world has no warning before unease** (§21.4). Either expectation is about her
   own acts only, or her world is given signs that come before (memory filling slowly instead
   of by a switch). The second changes her world, not her layout.
@@ -135,19 +170,21 @@ label; 95 let-go's in 30 days are few).
 
 ## NEXT (s075)
 0. Nothing is running.
-1. Rocky's answers to W and X; then the next toy (no organism) by his choice.
+1. Rocky's answers to Y and Z (then W, X); nothing is built before them.
 2. If he prefers the other thread: birth learning on copies (open items 2 and 3).
 3. To hear a copy: `VEE_HOME=outputs/incubator/copies/xofie70_birth WHO=rocky python3
    experiments/incubator/birth.py talk` (needs Qwen; nothing in it changes).
 4. To repeat this session's runs (about 2 minutes each, read-only on the copy):
    `python3 experiments/incubator/expect_probe.py` and
-   `LOOK=1 python3 experiments/incubator/expect_probe.py act` (`LOOK=4` for the longer label).
+   `LOOK=1 python3 experiments/incubator/expect_probe.py act` (`LOOK=4` for the longer label);
+   `python3 experiments/incubator/inner_numa_probe.py` (loads seven saved bodies, one at a time).
 5. Carried: stage 2b's sign-off; the manual's phasecyte line; `mixed.py` over the 500-line
    discipline; the join of the organs; guards.
 
 ## Code changed this session
-- `experiments/incubator/expect_probe.py` (new; toy leaves, reads the `xofie70_ease` copy).
-- `docs/design/vee_development.md` §21. Logs `outputs/incubator/expect_probe*_s074.log`.
+- `experiments/incubator/expect_probe.py` (new; toy leaves, reads the `xofie70_ease` copy);
+  `inner_numa_probe.py` (new; read-only on saved bodies).
+- `docs/design/vee_development.md` §19 (one sentence added, Rocky's "Okay"), §21, §22. Logs `outputs/incubator/expect_probe*_s074.log`.
 - Tests were NOT run (nothing under `trioron/` or `tests/` changed).
 
 ## Standing rules (carried)

@@ -2161,3 +2161,57 @@ On the 139 unseen moments in which she feels something (truth there: eased .35, 
   Numa. Noted beside it: "stayed / went away" is the very thing 21.5 lacked — letting go
   lowers what she holds for good, a wandering reading comes back — so Numa and Mima on kicks
   may separate an act's effect from unease passing by itself. Not tested.
+
+## 22. Numa and Mima from her internal state (s074; read-only on saved bodies; one copy, seed 0)
+
+Rocky, s074: "i think there's internal state that can be calculated to calculate the mima and
+numa. The division is not numa and mima, it will be a loop if decided by numa and mima hence
+it shouldn't be that way." So: division stays as it is, decided by nothing here; Numa and Mima
+are to be READ from her, without the matron.
+
+### 22.1 The candidate: her own distinctions (`inner_numa_probe.py`, log `inner_numa_probe_s074.log`)
+The same 480 unseen moments (the fetal gate's probe days) are shown to every saved body of one
+line: her fetal day-70 body (day 0) and the `xofie70_birth_gated` copy at days 15..90. Nothing
+learns. For each of the 114,960 pairs of moments her body sense puts the two in one class
+(together) or not (apart). No label, no hidden state, no matron is used.
+- gained: together at one reading, apart at the next. **Numa**: still apart at the reading
+  after (it stayed on re-test). **Mima**: together again (it went away).
+- lost: apart at one reading, together at the next.
+
+| between readings | lost | gained | | gained at / re-tested at | Numa | Mima | Mima share |
+|---|---|---|---|---|---|---|---|
+| day 0 → 15 (birth begins) | 2,993 | 966 | | | | | |
+| 15 → 30 | 623 | 1,915 | | 15 / 30 | 710 | 256 | .27 |
+| 30 → 45 | 405 | 423 | | 30 / 45 | 1,536 | 379 | .20 |
+| 45 → 60 | 700 | 588 | | 45 / 60 | 159 | 264 | .62 |
+| **60 → 75** | **9,004** | 1,212 | | 60 / 75 | **0** | **588** | **1.00** |
+| 75 → 90 | 456 | 4,789 | | 75 / 90 | 1,003 | 209 | .17 |
+
+- **It sees, from inside, what only the gate had seen.** §16.8 traced the fall of "memory
+  full" (.92 .91 .91 .90 .88 .82) to classes running together between day 60 and day 75, using
+  the hidden world. Her lost distinctions jump thirteenfold in exactly that interval, and every
+  distinction she had gained by day 60 was gone again by day 75. Checked against the hidden
+  world afterwards: pairs that differ in memory full but sit together 707 at day 60, 4,147 at
+  day 75, 2,667 at day 90; of the 9,004 lost, .55 were real distinctions (differ in a hidden
+  state), .41 in memory full.
+- The Mima share rose one reading EARLIER (.62 for what was gained at day 45): possibly a
+  sign before the fall. One line, one seed: not claimed.
+- Limits, said plainly: 480 moments fall into only 32–46 of her 2,070 classes, so the pairs
+  are far from independent; readings are 15 days apart; a gained distinction is real in only
+  .2–.5 of cases (of all pairs .87 are): she also gains and loses distinctions that mean
+  nothing in the world, and this measure cannot tell which. It is a measure of whether what
+  she tells apart STAYS, which is what Numa and Mima are.
+- Not built into anything. What it would need to become hers: a small standing set of moments
+  she has lived (not the gate's), re-read at each sleep without learning; the counts kept
+  beside her body as the birth ledger is.
+
+### 22.2 How Rocky's words are read now (Chloe's reading; for him to correct)
+- Division: unchanged, never decided by Numa or Mima (no loop).
+- Numa and Mima: read from her distinctions as in 22.1, before birth as well as after; at
+  birth the matron's ledger (§16.3) is a second source of the same two things.
+- Unease: her feeling, on her reserved channel, rising with her Mima (what she had and lost),
+  no longer with a memory reading. Real memory running out stays the house's matter.
+- Kicks "rewarded with Mima and Numa": NOT yet understood well enough to draft. A kick changes
+  her world (hold, mark, work), so it changes what she meets; the nearest reading is that a
+  kick is kept or dropped by the Numa and Mima that follow it. How a kick is credited with a
+  Numa that is only known a re-test later is open, and is the same question as §21.5.
