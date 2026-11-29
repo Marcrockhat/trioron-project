@@ -150,7 +150,7 @@ All from her fetal day-70 body. Switches in `birth.py`, all off by default: `MAT
   .61. **Finished** (plan §20): a leaf learns something from written form (chance ~.17) but
   loses most of what the nearest-wording control finds; not a design yet.
 
-## 6. Unease (plan §18; draft, first trial running on copies)
+## 6. Unease (plan §18; draft, first trial done on copies)
 - Rulings: she must FEEL uneasy; no death and no staged punishment is designed into her life;
   a death teaches the matron, never her; Aldarof is an example only (its results are in §18.1).
 - Built opt-in for copies only (`fetal.py UNEASE=1`): unease = ((memory used − .80)/.20)²,
