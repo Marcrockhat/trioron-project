@@ -1,0 +1,15 @@
+# form-ear probe: 377 wordings taught, 46 never heard (36 on the six things, 10 not taught); 10 days unaddressed, 30 days of exchanges; 3 seeds; toy leaves, no organism
+
+qwen: cosine between wordings of one thing 0.65, of different things 0.41
+  controls on the sharp numbers: class mean  unheard 0.92  untaught 0.30   | nearest taught wording  unheard 0.97  untaught 0.50
+  seed 0: unheard 0.81  untaught 0.30  wordings she was taught 0.82  silent on unheard 0.00  classes 76
+  seed 1: unheard 0.53  untaught 0.10  wordings she was taught 0.63  silent on unheard 0.00  classes 82
+  seed 2: unheard 0.86  untaught 0.40  wordings she was taught 0.88  silent on unheard 0.00  classes 83
+  mean of 3: unheard 0.73  untaught 0.27  taught 0.78
+
+form: cosine between wordings of one thing 0.35, of different things 0.21
+  controls on the sharp numbers: class mean  unheard 0.61  untaught 0.50   | nearest taught wording  unheard 0.86  untaught 0.60
+  seed 0: unheard 0.56  untaught 0.20  wordings she was taught 0.63  silent on unheard 0.00  classes 76
+  seed 1: unheard 0.47  untaught 0.10  wordings she was taught 0.54  silent on unheard 0.00  classes 75
+  seed 2: unheard 0.42  untaught 0.10  wordings she was taught 0.67  silent on unheard 0.00  classes 83
+  mean of 3: unheard 0.48  untaught 0.13  taught 0.61

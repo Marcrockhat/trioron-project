@@ -2015,3 +2015,33 @@ those remain outside her senses and her acts. A will to go on is not given to he
 **First, a toy leaf** (no organism): on the moments of the `xofie70_ease` copy's log, does
 such a leaf tell unease 1, 2, 4, 8 moments ahead better than the base rate, and beside a
 k-means on the same numbers with the same vote (the control)?
+
+### 18.6 The first unease trial, read (s073; one copy and one seed each, fetal days 71–100)
+| | `ease` (`UNEASE=1`) | `calm` (control) |
+|---|---|---|
+| fetal gate at day 100 | all pass: kicks 5 of 5, full .96, busy .99, elsewhere 1.00, window .99 | all pass: 4 of 5, full .94, busy 1.00, elsewhere 1.00, window 1.00 |
+| classes ear / body / change | 256 / 5,848 / 679 | 256 / 5,866 / 678 |
+| kicks, share of moments | .27 | .16 |
+| moments of strong unease (> .5; for `calm`, what she would have felt) | .24 | .27 |
+| things held, mean | 2.23 | 2.39 |
+
+- She kicks in .56 of moments after a strongly uneasy one, .15 after an easy one; "let go" is
+  .20 of her uneasy kicks, as chance has it (her kicks are random).
+- Unease read from her body sense on 480 unseen moments (.21 uneasy): .90, finding .86 of the
+  uneasy ones; a k-means (200) on the same numbers .98 and .91; base .79.
+- So: she feels it (it is in her classes, a little under the control), it makes her restless,
+  nothing she knew is lost, and it costs no extra classes (the growth to ~5,850 is her age
+  under plain division, the same in both). Restlessness alone relieves her barely (.24
+  against .27): without expectation unease teaches her nothing, as §19 says.
+- The `ease` copy's last days were slower (352 s against 169 s in the mean of the last 5); the
+  written-form probe was running beside it for longer, so this is not read as a cost of unease.
+
+## 20. An ear of written form (toy leaves only, s073; Rocky's words in the handoff)
+`form_ear_probe.py`, log `form_ear_probe_s073.log`: the same life for a Qwen-style toy ear and
+one that hears letter triples folded to 64 numbers by a fixed random map; 3 seeds; 46 unheard
+wordings. Qwen-style: unheard .81 / .53 / .86 (mean .73), taught .78; controls nearest taught
+wording .97, class mean .92. Written form: .56 / .47 / .42 (mean .48), taught .61; controls
+.86 and .61. Untaught .27 and .13. A leaf learns something from written form (chance ~.17)
+but loses most of what a nearest-wording control finds in the same numbers; about 80 classes
+for 377 wordings, two steps of sight. The toy ears are weaker than Xofie's own on her copies
+(.92): 10 days before being addressed, no sharpening. Not a design yet.

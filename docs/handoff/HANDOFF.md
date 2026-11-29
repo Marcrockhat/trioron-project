@@ -10,8 +10,7 @@ her fetal gate (fetal day 70, plain division) and is **held there, never address
 class-mean control on unheard wordings and keeps cost flat, but the birth gate does not pass.
 Late in the session Rocky raised three design matters, all drafted, none signed: her ear is
 fed by a language model (he is uneasy with that); she must feel unease as memory fills; and
-without an organ that expects what follows, nothing has consequences for her. **Two light
-jobs were still running when this was written — NEXT 0.**
+without an organ that expects what follows, nothing has consequences for her. Nothing is running.
 
 ## READ THIS FIRST (s074)
 - Read `docs/design/matron_rules.md` and `docs/design/vee_development.md` **§15** (Xofie),
@@ -23,7 +22,7 @@ jobs were still running when this was written — NEXT 0.**
 - **Three retired, never delete, overwrite or refit:** `wile/`, `weiss/`, `vee/`.
 - Copies under `outputs/incubator/copies/` (not organisms; ~660 MB per saved body):
   `xofie30_{all,two,plain}`, `xofie70_birth` (talk works on it), `xofie70_birth_{sharp,court,
-  rich,gated,balance}`, `xofie70_{ease,calm}` (running). `gated` keeps `body_day{15..90}.pt`.
+  rich,gated,balance}`, `xofie70_{ease,calm}` (the unease trial, fetal day 100). `gated` keeps `body_day{15..90}.pt`.
 - She cannot be moved to another PC by git.
 
 ## Rocky's words this session
@@ -147,15 +146,22 @@ All from her fetal day-70 body. Switches in `birth.py`, all off by default: `MAT
   (letter triples hashed, folded to 64 numbers by a fixed random map), 3 seeds, same life,
   the gate's 46 unheard wordings. Controls already printed: nearest taught wording gets .86
   of unheard right on written form (Qwen .97); class mean .61 (Qwen .92). Leaves: Qwen seed 0
-  .81, seed 1 .53 — a large spread. **Still running**; log `form_ear_probe_s073.log`.
+  .81 / .53 / .86 (mean .73); written form .56 / .47 / .42 (mean .48), taught wordings held
+  .61. **Finished** (plan §20): a leaf learns something from written form (chance ~.17) but
+  loses most of what the nearest-wording control finds; not a design yet.
 
 ## 6. Unease (plan §18; draft, first trial running on copies)
 - Rulings: she must FEEL uneasy; no death and no staged punishment is designed into her life;
   a death teaches the matron, never her; Aldarof is an example only (its results are in §18.1).
 - Built opt-in for copies only (`fetal.py UNEASE=1`): unease = ((memory used − .80)/.20)²,
   on reserved channel 141 (silent at ease), and it makes her restless (more kicks). Her kicks
-  stay random. **Running:** `copies/xofie70_ease` then `copies/xofie70_calm` (control), fetal
-  days 71–100 each, gate after; logs `xofie_unease_{ease,calm}_s073*.log`.
+  stay random.
+- **Trial finished** (plan §18.6; `copies/xofie70_ease` against `copies/xofie70_calm`, fetal
+  days 71–100, one copy and one seed each): both pass the whole fetal gate at day 100; she
+  kicks in .56 of moments after a strongly uneasy one (.15 at ease); unease is readable from
+  her body sense .90 (k-means .98, base .79); class counts the same in both (~5,850 body
+  sense: her age under plain division). Strong unease .24 of moments against .27: restlessness
+  alone barely relieves her. Without expectation it teaches nothing.
 
 ## 7. An organ of expectation (plan §19; draft, nothing built)
 - Checked in the design: a phasecyte's phase codes the size of a reading, not time; a sitting
@@ -188,14 +194,7 @@ All from her fetal day-70 body. Switches in `birth.py`, all off by default: `MAT
 4. Why her embryo days were seven times faster than Wile's. 5. Carried from s072 (`c8b0022`).
 
 ## NEXT (s074)
-0. Read the two jobs: `cat outputs/incubator/form_ear_probe_s073.log`;
-   `tail -2 outputs/incubator/xofie_unease_{ease,calm}_s073.log` and the two `*_gate.log`.
-   If one died (`ps aux | grep -e form_ear -e fetal.py`): the probe restarts with
-   `VEE_HOME=outputs/incubator/copies/xofie70_birth_gated python3
-   experiments/incubator/form_ear_probe.py`; a copy resumes with
-   `UNEASE=1 VEE_HOME=outputs/incubator/copies/xofie70_ease DAYS=100 DAY_BUDGET=900 python3
-   experiments/incubator/fetal.py live` (`UNEASE=0`, `xofie70_calm` for the control). Record
-   in plan §18.5 / a new §20 for the ear, `git add -f` the logs.
+0. Nothing is running. Both late jobs finished and are recorded (plan §18.6, §20).
 1. Rocky's answer to U, then the toy leaf of §19.
 2. To hear a copy: `VEE_HOME=outputs/incubator/copies/xofie70_birth WHO=rocky python3
    experiments/incubator/birth.py talk` (needs Qwen; nothing in it changes).
@@ -224,7 +223,7 @@ All from her fetal day-70 body. Switches in `birth.py`, all off by default: `MAT
 ## State of the build / pointers
 - Branch `conscience-core`, pushed. `main` is at the v0.3.5 release commit `b4b6789`.
 - Local to this PC, uncommitted by rule: the four homes, `copies/`, `outputs/incubator/
-  wiki_sent.*`, the s064–s066 matron-written data, `*.err`. Logs `*_s073*.log` committed (the two running jobs' logs are not yet).
+  wiki_sent.*`, the s064–s066 matron-written data, `*.err`. Logs `*_s073*.log` committed.
 - Three-layer code (spec §9.17): learners (`trioron/core`, `learning`, `lifecycle`, `pcll`),
   organs (`trioron/organs/`), world (`experiments/incubator/`).
 - Tests as of s072: 172 pass; four v2 tests fail as before (`test_learning.py::TestCredit`
