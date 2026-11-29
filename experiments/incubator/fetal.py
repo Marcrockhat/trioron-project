@@ -47,6 +47,9 @@ E = lambda k, d: type(d)(os.environ.get(k, d))
 DAYS, TEST, P_TEXT, P_KICK = E("DAYS", 30), E("TEST_DAYS", 5), E("P_TEXT", 0.5), E("P_KICK", 1 / 6)
 DAY_BUDGET = E("DAY_BUDGET", 30.0)
 NOISE_CH = E("NOISE_CH", -1)
+UNEASE = E("UNEASE", 0)         # COPIES only (Rocky s073: "She need to feel uneasy"; plan 18): 1 = she feels unease as memory nears full
+UNEASE_CH, UNEASE_FROM, RESTLESS = 141, 0.80, 0.5   # a reserved channel; memory used above which it rises (to 1 at 1.0, squared); how much it adds to her kicking
+assert not UNEASE or "/copies/" in os.path.abspath(vb.HOME), "unease is tried on copies only (rule 27)"
 PROBE = E("PROBE", 0)
 COURT = E("COURT", 0)
 assert NOISE_CH < 0 or "/copies/" in os.path.abspath(vb.HOME), "the random channel is tried on copies only (rule 27)"
@@ -68,11 +71,14 @@ def day_of(world: World, g: np.random.Generator, k: np.random.Generator, ambient
     X, Hd, T, A = [], [], [], []
     for _ in range(PER_DAY):
         ok = [a for a in range(1, len(ACTIONS)) if world.can(a)]
-        a = int(k.choice(ok)) if k.random() < P_KICK else 0
+        u = getattr(world, "unease", 0.0) if UNEASE else 0.0          # uneasy, she is restless: she kicks more
+        a = int(k.choice(ok)) if k.random() < P_KICK + (1 - P_KICK) * RESTLESS * u else 0
         raw, hid = world.step(a)
+        if UNEASE: world.unease = min(max((raw["ram_used"] - UNEASE_FROM) / (1 - UNEASE_FROM), 0.0), 1.0) ** 2
         i = int(g.integers(len(ambient))) if g.random() < P_TEXT else -1
         X.append(vb.moment(ambient[i] if i >= 0 else None, raw, action=a))
         if noise is not None: X[-1][NOISE_CH] = float(noise.standard_normal())
+        if UNEASE: X[-1][UNEASE_CH] = 3.0 * world.unease             # silent when she is at ease
         Hd.append([hid[h] for h in HIDDEN]); T.append(i); A.append(a)
     return torch.stack(X), torch.tensor(Hd).long(), torch.tensor(T), torch.tensor(A)
 

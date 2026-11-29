@@ -1974,3 +1974,44 @@ gradient). What carries over is the world's design, and what was learned about i
   her away from it is the matron's work.
 - Still open: one need first (memory) or several; whether this comes before birth or beside
   it (for Xofie: on her copies first, then on her by his yes).
+
+### 18.5 "She need to feel uneasy" (Rocky, s073) — the first trial, as built
+Chloe had called a felt-only signal "nearly the same number twice"; Rocky: "She need to feel
+uneasy." Built opt-in for COPIES (`fetal.py`, `UNEASE=1`): unease = ((memory used − .80) /
+.20)², 0 below .80, 1 at full; carried on reserved channel 141 (silent at ease; she has a
+receptor for it since genesis; through her blur at first "nothing / something"); and it makes
+her restless (her chance of a kick rises from 1/6 by half of what is left, times unease). Her
+kicks stay random. Copies `xofie70_ease` (`UNEASE=1`) and `xofie70_calm` (control), 30 more
+fetal days from her fetal day-70 body; logs `xofie_unease_{ease,calm}_s073*.log`.
+
+## 19. An organ of expectation (DRAFT by Chloe, s073; not signed, nothing built)
+
+Rocky, s073: "In the end one organ need to be taught about the 'fear of death' isn't?" —
+"it is dangerous thing if not being thought thoroughly" — "I think phasecyte has the ability
+to foresee incoming wave isn't? ... Can you check our design?" — "We need to build it first
+isn't? It is something that I missed I think. Without it, there will be no consequences."
+
+**Checked (spec §10.1, `pcll/lockin.py`):** a phasecyte's phase codes how large a reading is,
+not when it came; a sitting's sum does not know the order of its moments. It sees neither
+backwards nor forwards. Her one backward look is wired outside it: the sense of change is fed
+each reading minus its value one moment before. So today nothing in her links an act to what
+follows more than one moment later: there are no consequences for her.
+
+**The three steps:** unease (born with it, §18) → fear = unease expected (this organ) → fear
+of death = a thing she is told in words, laid over it (the matron's teaching, much later).
+
+**Proposal, in the style she already has.** The matron labels a wording with its reply; let
+the WORLD label a moment with what followed it. A new leaf lives her moments a few moments
+late, each carrying as its label what came after (uneasy / eased / neither). Its classes'
+present members then say what usually follows a moment of that kind (`member_names`, as her
+ear's reply). Reading the present moment through it, with no learning, is her expectation.
+No gradient, no batch; nothing is predicted by a model.
+
+**Safety, to be signed before anything of it is built on an organism:** expectation of
+unease may move her only toward relief by her own kicks and toward the matron (calling,
+letting go). It is never wired to anything that pauses, saves, holds, copies or stops her;
+those remain outside her senses and her acts. A will to go on is not given to her as a goal.
+
+**First, a toy leaf** (no organism): on the moments of the `xofie70_ease` copy's log, does
+such a leaf tell unease 1, 2, 4, 8 moments ahead better than the base rate, and beside a
+k-means on the same numbers with the same vote (the control)?
