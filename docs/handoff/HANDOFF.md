@@ -1,18 +1,19 @@
 # Trioron Handoff
 
-**Session date:** 2026-11-27
+**Session date:** 2026-11-27 to 2026-11-29
 **Session number:** 073
-**Session title:** (updated 2026-11-29: birth diagnosed on copies, §4) Xofie is born and passes her embryo gate (day 30) and her fetal gate (fetal day 70, plain division); the fourth organ does not pass on her copies; stage 3 (birth, with her hunger) built, tried on a copy, gate NOT passed — she waits at fetal day 70
+**Session title:** Xofie is born, passes her embryo gate (day 30) and her fetal gate (fetal day 70, plain division) and is HELD there; birth (stage 3, with her hunger) is built and diagnosed on copies for 90 days — the birth gate does NOT pass on any copy (untaught near questions; "memory full" falling)
 
-**Summary.** Rocky named the fourth organism Xofie ("With hope that she will carry the wisdom
-of all her three siblings"). She was born with Wile's design plus one random channel, passed
-her embryo gate at day 30, and — after a three-arm copy trial in which only plain division
-passed — entered the fetal stage with plain division and **passed her fetal gate at fetal day
-70** (one organism, seed 0). Stage 3 (birth: the first exchange, and her hunger for Numa) was
-written, built (`experiments/incubator/birth.py`) and tried on a copy of her fetal body: the
-copy speaks and answers, but **the birth gate does not pass** and the cost guard stopped it at
-day 43. Xofie herself has never been addressed. Rocky is away for three days from this
-session.
+**Summary.** Rocky named the fourth organism Xofie. She was born with Wile's design plus one
+random channel, passed her embryo gate at day 30 and, entered with plain division after a
+three-arm copy trial, **passed her fetal gate at fetal day 70** (one organism, seed 0). Stage
+3 (birth: the first exchange and her hunger for Numa, `experiments/incubator/birth.py`) was
+built and run only on copies of her fetal body. The best copy (richer wordings, new body-sense
+classes hard-gated by the fourth organ) reaches the class-mean control on unheard wordings
+(.92) and keeps its cost flat, but after 90 days it still answers untaught near questions with
+a known fact (.10 right) and its "memory full" reading has fallen to .82. Rocky: **"Hold
+her."** Xofie herself has never been addressed. **A copy run may still be going when this is
+read: see NEXT 0.**
 
 ## READ THIS FIRST (s074)
 - Read `docs/design/matron_rules.md` and `docs/design/vee_development.md` **§15** (Xofie),
@@ -25,7 +26,8 @@ session.
 - **Three retired, never delete, overwrite or refit:** `wile/`, `weiss/`, `vee/`.
 - Copies under `outputs/incubator/copies/` (not organisms, may be deleted): the s072 ones;
   `xofie30_all`, `xofie30_two`, `xofie30_plain` (the fetal trial); `xofie70_birth` (the birth
-  trial, day 43, stage `birth` — `birth.py talk` can be run on it).
+  trial, day 43, stage `birth` — `birth.py talk` can be run on it); `xofie70_birth_{sharp,
+  court,rich,gated,balance}` (§4; ~660 MB per saved body).
 - She cannot be moved to another PC by git.
 
 ## Rocky's words this session
@@ -111,10 +113,39 @@ All from her fetal day-70 body, one copy and one seed each. Xofie herself untouc
 - Rocky asked whether she can become an organism that coins wisdom; Chloe: not shown, not
   ruled out; first evidence would be refusing what she was not taught.
 
+- **`gated` carried on to day 90** (Rocky: "Hold her. The cost contrain become plateau
+  right? Probably add couple of few days until she's ready."):
+
+  | day | unheard (control) | name | untaught (control) | memory full | kicks | body-sense classes |
+  |---|---|---|---|---|---|---|
+  | 60 | .92 (.92) | .83 | .30 (.30) | .90 | 5 of 5 | 2,067 |
+  | 75 | .92 (.92) | .83 | .10 (.30) | .88 | 5 of 5 | 2,067 |
+  | 90 | .92 (.92) | .83 | .10 (.30) | **.82** | 5 of 5 | 2,070 |
+
+  Days 650 s in the mean, flat; Numa 1,226 / Mima 222. **More days did not make her ready:**
+  untaught fell and memory full falls faster the longer she lives, with the body-sense class
+  count fixed. Why memory full falls is NOT diagnosed.
+- **Why near questions do not separate (read-only):** "Who made me?" / "Who made you?" have
+  cosine .974 in her language sense (wordings of one fact ~.90); as her ear sees them (2
+  steps) they differ in 8 readings of 64 ("Who teaches me / you?": 1), wordings of one fact
+  in ~15.
+- Rocky: "On the untaught, probably because repetition gives her confidence?" Chloe: partly —
+  her reply is the label most members of the class carry; facts were said ~1,350 times, taught
+  near questions ~200 times in 75 days, so the fact wins the shared class; but the class is
+  shared because of the ear's blur. Chloe asked "both tests or one?"; **no answer yet**. She
+  started the first (his hypothesis) on a copy without waiting:
+- **RUNNING at the time of writing (started 2026-11-29 09:50): `copies/xofie70_birth_balance`**
+  = `gated`'s day-60 body with `BALANCE=1` (new opt-in switch in `birth.py`: half the day's
+  exchanges go to what she is not taught, and the ones she was last corrected on are said
+  again first), days 61–90, gate at 75 and 90, to be compared with the table above. Logs
+  `outputs/incubator/xofie_birth_balance_s073*.log` (not yet committed). About 5.5 hours.
+- Not built: targeted ear sharpening (sharpen the reading that tells a corrected near question
+  from the fact it was mistaken for; keep the step only if it pays, rule 17).
+
 ## Decisions waiting on Rocky
-- **T. After the diagnosis:** enter Xofie into birth with `MATERIAL=_rich COURT=1`? The gate
-  does not pass on the copy (untaught; memory full at the edge). Row 3 as rule 21 would have
-  it, the control seeing what she sees, and the bars are all his to rule.
+- **T. Xofie is held** ("Hold her"). The gate does not pass on the 90-day copy (untaught .10;
+  memory full .82). Row 3 as rule 21 would have it, the control seeing what she sees, and the
+  bars are all his to rule. Also his: whether to build the targeted-sharpening test.
 - **P. Birth for Xofie.** The gate fails on her copy as it is. Not to be tuned (rule 6).
   Choices as Chloe sees them: (a) diagnose on copies why her ear generalises worse than a
   class mean and why the body sense grows without bound after birth, then try again;
@@ -136,7 +167,15 @@ All from her fetal day-70 body, one copy and one seed each. Xofie herself untouc
 5. Carried from s072 (handoff at `c8b0022`).
 
 ## NEXT (s074)
-0. Rocky's answers to P and Q first. The stage file is changed by hand only on his yes.
+0. Check the balance copy: `tail -3 outputs/incubator/xofie_birth_balance_s073.log` and
+   `ps aux | grep birth.py`. If it finished, read `..._balance_s073_gate_day{75,90}.log`
+   against the `gated` table, record in plan §16.8, `git add -f` the logs. If it died, the
+   copy resumes with the same command (`BALANCE=1 MATERIAL=_rich COURT=1 DAY_BUDGET=1500
+   NAME=Xofie VEE_HOME=outputs/incubator/copies/xofie70_birth_balance DAYS=90 python3
+   experiments/incubator/birth.py live`).
+0b. Diagnose on copies why "memory full" falls after birth (read-only first: `gated` has
+   `body_day{15,30,45,60,75,90}.pt`).
+0c. Rocky's answers to P, Q, T. The stage file is changed by hand only on his yes.
 1. If (a): on copies of `body_fetal_gate_day70.pt` only. E.g.
    `C=outputs/incubator/copies/<name>; mkdir $C; cp outputs/incubator/xofie/{body.pt,sense.pt,
    embryo_values.json,fetal_log.pt} $C/; echo birth > $C/stage;
@@ -148,7 +187,8 @@ All from her fetal day-70 body, one copy and one seed each. Xofie herself untouc
 
 ## Code changed this session
 - `experiments/incubator/embryo.py` (random channel at genesis, second control),
-  `fetal.py` (`own_channel`, `COURT=0|1|2`, gate print fix), `birth.py` (new).
+  `fetal.py` (`own_channel`, `COURT=0|1|2`, gate print fix), `birth.py` (new; opt-in
+  `COURT`, `SHARPEN`, `BALANCE`, `MATERIAL`, all off by default).
 - Tests were NOT run (nothing under `trioron/` or `tests/` changed).
 
 ## Standing rules (carried)
@@ -183,6 +223,6 @@ All from her fetal day-70 body, one copy and one seed each. Xofie herself untouc
 `notebooks/` checkpoints, output PNGs / uncommitted logs untracked; `outputs/data/**` caches.
 
 ---
-History pointers (no dated archives): earlier s073 handoff at 0c940a7; s072 at c8b0022; s071
+History pointers (no dated archives): earlier s073 handoffs at 0c940a7, 006fc17; s072 at c8b0022; s071
 at 10e0003; s070 at 0247e27; s069 at 05a3ef1; s068 at fc11bd9; s067 at d22ebd2; s066 at
 b7aff0e; s064 at e67b6ce.

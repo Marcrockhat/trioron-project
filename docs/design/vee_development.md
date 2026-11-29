@@ -1863,3 +1863,28 @@ before). Ledger at day 60: Numa 755, Mima 153 (her name 133 / 57). Days about 65
   untaught questions .54, .64, .77, .69. (2) Memory full sits at .90–.92 against the bar .90.
 - Early in `gated` five facts opened in 14 days and her name fell to .33 at day 15 (recovered
   by day 30): with more wordings NEED=3 is reached in two days. Chloe's setting, too easy.
+
+**`gated` carried on to day 90** (Rocky: "Hold her ... add couple of few days until she's
+ready"; logs `xofie_birth_gated_s073_gate_day{75,90}.log`; one copy, seed 0):
+
+| day | unheard (control) | name | untaught (control) | memory full (with held children) | kicks | classes ear / body / change |
+|---|---|---|---|---|---|---|
+| 75 | .92 (.92) | .83 | .10 (.30) | .88 (.84) | 5 of 5 | 356 / 2,067 / 448 |
+| 90 | .92 (.92) | .83 | .10 (.30) | **.82 (.80)** | 5 of 5 | 383 / 2,070 / 448 |
+
+Ledger at day 90: Numa 1,226, Mima 222 (her name 191 / 87). Days 650 s in the mean (last 5:
+618 s), flat. Fourth organ, body sense: 3 settled and carried out of 15,434 held, 10,442
+asleep unfed. More days did NOT make her ready: unheard wordings and her name stand still,
+untaught fell, and "memory full" falls faster the longer she lives (.92 .91 .91 .90 .88 .82)
+although her body-sense classes do not grow. Chloe does not know yet why it falls.
+
+- **Why near questions do not separate (read-only, s073).** In her language sense "Who made
+  me?" / "Who made you?" have cosine .974 and "Who teaches me?" / "Who teaches you?" .989
+  (wordings of one fact: about .90). As her ear sees them (2 steps) they differ in 8 and in 1
+  readings of 64; wordings of one fact differ in about 15. At 5 steps: 14 and 4.
+- **Rocky: "probably because repetition gives her confidence?"** Her reply is the label most
+  members of the class carry. In 75 days the six facts were said about 1,350 times, the
+  taught near questions about 200 times over 27 wordings. So the fact wins the shared class,
+  more so every day (untaught .30 → .10). Chloe's reading: repetition explains the direction;
+  the shared class is the ear's blur. Two copy tests follow from `gated` day 60:
+  `BALANCE=1` (below) and a targeted sharpening (not built).

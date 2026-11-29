@@ -20,7 +20,7 @@ nothing she already has is hungry (thorough before broad, rule 19).
     python3 experiments/incubator/birth.py talk     speak to her (needs the reflex); nothing in her changes
 
 The stage file must say ``birth``.  Log: HOME/birth_log.pt and HOME/birth_exchanges.jsonl.
-Env: DAYS=30 EXCHANGES=24 DAY_BUDGET=900 TEST_DAYS=5 HORIZON=3 NEED=3 FRESH=5 WHO=matron|rocky (talk)
+Env: DAYS=30 EXCHANGES=24 DAY_BUDGET=900 TEST_DAYS=5 HORIZON=3 NEED=3 FRESH=5 COURT=0 SHARPEN=0 BALANCE=0 MATERIAL= WHO=matron|rocky (talk)
 """
 from __future__ import annotations
 import copy, json, math, os, sys, time
@@ -40,6 +40,7 @@ NEED = E("NEED", 3)             # a thing is fed when its Numa less its Mima rea
 FRESH = E("FRESH", 5)           # a wording not heard for this many days asks again whether it stayed
 COURT = E("COURT", 0)           # read at birth only: 1 = the fourth organ on the body sense and the sense of change from birth on
 SHARPEN = E("SHARPEN", 0)       # 1 = on a day she was corrected on a thing she has, her ear sees one reading one step sharper (rule 17)
+BALANCE = E("BALANCE", 0)       # 1 = half the day goes to what she is not taught, and the ones she was last corrected on are said again first
 HUNGRY = 0.5                    # hunger above this = hungry (about two days without a Numa at HORIZON=3)
 LOG, TALK = f"{vb.HOME}/birth_log.pt", f"{vb.HOME}/birth_exchanges.jsonl"
 UNKNOWN, SILENT = "(I do not know that yet.)", "(says nothing)"
@@ -95,7 +96,7 @@ def plan_day(st: dict, lab, held, g) -> list[int]:
     if all(fed(st, f) for f in st["open"]) and len(st["open"]) < U:
         st["open"].append(len(st["open"])); st["opened"].append(st["day"])
     w = np.array([hunger(st, f) + 0.05 for f in st["open"]])
-    n_unknown = EXCHANGES // 4
+    n_unknown = EXCHANGES // (2 if BALANCE else 4)
     share = g.multinomial(EXCHANGES - n_unknown, w / w.sum())
     out = []
     for f, n in list(zip(st["open"], share)) + [(U, n_unknown)]:
@@ -103,6 +104,7 @@ def plan_day(st: dict, lab, held, g) -> list[int]:
         rested = lambda i: st["day"] - st["heard"].get(i, -10 ** 6) >= FRESH
         idx.sort(key=lambda i: (0, st["heard"].get(i, -10 ** 6), g.random()) if rested(i) else (1, -st["heard"][i], g.random()))
         if f < U: n = max(n, 1) if n else 0
+        elif BALANCE: idx.sort(key=lambda i: i not in st.get("wrong", ()))      # stable: the corrected ones first
         out += idx[:n]
     return [out[i] for i in g.permutation(len(out))]
 
@@ -151,6 +153,7 @@ def live(ambient):
                         l = st["ledger"][want]
                         if ok: l["numa"] += 1; l["last"] = st["day"]; l["right"] = True
                         elif l["right"]: l["mima"] += 1
+                    if want == U: (st.setdefault("wrong", set()).discard if ok else st.setdefault("wrong", set()).add)(i)
                     st["heard"][i] = st["day"]
                     out.write(json.dumps({"day": st["day"] + 1, "moment": int(m), "matron": texts[i], "she": answers.get(r, SILENT),
                                           "right": bool(ok), "matron_replies": answers[want], "fresh": bool(fresh)}, ensure_ascii=False) + "\n")
