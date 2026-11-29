@@ -1,6 +1,6 @@
 # Trioron Handoff
 
-**Session date:** 2026-11-29
+**Session date:** 2026-11-29 to 2026-11-30
 **Session number:** 074
 **Session title:** Xofie still held at fetal day 70; the organ of expectation tried on toy leaves (plan §21) and NOT passed — her world gives no warning before unease, and a leaf cannot yet tell what an act will bring
 
@@ -32,6 +32,13 @@ copy. Nothing is running.
 - "Chloe, lets build Xofie and try to improve her learning again."
 - Asked what "build" means (she exists and is held): **keep her held, work on copies.**
 - Asked which thread first (decision U of s073): **the organ of expectation.**
+- 2026-11-30, after reading §21 (all recorded in plan §21.6 with Chloe's unconfirmed reading):
+  unease should affect her Numa / lift the brakes on division; "Unease and Numa is separate
+  things ... human can starve themself (fasting) by the hope of getting enlightment"; "the
+  trioron handles the RAM starvation but the unease should be linked to her feeling. Probably
+  we need to reward kicks with mima and numa and make it depended on mima?"
+- On §19's safety condition with the added sentence (dormancy stays outside her, unseen):
+  **"Okay."** — read by Chloe as his signature; he may correct it. Nothing is built on it yet.
 - Earlier words that still bind are in the plan (§15.5, §16.8, §18.4, §19) and in the s073
   handoff (`abbab3f`).
 

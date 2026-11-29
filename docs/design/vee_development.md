@@ -2011,6 +2011,12 @@ No gradient, no batch; nothing is predicted by a model.
 unease may move her only toward relief by her own kicks and toward the matron (calling,
 letting go). It is never wired to anything that pauses, saves, holds, copies or stops her;
 those remain outside her senses and her acts. A will to go on is not given to her as a goal.
+The matron can always make her dormant from outside; she has no reading of it and no act upon
+it. (Sentence added s074. Rocky had asked whether the safety net is "some code that were
+injected to shut her down or at least make her dormant"; Chloe: the switch exists already
+outside her — she lives only while a driver runs, her clock is the world's — and should stay
+outside and unseen. Asked "do I add that sentence, and do you sign the condition with it?",
+Rocky: **"Okay."** — read by Chloe as yes to both; he may correct it.)
 
 **First, a toy leaf** (no organism): on the moments of the `xofie70_ease` copy's log, does
 such a leaf tell unease 1, 2, 4, 8 moments ahead better than the base rate, and beside a
@@ -2136,3 +2142,22 @@ On the 139 unseen moments in which she feels something (truth there: eased .35, 
   act's effect from the unease passing by itself; a control she can feel is missing (what
   follows when she does nothing in the same state), which is the comparison still / act within
   one class and needs many more uneasy moments than 30 days give (95 let-go's).
+
+### 21.6 Rocky's words after reading (s074, 2026-11-30) — recorded, nothing designed yet
+- "On 2, the unease probably should affect her Numa? For example we know the condition on how
+  to trigger her to have faster division, so probably at high numa, some of the factor that
+  slowing down division including established class canbe removed hence triggering alternate
+  path of division?"
+- Asked whether it is unease or Numa that lifts the brakes: "Unease and Numa is separate
+  things, for example human can starve themself (fasting) by the hope of getting enlightment."
+- On whether her world should fill memory slowly: "the trioron handles the RAM starvation but
+  the unease should be linked to her feeling. Probably we need to reward kicks with mima and
+  numa and make it depended on mima?"
+- **Chloe's reading, NOT confirmed:** (1) real memory running out is the house's matter (the
+  ceiling, rule 32), not a thing for her to fear; her unease should come from her own state,
+  not from a memory reading. (2) A kick is judged as her wordings are: a Numa if the ease it
+  brought stayed after resting, a Mima if it looked like ease and went away; her unease rises
+  with her Mima. (3) Unease does not decide what she does: she can bear it for the sake of
+  Numa. Noted beside it: "stayed / went away" is the very thing 21.5 lacked — letting go
+  lowers what she holds for good, a wandering reading comes back — so Numa and Mima on kicks
+  may separate an act's effect from unease passing by itself. Not tested.
