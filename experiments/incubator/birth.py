@@ -20,7 +20,7 @@ nothing she already has is hungry (thorough before broad, rule 19).
     python3 experiments/incubator/birth.py talk     speak to her (needs the reflex); nothing in her changes
 
 The stage file must say ``birth``.  Log: HOME/birth_log.pt and HOME/birth_exchanges.jsonl.
-Env: DAYS=30 EXCHANGES=24 DAY_BUDGET=900 TEST_DAYS=5 HORIZON=3 NEED=3 FRESH=5 COURT=0 SHARPEN=0 BALANCE=0 MATERIAL= WHO=matron|rocky (talk)
+Env: DAYS=30 EXCHANGES=24 DAY_BUDGET=900 TEST_DAYS=5 HORIZON=3 NEED=3 FRESH=5 COURT=0 SHARPEN=0 BALANCE=0 REPEAT=0 MATERIAL= WHO=matron|rocky (talk)
 """
 from __future__ import annotations
 import copy, json, math, os, sys, time
@@ -41,6 +41,8 @@ FRESH = E("FRESH", 5)           # a wording not heard for this many days asks ag
 COURT = E("COURT", 0)           # read at birth only: 1 = the fourth organ on the body sense and the sense of change from birth on
 SHARPEN = E("SHARPEN", 0)       # 1 = on a day she was corrected on a thing she has, her ear sees one reading one step sharper (rule 17)
 BALANCE = E("BALANCE", 0)       # 1 = half the day goes to what she is not taught, and the ones she was last corrected on are said again first
+REPEAT = E("REPEAT", 0)         # COPIES only (Rocky s074: "any boring repetition should discounted the gained Numa"): 1 = every exchange of every day is one and the same wording
+assert not REPEAT or "/copies/" in os.path.abspath(vb.HOME), "the repetition arm is tried on copies only (rule 27)"
 HUNGRY = 0.5                    # hunger above this = hungry (about two days without a Numa at HORIZON=3)
 LOG, TALK = f"{vb.HOME}/birth_log.pt", f"{vb.HOME}/birth_exchanges.jsonl"
 UNKNOWN, SILENT = "(I do not know that yet.)", "(says nothing)"
@@ -93,6 +95,7 @@ def plan_day(st: dict, lab, held, g) -> list[int]:
     stayed; the rest of the day's share repeats the wordings heard most lately, so the others
     go on resting."""
     U = len(ORDER)
+    if REPEAT: return [int(((lab == 0) & ~held).nonzero()[0])] * EXCHANGES
     if all(fed(st, f) for f in st["open"]) and len(st["open"]) < U:
         st["open"].append(len(st["open"])); st["opened"].append(st["day"])
     w = np.array([hunger(st, f) + 0.05 for f in st["open"]])
