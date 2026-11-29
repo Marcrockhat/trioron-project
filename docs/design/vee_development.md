@@ -1888,3 +1888,20 @@ although her body-sense classes do not grow. Chloe does not know yet why it fall
   more so every day (untaught .30 → .10). Chloe's reading: repetition explains the direction;
   the shared class is the ear's blur. Two copy tests follow from `gated` day 60:
   `BALANCE=1` (below) and a targeted sharpening (not built).
+
+**`balance` copy (`copies/xofie70_birth_balance`: `gated`'s day-60 body, then `BALANCE=1`,
+days 61–90; logs `xofie_birth_balance_s073*.log`; one copy, seed 0).** `BALANCE=1`: half the
+day's exchanges go to what she is not taught (not a quarter), and the ones she was last
+corrected on are said again first.
+
+| day | copy | unheard (control) | name | untaught never heard (control) | memory full |
+|---|---|---|---|---|---|
+| 75 | gated / balance | .92 / .97 (.92) | .83 / .83 | .10 / .30 (.30) | .88 / .87 |
+| 90 | gated / balance | .92 / .97 (.92) | .83 / .83 | .10 / .30 (.30) | .82 / .84 |
+
+In her life, before she is told (days 76–90): untaught questions right .88 of 180 (gated: .67
+of 90); those not heard for five days or more .95 of 155; facts .87 in both. So **correction
+does separate the near questions she is corrected on, when they are said as often as the
+facts** (rule 21's measure; Rocky's reading was right, Chloe's "they would still share a
+class" was wrong for these). Near questions she has NEVER heard stay at the control (.30).
+Memory full falls in this copy too; repetition is not its cause. Birth gate NOT passed.
