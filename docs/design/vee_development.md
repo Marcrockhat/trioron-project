@@ -2045,3 +2045,76 @@ wording .97, class mean .92. Written form: .56 / .47 / .42 (mean .48), taught .6
 but loses most of what a nearest-wording control finds in the same numbers; about 80 classes
 for 377 wordings, two steps of sight. The toy ears are weaker than Xofie's own on her copies
 (.92): 10 days before being addressed, no sharpening. Not a design yet.
+
+## 21. The toy leaf of expectation, read (s074; toy leaves only, 3 seeds; no organism touched)
+
+Rocky, s074: "lets build Xofie and try to improve her learning again" — asked what and which
+thread: she stays held, work on copies; the organ of expectation first (decision U).
+`experiments/incubator/expect_probe.py`, logs `expect_probe_s074.log`, `expect_probe_act_s074.log`.
+Lived: the `xofie70_ease` copy's fetal days 71–100 (2,880 moments, unease on), the 84 numbers
+her body sense reads, seen through the copy's body-sense blur as saved at day 100 (unease in
+2 steps: nothing / something). Unseen: the fetal gate's 5 probe days (480 moments, .18 strongly
+uneasy). The copy's body and log were only read (checksums of her body and the copy's unchanged).
+
+### 21.1 §19's question: unease H moments ahead — NOT better than the base rate
+Share right on "strongly uneasy (> .5) H moments from now"; base (never) .82 at every H.
+
+| H (moments) | toy leaf, mean of 3 seeds (each) | the copy's own body sense, classes voting | k-means, same vote (random channel not shown) | same as now |
+|---|---|---|---|---|
+| 1 | .84 (.84 .85 .83) | .85 | .89 (.88) | .90 |
+| 2 | .81 (.81 .81 .82) | .80 | .86 (.83) | .85 |
+| 4 | .77 (.79 .79 .74) | .73 | .78 (.79) | .78 |
+| 8 | .77 (.75 .79 .77) | .72 | .76 (.77) | .76 |
+
+- The leaf is at or under the base rate at every horizon, and under "same as now" and the
+  k-means at 1 and 2 moments. About 160–240 classes a leaf.
+- Coming unease when she feels NOTHING now: found by the leaf .00 / .00 / .14 / .02 (of 10, 19,
+  31, 41 such moments), by her own body sense .00 at every H. Nobody foresees it.
+- Coming strong unease when she is only a little uneasy now: the leaf finds .38 / .26 / .39 /
+  .15, her own body sense .46 / .35 / .27 / .21, the k-means .08 / .14 / .07 / .02. That is the
+  one thing the leaves do that the control does not, and it costs them false alarms.
+- **Why, read from the world (`world.py`), not a fault of the leaf alone:** unease begins when
+  the world's "memory full" switch turns on, a random switch with nothing before it (of 66
+  beginnings in the lived days, 33 at the switch itself, 3 at her own hold; the rest are the
+  reading wandering across .80). There is nothing in her world that announces unease, so
+  there is nothing to expect. What can be told ahead is only that it lasts.
+
+### 21.2 What does have a consequence: her own act (read from the copy's log, no leaf)
+With the world full before and after, mean change of unease in one moment: still +.04, work
+−.04, **hold +.10, let go −.24**, mark −.05, wipe −.05 (sd about .3 each: the reading wanders
+as much as an act moves it). World full and holding 0 / 1 / 2 / 3 / 4: strongly uneasy .19 /
+.32 / .54 / .80 / .94. So in her world unease is a consequence of what she holds, and letting
+go is the relief. This is what an organ of expectation would have to hold for her.
+
+### 21.3 A leaf that reads the moment WITH the act about to be made (`expect_probe.py act`) — NOT passed
+Label from the world one moment later: eased (unease fell by more than .1) / tighter / neither.
+On the 139 unseen moments in which she feels something (truth there: eased .35, tighter .30):
+
+| reader | label right for the act she made | expects to be eased by: still / work / hold / let go / mark / wipe |
+|---|---|---|
+| toy leaf, seed 0 / 1 / 2 | .36 / .34 / .33 | .22 .40 .35 **.47** .41 .37 / .12 .19 .09 **.43** .29 .35 / .03 .39 .37 **.70** .46 .47 |
+| k-means, same vote | .46 | .05 .18 .01 **.83** .01 .22 |
+| truth, lived (eased after that act) | | .29 .34 .19 **.53** .36 .29 |
+
+- In every seed the leaf expects relief from letting go more than from any other act, but it
+  expects nearly as much from any kick (seed 0: hold .35 against let go .47), and its label is
+  right no more often than chance among three. The k-means on the same numbers separates
+  letting go from holding cleanly (.83 against .01).
+- Chloe's readings, not tested: (1) the reading's wander is as large as an act's effect, so one
+  moment's label is mostly noise, and a class's present members are few; (2) she kicks more when
+  uneasy and a high reading falls back by itself, so "any kick, then eased" is partly true in
+  her life (wipe and mark: eased .29 and .36); (3) the leaf's grouping is formed by all 84
+  numbers and the act is 6 of them, while labels move a moment between classes only when a
+  class of that label already exists.
+- So §19's leaf as drafted is NOT a design yet, on either question. Nothing of it is built on
+  an organism or a copy, and §19's safety condition is still unsigned.
+
+### 21.4 For Rocky
+1. Her world has no warning before unease. Either expectation is about her own acts only
+   (21.2), or the world must be given signs that come before (memory filling slowly rather
+   than by a switch). The second changes her world, not her layout; for a ruling.
+2. The label after one moment is too noisy. To try on toy leaves: the label taken over the
+   next few moments (mean change), and the sense of change (which already reads the echo and
+   how memory moved, and knows 5 of 5 kicks) as the organ the world labels, instead of a new leaf.
+3. Whether a plain vote per (class, act) on an organ she already has — no new leaf — is
+   acceptable as her expectation; it is what the k-means row does and it works there.

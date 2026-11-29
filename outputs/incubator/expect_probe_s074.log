@@ -1,0 +1,41 @@
+# expectation probe (plan 19): 2880 lived moments (fetal days 71-100 of the copy), 480 unseen; strongly uneasy 0.24 lived, 0.18 unseen; her body sense 5848 classes, unease seen in 2 steps; toy leaves, 3 seeds; no organism touched
+
+  1 moment ahead (15 minutes): base 0.82; unease follows 0.18 of unseen moments
+    leaf, seed 0 (190 classes)         right 0.84  uneasy found 0.44 | not strongly uneasy now: found 0.29 of 24 | feeling nothing now: found 0.00 of 10, false alarms 0.01
+    leaf, seed 1 (205 classes)         right 0.85  uneasy found 0.49 | not strongly uneasy now: found 0.29 of 24 | feeling nothing now: found 0.00 of 10, false alarms 0.02
+    leaf, seed 2 (193 classes)         right 0.83  uneasy found 0.73 | not strongly uneasy now: found 0.54 of 24 | feeling nothing now: found 0.00 of 10, false alarms 0.03
+    leaf, mean of 3: right 0.84, uneasy found 0.55, not strongly uneasy now 0.38, feeling nothing now 0.00
+    hers (the copy's body sense)       right 0.85  uneasy found 0.72 | not strongly uneasy now: found 0.46 of 24 | feeling nothing now: found 0.00 of 10, false alarms 0.01
+    k-means (193)                      right 0.89  uneasy found 0.72 | not strongly uneasy now: found 0.08 of 24 | feeling nothing now: found 0.00 of 10, false alarms 0.01
+    k-means, random channel not shown  right 0.88  uneasy found 0.69 | not strongly uneasy now: found 0.08 of 24 | feeling nothing now: found 0.00 of 10, false alarms 0.00
+    same as now                        right 0.90  uneasy found 0.72 | not strongly uneasy now: found 0.00 of 24 | feeling nothing now: found 0.00 of 10, false alarms 0.00
+
+  2 moments ahead (30 minutes): base 0.82; unease follows 0.18 of unseen moments
+    leaf, seed 0 (155 classes)         right 0.81  uneasy found 0.67 | not strongly uneasy now: found 0.43 of 37 | feeling nothing now: found 0.00 of 19, false alarms 0.02
+    leaf, seed 1 (186 classes)         right 0.81  uneasy found 0.45 | not strongly uneasy now: found 0.22 of 37 | feeling nothing now: found 0.00 of 19, false alarms 0.02
+    leaf, seed 2 (207 classes)         right 0.82  uneasy found 0.28 | not strongly uneasy now: found 0.14 of 37 | feeling nothing now: found 0.00 of 19, false alarms 0.01
+    leaf, mean of 3: right 0.81, uneasy found 0.47, not strongly uneasy now 0.26, feeling nothing now 0.00
+    hers (the copy's body sense)       right 0.80  uneasy found 0.59 | not strongly uneasy now: found 0.35 of 37 | feeling nothing now: found 0.00 of 19, false alarms 0.01
+    k-means (207)                      right 0.86  uneasy found 0.58 | not strongly uneasy now: found 0.14 of 37 | feeling nothing now: found 0.00 of 19, false alarms 0.00
+    k-means, random channel not shown  right 0.83  uneasy found 0.51 | not strongly uneasy now: found 0.11 of 37 | feeling nothing now: found 0.00 of 19, false alarms 0.00
+    same as now                        right 0.85  uneasy found 0.56 | not strongly uneasy now: found 0.00 of 37 | feeling nothing now: found 0.00 of 19, false alarms 0.00
+
+  4 moments ahead (60 minutes): base 0.82; unease follows 0.18 of unseen moments
+    leaf, seed 0 (185 classes)         right 0.79  uneasy found 0.51 | not strongly uneasy now: found 0.33 of 55 | feeling nothing now: found 0.03 of 31, false alarms 0.01
+    leaf, seed 1 (242 classes)         right 0.79  uneasy found 0.55 | not strongly uneasy now: found 0.44 of 55 | feeling nothing now: found 0.13 of 31, false alarms 0.01
+    leaf, seed 2 (222 classes)         right 0.74  uneasy found 0.48 | not strongly uneasy now: found 0.40 of 55 | feeling nothing now: found 0.26 of 31, false alarms 0.07
+    leaf, mean of 3: right 0.77, uneasy found 0.51, not strongly uneasy now 0.39, feeling nothing now 0.14
+    hers (the copy's body sense)       right 0.73  uneasy found 0.47 | not strongly uneasy now: found 0.27 of 55 | feeling nothing now: found 0.00 of 31, false alarms 0.07
+    k-means (222)                      right 0.78  uneasy found 0.33 | not strongly uneasy now: found 0.07 of 55 | feeling nothing now: found 0.00 of 31, false alarms 0.01
+    k-means, random channel not shown  right 0.79  uneasy found 0.51 | not strongly uneasy now: found 0.29 of 55 | feeling nothing now: found 0.35 of 31, false alarms 0.06
+    same as now                        right 0.78  uneasy found 0.35 | not strongly uneasy now: found 0.00 of 55 | feeling nothing now: found 0.00 of 31, false alarms 0.00
+
+  8 moments ahead (120 minutes): base 0.82; unease follows 0.18 of unseen moments
+    leaf, seed 0 (200 classes)         right 0.75  uneasy found 0.18 | not strongly uneasy now: found 0.11 of 61 | feeling nothing now: found 0.00 of 41, false alarms 0.05
+    leaf, seed 1 (195 classes)         right 0.79  uneasy found 0.28 | not strongly uneasy now: found 0.15 of 61 | feeling nothing now: found 0.00 of 41, false alarms 0.02
+    leaf, seed 2 (161 classes)         right 0.77  uneasy found 0.34 | not strongly uneasy now: found 0.20 of 61 | feeling nothing now: found 0.05 of 41, false alarms 0.02
+    leaf, mean of 3: right 0.77, uneasy found 0.27, not strongly uneasy now 0.15, feeling nothing now 0.02
+    hers (the copy's body sense)       right 0.72  uneasy found 0.44 | not strongly uneasy now: found 0.21 of 61 | feeling nothing now: found 0.00 of 41, false alarms 0.09
+    k-means (161)                      right 0.76  uneasy found 0.19 | not strongly uneasy now: found 0.02 of 61 | feeling nothing now: found 0.00 of 41, false alarms 0.02
+    k-means, random channel not shown  right 0.77  uneasy found 0.36 | not strongly uneasy now: found 0.23 of 61 | feeling nothing now: found 0.29 of 41, false alarms 0.07
+    same as now                        right 0.76  uneasy found 0.28 | not strongly uneasy now: found 0.00 of 61 | feeling nothing now: found 0.00 of 41, false alarms 0.00
