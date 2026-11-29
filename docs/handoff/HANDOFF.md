@@ -13,7 +13,8 @@ eases, holding tightens); a leaf that reads the moment with the act gets the ord
 acts right but is under a k-means on the same numbers. Rocky then redirected: unease should be her feeling, tied to Mima, with Numa and
 Mima computed from her internal state and division left alone. A read-only probe shows such
 a measure exists: her lost distinctions jump thirteenfold exactly where "memory full" was
-lost. Nothing is built on an organism or a copy. Nothing is running.
+lost. Nothing is built on an organism. A measuring trial of the inner ledger runs on three new
+copies (see NEXT 0).
 
 ## READ THIS FIRST (s075)
 - Read `docs/design/matron_rules.md` and `docs/design/vee_development.md` **§21 and §22** (this
@@ -44,6 +45,11 @@ lost. Nothing is built on an organism or a copy. Nothing is running.
 - "i think there's internal state that can be calculated to calculate the mima and numa. The
   division is not numa and mima, it will be a loop if decided by numa and mima hence it
   shouldn't be that way."
+- On §22.2: "1. Yes." (unease comes from Mima and replaces the memory-based unease). "On 2
+  what I mean is you need to check this: any interaction of you in her early stages should
+  rise her Numa because it should be exciting and new for her. Any prolonged silence should
+  raise Mima and any boring repetition should discounted the gained Numa. 3. Yes you can try
+  it on the copy."
 - Earlier words that still bind are in the plan (§15.5, §16.8, §18.4, §19) and in the s073
   handoff (`abbab3f`).
 
@@ -169,7 +175,16 @@ together. No label, no hidden state, no matron.
 5. Why her embryo days were seven times faster than Wile's. 6. Carried from s072 (`c8b0022`).
 
 ## NEXT (s075)
-0. Nothing is running.
+0. **A copy trial was started 2026-11-30 and may still be running or have been killed** (check
+   the last line of each log): `for arm in silent talk repeat; do DAYS=15 python3
+   experiments/incubator/inner_trial.py $arm >> outputs/incubator/inner_trial_${arm}_s074.log
+   2>> outputs/incubator/inner_trial_${arm}_s074.err; done` — resumable, the same command goes
+   on from the last saved day. Copies `copies/xofie70_inner_{silent,talk,repeat}` (new), each
+   with `inner_ledger.pt` beside its body. Rocky's yes: "Yes you can try it on the copy."
+   It MEASURES only (the inner ledger of plan §22, `inner.py`); unease from Mima is not wired
+   yet — its scale is to be taken from this trial. Rocky's three expectations to read from it:
+   the matron's interaction raises her Numa; prolonged silence raises Mima; boring repetition
+   discounts gained Numa ("you need to check this"). Not yet written into the plan (§23 to come).
 1. Rocky's answers to Y and Z (then W, X); nothing is built before them.
 2. If he prefers the other thread: birth learning on copies (open items 2 and 3).
 3. To hear a copy: `VEE_HOME=outputs/incubator/copies/xofie70_birth WHO=rocky python3
