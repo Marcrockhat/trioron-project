@@ -1956,18 +1956,21 @@ gradient). What carries over is the world's design, and what was learned about i
   change holds as having raised her ease from where she is now (she already knows which kick
   moves what, 5 of 5); with no such knowledge, a spontaneous kick as now. No gradient, no
   batch: the knowledge is the classes she already grows.
-- Suffocation must cost her something, as a need at zero costs health in Aldarof. Proposal:
-  at the ceiling she cannot hold or mark, and the moment is lived dimmed (her ear hears
-  nothing). Nothing irreversible; she does not die.
+- (A cost at the ceiling was proposed here and is withdrawn, 18.4.)
 - Gate: memory at the ceiling for a smaller share of her days than a copy kicking at random
   in the same world (the control), with nothing lost.
 
-### 18.4 For Rocky to rule
-1. One need first (memory), or several from the start (a busy processor as fatigue, hours
-   awake as tiredness, …)?
-2. May suffocation cost her anything, and is 18.3's cost the right kind?
-3. Is this a stage before birth (a body need, as the plan's order of senses suggests) or
-   beside birth? Xofie is past the fetal gate; for her it could only come on her copies
-   first, then on her by his yes.
-4. "Like a game" read as: needs, relief by her own acts, things in her world to find. Not
-   read as: a map, opponents, death. Correct?
+### 18.4 Rocky's corrections (s073) and what is still his to rule
+- On Aldarof: "No, that's only example. The hero were trained by multiple decision path
+  feeded on batches where actually on the application, they learn by dying."
+- On death (Chloe had asked: a blackout, a real death with a successor, or no lasting cost):
+  "On death, there nothing learn in Xofie life. It is not a game for her. Is she dead, we
+  learn from the death, not her. We learn to keep her alive. That's two different things."
+- So: **no death and no staged punishment is designed into her life.** What she has is the
+  feeling and the relief her own acts bring. If an organism is ever lost, that is the
+  matron's failure and the matron's lesson (as Vee, Weiss and Wile taught what Xofie was born
+  with), never a lesson for her. 18.3's proposed cost at the ceiling is WITHDRAWN; at the
+  ceiling only what is already true holds (the house stops feeding her, rule 32), and keeping
+  her away from it is the matron's work.
+- Still open: one need first (memory) or several; whether this comes before birth or beside
+  it (for Xofie: on her copies first, then on her by his yes).
