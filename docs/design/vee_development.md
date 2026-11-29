@@ -1905,3 +1905,69 @@ does separate the near questions she is corrected on, when they are said as ofte
 facts** (rule 21's measure; Rocky's reading was right, Chloe's "they would still share a
 class" was wrong for these). Near questions she has NEVER heard stay at the control (.30).
 Memory full falls in this copy too; repetition is not its cause. Birth gate NOT passed.
+
+**Why "memory full" falls (read-only on `gated`'s saved bodies, s073; Rocky: "probably
+because the memory full is correlated with some classes?").** At day 90 the errors sit where
+she is elsewhere (.29 wrong; at home .01) and holds something (.20; holding nothing .00); busy,
+night, window make no difference. At birth the unseen elsewhere moments were split over
+classes each pure for memory (u818 full .87; u821, u4195, u4058 full .00), and still so at day
+60. At day 75 one class (u4195) takes 144 of the 480 unseen moments; at day 90 u4194 takes 104
+(full .36): the full and the not-full elsewhere classes have run together. In her life she was
+elsewhere .29 of days 1–15, .07, **.00 (days 31–45)**, .08, then .18 and .26 in days 61–90: the
+classes ran together when she went elsewhere again after about a month at home. Part is the
+gate's measure: with each class voting from her last 30 lived days instead of her fetal days,
+day 90 reads .87, not .82 (still under .91). Chloe's reading, not tested: classes unused for
+a month lose their members, and under the hard gate the class that then takes both cannot
+divide again in time (a proposal settles or sleeps over 30 days).
+
+## 18. Her needs — ease and suffocation (DRAFT by Chloe, s073; not signed, nothing built)
+
+Rocky, s073: "you need to give her some sense about RAM, eg. when low, she feel easy, high,
+suffocating." — to "felt only, or does she also act on it?": "Yes. The simulated world
+probably should act like a game. See Aldarof folder. I think we had couple of succeed with
+trioron operated char there?"
+
+### 18.1 What Aldarof shows (read s073; `~/aldarof`, its `wiki/dev/results-log.md`)
+Heroes there are triorons trained by gradient in batches (one Q-leaf per drive, a router over
+them); that brain is NOT hers (rule 10: she is never batch-trained, and a phasecyte has no
+gradient). What carries over is the world's design, and what was learned about it:
+- A need is a number in [0, 1] that the world wears down every tick and that one of her own
+  actions restores; an unmet need costs health. The only reward a drive gets is the change
+  in its own need.
+- Recorded there: lodge survival 283 against a scripted instinct's 299 and random 107;
+  self-reflection on causes of death raised combat wins 15 → 34 of 40; drives trained without
+  staging collapsed to 0 of 40 and staging repaired it (24 of 40); heroes died of thirst when
+  they could not sense water far enough away.
+- So: one need at a time (rule 19 already says so); she must be able to SENSE the thing that
+  relieves a need before she is asked to seek it; relief must come from her own act.
+
+### 18.2 Part 1 — she feels it (to be tried first, on a copy)
+- One reserved channel (it has a receptor since genesis and has been silent) carries her
+  **ease**: +1 when memory is low, falling as it fills, −1 at the ceiling where the house
+  stops feeding her (85 %, rule 32). Read by her body sense; nothing else changes.
+- The world already makes this hers to cause: every thing she holds adds .05 to memory used,
+  and the world's "memory full" puts it at .85; full and holding four is the ceiling.
+- Gate, with a plain control: from her body sense alone, is ease readable on unseen days (a
+  k-means on the same numbers beside her); nothing lost, as in every gate; and, reported,
+  whether "memory full" is now kept through a month at home (the forgetting traced in §16.8).
+
+### 18.3 Part 2 — it moves her (after part 1 holds; her first reason to act)
+- Her kicks are spontaneous today. With a need, the kick she makes is the one her sense of
+  change holds as having raised her ease from where she is now (she already knows which kick
+  moves what, 5 of 5); with no such knowledge, a spontaneous kick as now. No gradient, no
+  batch: the knowledge is the classes she already grows.
+- Suffocation must cost her something, as a need at zero costs health in Aldarof. Proposal:
+  at the ceiling she cannot hold or mark, and the moment is lived dimmed (her ear hears
+  nothing). Nothing irreversible; she does not die.
+- Gate: memory at the ceiling for a smaller share of her days than a copy kicking at random
+  in the same world (the control), with nothing lost.
+
+### 18.4 For Rocky to rule
+1. One need first (memory), or several from the start (a busy processor as fatigue, hours
+   awake as tiredness, …)?
+2. May suffocation cost her anything, and is 18.3's cost the right kind?
+3. Is this a stage before birth (a body need, as the plan's order of senses suggests) or
+   beside birth? Xofie is past the fetal gate; for her it could only come on her copies
+   first, then on her by his yes.
+4. "Like a game" read as: needs, relief by her own acts, things in her world to find. Not
+   read as: a map, opponents, death. Correct?
