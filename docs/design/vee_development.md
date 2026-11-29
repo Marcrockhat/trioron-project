@@ -2118,3 +2118,21 @@ On the 139 unseen moments in which she feels something (truth there: eased .35, 
    how memory moved, and knows 5 of 5 kicks) as the organ the world labels, instead of a new leaf.
 3. Whether a plain vote per (class, act) on an organ she already has — no new leaf — is
    acceptable as her expectation; it is what the k-means row does and it works there.
+
+### 21.5 Two variants of 21.3, the same day (logs `expect_probe_act_look{1,4}_s074.log`) — neither passes
+- **The label taken over the next 4 moments** (`LOOK=4`; truth, unseen and feeling something:
+  eased .47): leaf right .38 / .32 / .40, k-means .52. The leaf expects relief from let go .63 /
+  .36 / .69 and from hold .14 / .17 / .24, but also from mark (.57 / .29 / .58). In her life,
+  over 4 moments, work, mark and wipe are followed by ease about as often as not (.54 / .52 /
+  .49; let go .66, hold .27, still .33): she kicks when uneasy and unease falls back by itself.
+  A longer look makes "any kick eases" MORE true for her, not less. The k-means now expects
+  ease from work (.74) and mark (.66) too.
+- **No new leaf: a class of the copy's own body sense together with the act, voting** (item 3
+  of 21.4): label right .36 (1 moment) / .31 (4 moments), at chance; yet it orders the two acts
+  that matter: eased by let go .49 / .65, by hold .00 / .00.
+- So what every reader gets is the ORDER (let go eases, hold does not); none tells what will
+  follow a given moment. And her restlessness itself teaches her that kicking eases. Chloe's
+  reading: with random kicks made more often when uneasy, the world's label cannot separate an
+  act's effect from the unease passing by itself; a control she can feel is missing (what
+  follows when she does nothing in the same state), which is the comparison still / act within
+  one class and needs many more uneasy moments than 30 days give (95 let-go's).

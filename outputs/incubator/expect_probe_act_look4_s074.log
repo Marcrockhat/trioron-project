@@ -1,0 +1,13 @@
+# label: mean unease over the next 4 moment(s) against now
+# act mode: 2876 lived moments, 476 unseen (136 in which she feels something); eased = unease fell by more than 0.1; after the act she made, unseen and feeling something: eased 0.47, tighter 0.30
+    leaf, seed 0 (208 classes) right 0.38  eased found 0.52, false 0.49 | expects to be eased by: still 0.49  work 0.42  hold 0.14  let go 0.63  mark 0.57  wipe 0.34
+    leaf, seed 1 (142 classes) right 0.32  eased found 0.20, false 0.17 | expects to be eased by: still 0.12  work 0.26  hold 0.17  let go 0.36  mark 0.29  wipe 0.32
+    leaf, seed 2 (201 classes) right 0.40  eased found 0.58, false 0.31 | expects to be eased by: still 0.34  work 0.37  hold 0.24  let go 0.69  mark 0.58  wipe 0.42
+    k-means (201)              right 0.52  eased found 0.61, false 0.19 | expects to be eased by: still 0.34  work 0.74  hold 0.10  let go 0.57  mark 0.66  wipe 0.37
+    hers (class, act) voting   right 0.31  eased found 0.30, false 0.19 | expects to be eased by: still 0.11  work 0.51  hold 0.00  let go 0.65  mark 0.36  wipe 0.33
+    truth, lived: after 'still' (615 moments) eased 0.33, tighter 0.38
+    truth, lived: after 'work' (114 moments) eased 0.54, tighter 0.16
+    truth, lived: after 'hold' (94 moments) eased 0.27, tighter 0.30
+    truth, lived: after 'let go' (95 moments) eased 0.66, tighter 0.12
+    truth, lived: after 'mark' (91 moments) eased 0.52, tighter 0.19
+    truth, lived: after 'wipe' (104 moments) eased 0.49, tighter 0.16

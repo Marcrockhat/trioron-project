@@ -20,7 +20,7 @@ Readers, each asked "strongly uneasy (> .5) H moments from now?":
 Printed per reader: right; strongly uneasy moments ahead found; of those, the ones found when
 she is not strongly uneasy now; and when she feels nothing at all now (with false alarms there).
 
-    python3 experiments/incubator/expect_probe.py        Env: SEEDS=3 HORIZONS=1,2,4,8
+    python3 experiments/incubator/expect_probe.py        Env: SEEDS=3 HORIZONS=1,2,4,8 LOOK=1
 
 ``act`` (s074, after the first reading: her world's unease starts on a switch nothing announces,
 so there is nothing to foresee in it; what does have a consequence is her own act).  The leaf
@@ -49,6 +49,7 @@ SEEDS = int(os.environ.get("SEEDS", 3))
 HORIZONS = [int(h) for h in os.environ.get("HORIZONS", "1,2,4,8").split(",")]
 STRONG, DAYS_ON = 0.5, 30
 NEITHER, UNEASY, EASED = 0, 1, 2
+LOOK = int(os.environ.get("LOOK", 1))           # act mode: moments after the act over which the world's label is taken
 STEP, ECHO = 0.1, slice(100 - 64, 106 - 64)      # act mode: a change of unease that counts; the echo flags inside the body sense's numbers
 
 
@@ -101,12 +102,14 @@ def with_act(P, acts):
 
 def act_mode(body, P, Pp, u, up, A, Ap, pool, blur):
     from world import ACTIONS
-    def after(u):                                   # what the next moment brought: -1 for the last moment
-        d = u[1:] - u[:-1]
-        return torch.cat([torch.where(d < -STEP, EASED, torch.where(d > STEP, UNEASY, NEITHER)), torch.tensor([-1])])
+    def after(u):                                   # what the next LOOK moments brought (their mean against now)
+        d = u.unfold(0, LOOK, 1)[1:].mean(1) - u[:-LOOK]
+        return torch.where(d < -STEP, EASED, torch.where(d > STEP, UNEASY, NEITHER))
     y, yp = after(u), after(up)
-    Q, Qp = with_act(P[:-1], A[1:]), with_act(Pp[:-1], Ap[1:])
-    y, yp, felt = y[:-1], yp[:-1], up[:-1] > 0
+    n, m = len(y), len(yp)
+    Q, Qp, Pp, A, u = with_act(P[:n], A[1:n + 1]), with_act(Pp[:m], Ap[1:m + 1]), Pp[:m + 1], A[:n + 1], u[:n + 1]
+    felt = up[:m] > 0
+    print(f"# label: mean unease over the next {LOOK} moment(s) against now")
     g = torch.Generator().manual_seed(11)
     pool = with_act(pool, torch.randint(0, 6, (len(pool),), generator=g))       # the echo is alive at this leaf's genesis
     pool[:, ECHO.stop] = torch.randint(0, 5, (len(pool),), generator=g) / 2.0 - 1  # and what she holds
@@ -132,6 +135,9 @@ def act_mode(body, P, Pp, u, up, A, Ap, pool, blur):
     C = kmeans(Q, ncls, body.seed)
     km = lambda M: vote(torch.cdist(Q, C).argmin(1), y, torch.cdist(M, C).argmin(1))
     report(f"k-means ({ncls})", km(Qp), [km(with_act(Pp[:-1], a)) for a in range(6)])
+    hers, hersp = body.read(torch.cat([torch.zeros(n, vb.LANG), P[:n]], 1))[0], body.read(torch.cat([torch.zeros(m, vb.LANG), Pp[:-1]], 1))[0]
+    pair = lambda c, a: c * 6 + torch.as_tensor(a)  # no new leaf: a class of the copy's own body sense and the act, voting
+    report("hers (class, act) voting", vote(pair(hers, A[1:]), y, pair(hersp, Ap[1:m + 1])), [vote(pair(hers, A[1:]), y, pair(hersp, a)) for a in range(6)])
     for a in range(6):                              # what really followed each act, lived moments in which she felt something
         m = (A[1:] == a) & (u[:-1] > 0)
         print(f"    truth, lived: after '{ACTIONS[a]}' ({int(m.sum())} moments) eased {(y[m] == EASED).float().mean():.2f}, tighter {(y[m] == UNEASY).float().mean():.2f}")
