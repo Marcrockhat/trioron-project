@@ -2,152 +2,114 @@
 
 **Session date:** 2026-11-29 to 2026-11-30
 **Session number:** 074
-**Session title:** Xofie still held at fetal day 70; the organ of expectation tried on toy leaves (plan §21) and NOT passed; Rocky's turn: unease is her feeling and depends on Mima, Numa and Mima are read from her internal state, division is never decided by them — a first inner measure found read-only (plan §22)
+**Session title:** Xofie still held at fetal day 70. Expectation tried on toy leaves and not passed (§21); inner Numa / Mima measured on copies (§22–23), does not mark silence; then Rocky's question on blur: sharp and blurred throwaway bodies on four seeds show NEITHER design is reliable, and that results carry hidden luck (§24)
 
-**Summary.** Rocky: "lets build Xofie and try to improve her learning again". Asked, he chose:
-she stays held and work goes on copies; the organ of expectation first. §19's toy leaf was
-written and run (no organism touched, the unease copy only read). It does not tell unease
-ahead better than the base rate, and the reason is mostly her world: unease starts on a
-random switch with nothing before it. What has a consequence is her own act (letting go
-eases, holding tightens); a leaf that reads the moment with the act gets the order of the
-acts right but is under a k-means on the same numbers. Rocky then redirected: unease should be her feeling, tied to Mima, with Numa and
-Mima computed from her internal state and division left alone. A read-only probe shows such
-a measure exists: her lost distinctions jump thirteenfold exactly where "memory full" was
-lost. The inner ledger was then run, measuring only, on three new copies for 15 days (talk,
-repeat, silent; plan §23): talking gives three times the settled distinctions of silence but
-the same share lost again; repetition halves that; silence showed no rise of Mima. Unease
-from Mima is NOT wired: as measured it would not make silence uneasy (decision Z). Nothing is
-built on an organism. The silent copy was run on to day 42: still no rise of Mima; the time guard stopped it at day 43 (§23.5).
+**Summary.** Rocky: "lets build Xofie and try to improve her learning again"; she stays held,
+work on copies. (1) §19's toy leaf of expectation does not pass: her world gives no warning
+before unease. (2) Rocky: unease is her feeling and depends on Mima; Numa and Mima come from
+her internal state; division is never decided by them. An inner ledger (her own distinctions,
+gained / kept / lost) was built and run on three copies: talk triples settled distinctions,
+repetition halves that, silence does not raise Mima even in 42 days. Nothing wired. (3) Rocky:
+"I think we have moved too far"; "Our problem raised since we put blur in her world. Probably
+instead of blur the random channel as noise is enough. Can you check it?" Checked on throwaway
+bodies, four seeds: sharp passes the fetal gate on 2 of 4, blurred on 1 of 4 (Xofie); blur
+costs 2.4 times the classes; the blurred ear fails to form in 4 of 12 raisings; a short exact
+echo repairs the sharp ear on 3 of 4 seeds. Rocky: "class formation need to be adjusted for
+the type of data. And different type of data need a different treatment (echo, blur, probably
+something else)." Nothing is built on an organism; nothing in the plan's design is changed
+yet (§24.5 is a draft for him).
 
 ## READ THIS FIRST (s075)
-- Read `docs/design/matron_rules.md` and `docs/design/vee_development.md` **§21, §22 and §23** (this
-  session; §23 is the three-copy trial; §21.6 and §22.2 hold Rocky's latest words and Chloe's unconfirmed reading), **§19** (the draft and its unsigned safety condition), **§18** (unease), **§16.8**
-  (birth diagnosed), **§15** (Xofie).
+- Read `docs/design/matron_rules.md` and `docs/design/vee_development.md` **§24** (the blur
+  check; start here), then §23, §22, §21 (this session), §19, §18, §16.8, §15.
 - **One living organism, on this PC only, uncommitted:** `outputs/incubator/xofie/` — Xofie
-  ("she"), 100 days old, held at fetal day 70, stage file `fetal`, never addressed. `body.pt`
-  untouched since 2026-11-27 19:24 (md5 checked before and after this session's runs). Also
-  `body_embryo_day30.pt`, `body_fetal_gate_day70.pt`, logs, `sense.pt`.
+  ("she"), 100 days old, held at fetal day 70, stage file `fetal`, never addressed. Three
+  organs: ear 188 classes, body sense 2,094, sense of change 447; 35.2 million numbers held;
+  `body.pt` 212 MB, untouched since 2026-11-27 19:24. Only read this session.
 - **Three retired, never delete, overwrite or refit:** `wile/`, `weiss/`, `vee/`.
-- Copies under `outputs/incubator/copies/` (not organisms; ~200–660 MB per saved body):
-  `xofie30_{all,two,plain}`, `xofie70_birth` (talk works on it), `xofie70_birth_{sharp,court,
-  rich,gated,balance}`, `xofie70_{ease,calm}` (the unease trial, fetal day 100). `gated` keeps
-  `body_day{15..90}.pt`. New in s074: `xofie70_inner_{silent,talk,repeat}` (each with
-  `inner_ledger.pt`); no older copy was changed.
+- Copies under `outputs/incubator/copies/` (not organisms; 18 GB in all): the s073 ones
+  (`xofie30_*`, `xofie70_birth*`, `xofie70_{ease,calm}`); new in s074: `xofie70_inner_{silent,
+  talk,repeat}` (inner ledger), and the THROWAWAY bodies of §24: `sharp_noise_check`,
+  `echo_sharp_*`, `burn_sharp_{1..3}`, `burn_blur_{1..8}`, `chk_{sharp,echo2,blur}_s{1..3}`.
+  The throwaways are raised from genesis, are not organisms, and may be deleted when Rocky
+  agrees (rule 26 protects homes, not these).
 - She cannot be moved to another PC by git.
 
 ## Rocky's words this session (s074)
-- "Chloe, lets build Xofie and try to improve her learning again."
-- Asked what "build" means (she exists and is held): **keep her held, work on copies.**
-- Asked which thread first (decision U of s073): **the organ of expectation.**
-- 2026-11-30, after reading §21 (all recorded in plan §21.6 with Chloe's unconfirmed reading):
-  unease should affect her Numa / lift the brakes on division; "Unease and Numa is separate
-  things ... human can starve themself (fasting) by the hope of getting enlightment"; "the
-  trioron handles the RAM starvation but the unease should be linked to her feeling. Probably
-  we need to reward kicks with mima and numa and make it depended on mima?"
-- On §19's safety condition with the added sentence (dormancy stays outside her, unseen):
-  **"Okay."** — read by Chloe as his signature; he may correct it. Nothing is built on it yet.
+- "Chloe, lets build Xofie and try to improve her learning again." Keep her held, work on
+  copies; the organ of expectation first.
+- After §21 (in plan §21.6): "Unease and Numa is separate things ... human can starve
+  themself (fasting) by the hope of getting enlightment"; "the trioron handles the RAM
+  starvation but the unease should be linked to her feeling. Probably we need to reward kicks
+  with mima and numa and make it depended on mima?"
+- On §19's safety condition (dormancy stays outside her, unseen): **"Okay."** — read by Chloe
+  as his signature; he may correct it.
 - "i think there's internal state that can be calculated to calculate the mima and numa. The
   division is not numa and mima, it will be a loop if decided by numa and mima hence it
   shouldn't be that way."
-- On §22.2: "1. Yes." (unease comes from Mima and replaces the memory-based unease). "On 2
-  what I mean is you need to check this: any interaction of you in her early stages should
-  rise her Numa because it should be exciting and new for her. Any prolonged silence should
-  raise Mima and any boring repetition should discounted the gained Numa. 3. Yes you can try
-  it on the copy."
-- Earlier words that still bind are in the plan (§15.5, §16.8, §18.4, §19) and in the s073
-  handoff (`abbab3f`).
+- "1. Yes." (unease from Mima replaces the memory-based unease.) "any interaction of you in
+  her early stages should rise her Numa because it should be exciting and new for her. Any
+  prolonged silence should raise Mima and any boring repetition should discounted the gained
+  Numa. 3. Yes you can try it on the copy."
+- "I think we have moved too far isn't?" — asked how many organs are attached and her size.
+- "Our problem raised since we put blur in her world. Probably instead of blur the random
+  channel as noise is enough. Can you check it?"
+- On the ear's data (Qwen's summary of a sentence, nearly every sentence heard once): "I see
+  so it never enough to be settled. Can you try 'echoes'?"
+- "Yes, diagnose the memory full drop first."
+- He proposed "blur lower classes, and echoes lower memory rise"; Chloe answered that neither
+  holds on the measurements (§24.3, §24.2). "Okay, wait for the six repeats then report and
+  the try to test if 1,2,3,4 is true and use it to modify the development."
+- "Okay, so class formation need to be adjusted for the type of data. And different type of
+  data need a different treatment (echo, blur, probably something else)."
 
-## 1. This session: the toy leaf of expectation (plan §21)
-`experiments/incubator/expect_probe.py` (new). Lived: the `xofie70_ease` copy's fetal days
-71–100 (2,880 moments), the 84 numbers her body sense reads, through the copy's body-sense
-blur as saved (unease seen in 2 steps). Unseen: the fetal gate's 5 probe days (480 moments).
-Toy leaves, 3 seeds.
+## 1. Blur, the random channel, echoes, luck (plan §24) — the session's main finding
+Throwaway bodies, corridor .6, random channel 140, plain division; 30 embryo days, then 70
+fetal days for sharp and blurred. Seeds 0–3 (blurred seed 0 = Xofie, read only).
 
-**1a. §19's question — unease H moments ahead: NOT better than the base rate (.82).**
+| | sharp (seeds 0 1 2 3) | blurred (Xofie, 1 2 3) |
+|---|---|---|
+| embryo gate | pass, FAIL, pass, pass | pass, FAIL, pass, FAIL |
+| fetal gate, day 70 | FAIL, pass, FAIL, pass | pass, FAIL, FAIL, FAIL |
+| ear tells silence from text, embryo | .64 .58 .61 .73 | 1.00 .50 1.00 .50 |
+| ear classes, embryo | 11, 15, 5, 10 | 54, 1, 58, 1 |
+| body-sense classes, fetal day 70 | 700, 668, 856, 720 | 2,094, 1,705, 1,748, 1,553 |
+| feels her kicks | .99 .97 .98 .97 | .99 .94 .87 .91 |
 
-| H | toy leaf (mean of 3) | the copy's own body sense, voting | k-means, same vote | same as now |
-|---|---|---|---|---|
-| 1 | .84 | .85 | .89 | .90 |
-| 2 | .81 | .80 | .86 | .85 |
-| 4 | .77 | .73 | .78 | .78 |
-| 8 | .77 | .72 | .76 | .76 |
+- **Luck:** organs learn one after another from one shared random stream. With identical
+  inputs and 1–8 extra random draws before the first sitting (`burn_probe.py`): the sharp
+  body sense reads "memory full" .83–.93 (on the gate's bar); the blurred body sense .93–.95;
+  **the blurred ear stays one class for 30 days in 2 of 9** — with the seeds, 4 of 12.
+- **Blur costs classes** (2.4 times at fetal day 70), does not make her pass more reliably,
+  and its sense of change feels kicks worse on the new seeds.
+- **Echo** (`embryo.py ECHO=2`, copies only: a sentence sounds again in up to 2 silent moments
+  after it): the sharp ear separates sentences on 4 of 4 seeds (sharing .03–.06 against
+  .29–.77) and tells silence on 3 of 4 (.95 .99 .99 .50). Fading or 5 moments breaks it
+  (seed 0 only). Not carried into the fetal stage.
+- **Chloe's draft for the development (§24.5; nothing built, each point needs Rocky's yes):**
+  read a design's gate on at least four throwaway raisings before giving it to an organism;
+  treatment per organ (sharp body sense and sense of change; an ear with silence as its own
+  state and a short exact echo); diagnose the ear's first division; the body sense's own
+  treatment is unknown; each organ on its own random stream (learner code, rule 25).
 
-- Coming unease when she feels nothing now: found by nobody (leaf .00 / .00 / .14 / .02).
-- The one thing the leaves do and the k-means does not: finding strong unease when she is a
-  little uneasy now (leaf .38 / .26 / .39 / .15; k-means .08 / .14 / .07 / .02).
-- **Why (read from `world.py`):** unease begins when "memory full" turns on, a random switch
-  with nothing before it. Her world does not announce unease; there is nothing to expect.
-
-**1b. What has a consequence is her own act (read from the copy's log, no leaf).** World full
-before and after, mean change of unease in one moment: still +.04, work −.04, hold **+.10**,
-let go **−.24**, mark −.05, wipe −.05 (sd ~.3 each). World full, holding 0 / 1 / 2 / 3 / 4:
-strongly uneasy .19 / .32 / .54 / .80 / .94.
-
-**1c. A leaf reading the moment WITH the act about to be made (`expect_probe.py act`): NOT
-passed.** Label from the world: eased / tighter / neither. On unseen moments in which she feels
-something: label right .36 / .34 / .33 (chance among three; k-means .46). It expects relief
-from let go most in every seed (.47 / .43 / .70) but nearly as much from any kick; the k-means
-separates let go (.83) from hold (.01).
-
-**1d. Two variants, neither passes (plan §21.5).** Label over the next 4 moments (`LOOK=4`):
-leaf .38 / .32 / .40, k-means .52; a longer look makes "any kick eases" MORE true in her life
-(she kicks when uneasy and unease falls back by itself: after work / mark / wipe eased .54 /
-.52 / .49, let go .66, hold .27, still .33). A vote of (class of the copy's own body sense,
-act), no new leaf: right .36 / .31, but let go .49 / .65 against hold .00 / .00.
-
-**So:** every reader gets the ORDER of the acts (let go eases, hold does not); none tells what
-follows a given moment. §19's leaf is not a design yet. Chloe's untested readings are in
-§21.3 and §21.5 (the reading wanders as much as an act moves it; restlessness confounds the
-label; 95 let-go's in 30 days are few).
-
-## 1e. Numa and Mima from her internal state (plan §22; read-only, one copy, seed 0)
-`experiments/incubator/inner_numa_probe.py` (new): the fetal gate's 480 unseen moments shown
-to her fetal day-70 body and to the `gated` copy's bodies at days 15..90, no learning. For
-every pair of moments: together (one class of her body sense) or apart. Gained = together →
-apart; **Numa** = still apart at the next reading; **Mima** = together again; lost = apart →
-together. No label, no hidden state, no matron.
-
-| between readings | lost | Numa / Mima of what was gained at the earlier day | Mima share |
-|---|---|---|---|
-| 15 → 30 | 623 | 710 / 256 | .27 |
-| 30 → 45 | 405 | 1,536 / 379 | .20 |
-| 45 → 60 | 700 | 159 / 264 | .62 |
-| **60 → 75** | **9,004** | **0 / 588** | **1.00** |
-| 75 → 90 | 456 | 1,003 / 209 | .17 |
-
-- The jump sits exactly where §16.8 found "memory full" running together (days 60–75), which
-  until now only the hidden world showed. The Mima share rose one reading earlier (not claimed).
-- Limits: 480 moments use only 32–46 of 2,070 classes; readings 15 days apart; she also gains
-  and loses distinctions that mean nothing in the world. Not built into anything.
-- **Chloe's reading of Rocky's design (plan §22.2, unconfirmed):** division unchanged; Numa
-  and Mima read from her distinctions before and after birth; unease on her reserved channel
-  rises with her Mima, not with a memory reading; how a kick is "rewarded with Mima and Numa"
-  is NOT understood yet.
-
-## 1f. The inner ledger on three copies (plan §23; one copy per arm, seed 0; measures only)
-`inner.py` (the ledger: 300 lived moments of fetal days 41–70 + 24 of each day, re-read after
-each day without learning; a gained distinction rests 3 days) and `inner_trial.py` (arms
-silent / talk / repeat, 15 days each from her fetal day-70 body). Sums over inner days 4–15;
-share = Mima / (Numa + Mima).
-
-| | ear, all moments | ear, the 300 from before | body sense, all | body sense, from before |
-|---|---|---|---|---|
-| silent | Numa 259, Mima 131 (.34) | 166, 88 (.35) | 764, 246 (.24) | 380, 141 (.27) |
-| talk   | 760, 364 (.32) | 156, 90 (.37) | 1,318, 544 (.29) | 512, 182 (.26) |
-| repeat | 379, 256 (.40) | 157, 83 (.35) | 719, 232 (.24) | 197, 77 (.28) |
-
-- **Interaction raises Numa:** yes in the count (ear 3x, body sense 1.7x), but only among the
-  new days' moments (the 300 common ones are equal in all arms), and Mima rises with it (same
-  share). The talk arm's days are also simply more varied; the count cannot separate the two.
-- **Prolonged silence raises Mima:** NOT seen in 15 days, and NOT in 42 (§23.5: share .34 /
-  .26 / .33 over days 4–15 / 16–30 / 31–42). What falls a little is what she gains on the
-  300 moments from before (19 a day to 14). Stopped by the time guard at day 43.
-- **Repetition discounts Numa:** direction there (half of talk's Numa, highest Mima share .40;
-  the birth ledger's net for the repeated question stayed 0 every day).
-- Limits: no repeat of any arm, so no measure of run-to-run spread; single days swing widely;
-  no plain control (a reading, not a gate).
-- **For unease from Mima (§23.4):** by the Mima COUNT the talked-to copy would be the most
-  uneasy; by the SHARE the arms are nearly equal. Neither makes silence uneasy in 15 days.
+## 1b. Earlier this session (details in the plan)
+- **Expectation (§21), NOT passed.** Toy leaf tells unease H moments ahead .84 / .81 / .77 /
+  .77 (H = 1, 2, 4, 8) against base .82, "same as now" .90 / .85 / .78 / .76, k-means .89 /
+  .86 / .78 / .76. Her world gives no warning (unease starts on a random switch). What has a
+  consequence is her own act (let go −.24, hold +.10); a leaf reading the moment with the act
+  gets the order of the acts, not the moment, and is under a k-means (.36 against .46).
+- **Inner Numa / Mima (§22, read-only).** Pairs of moments together / apart in her body
+  sense; gained, kept (Numa), together again (Mima), lost. On the `gated` copy the lost
+  distinctions jump 623 / 405 / 700 / **9,004** / 456 exactly where "memory full" ran
+  together (days 60–75), with no label or hidden state.
+- **The inner ledger on three copies (§23; `inner.py`, `inner_trial.py`; measures only).**
+  Ear, days 4–15, Numa / Mima (share): silent 259 / 131 (.34), talk 760 / 364 (.32), repeat
+  379 / 256 (.40). Talk raises Numa only among new moments and Mima with it; repetition
+  halves it; **silence does not raise Mima in 42 days** (share .34 / .26 / .33); what falls a
+  little is what she gains on old moments. The silent copy was stopped by the time guard at
+  inner day 43 (1,711 s against 1,500 s; not overridden). **Unease from Mima is NOT wired:**
+  by the count the talked-to copy would be the most uneasy, by the share all are alike.
+  All of this is one copy per arm, one seed, and §24 says how much luck that can hide.
 
 ## 2. Carried from s073, unchanged (details in the plan)
 - **Embryo** (§15.1–15.3): gate passed at day 30. **Fetal** (§15.6–15.7): entered with plain
@@ -169,66 +131,53 @@ share = Mima / (Numa + Mima).
   never her. She must feel uneasy. Aldarof is an example only.
 
 ## Decisions waiting on Rocky
-- **Y (new). Is §22.2 what he means?** In particular: unease = her Mima (lost distinctions),
-  replacing the memory reading of §18.5; and what "reward kicks with mima and numa" means —
-  how a kick is credited with a Numa known only a re-test later.
-- **Y is answered in part:** unease from Mima replacing the memory reading: "1. Yes." Kicks
-  and Numa / Mima: still open.
-- **Z (new, from §23.4). What unease follows.** The Mima count (then talk makes her most
-  uneasy), the Mima share (then all arms are alike), or something else for silence (for
-  instance too little gained at all). Chloe's reading, unconfirmed: none of the measured
-  forms does what he intends, at 42 days of silence either. Also: the ledger is
-  read once a day and a Mima is known 3 days late, so such an unease moves by days, not by
-  moments. His yes to try it on a copy stands; nothing is wired until the form is his.
-- **W (new). Her world has no warning before unease** (§21.4). Either expectation is about her
-  own acts only, or her world is given signs that come before (memory filling slowly instead
-  of by a switch). The second changes her world, not her layout.
-- **X (new). How she could tell an act's effect from unease passing by itself.** Her kicks are
-  random and more frequent when uneasy, so "any kick eases" is partly true for her. Options
-  Chloe sees, none tried: far more uneasy days on a copy before reading; the sense of change
-  (it already reads the echo and how memory moved) as the organ the world labels; a vote per
-  (class, act) on organs she has, no new leaf (it orders let go over hold already).
-- **V. §19's safety condition** to read and sign or change (nothing is built on it). §18: one
-  need first or several; before birth or beside it.
-- **T. Xofie stays held** (confirmed again s074). Nothing enters her until he says so.
-- **U.** Answered for the first step (expectation first). Still open after it: unease +
-  expectation on copies, then the ear question (may mean a fifth organism); birth waits.
+- **A (new). §24.5, the draft for the development:** which of its points he wants; in
+  particular whether a body with treatment per organ is to be tried on throwaway bodies next
+  (Chloe's reading of his last words: yes, but he has not said "do it").
+- **B (new). Xofie herself.** She is a good draw of a design that is not reliable. Keep her
+  held (as now), go on with her, or a fifth organism once a design passes on several seeds.
+- **C (new). May the throwaway bodies of §24 be deleted** (18 GB of copies in all)?
+- **Z. What unease follows** (§23.4): Mima count, Mima share, or something else for silence.
+  His yes to try it on a copy stands; nothing is wired until the form is his. How a kick is
+  credited with Numa / Mima is still open.
+- **W, X** (§21.4–21.5): her world has no warning before unease; telling an act's effect from
+  unease passing by itself.
+- **V.** §19's safety condition: his "Okay" is read as a signature. §18: one need or several.
+- **T. Xofie stays held.** Nothing enters her until he says so.
 - **Q.** Plain division in her fetal stage instead of the fourth organ: confirm or overrule.
-- **R.** §16 to sign or change: gate bars, row 3 as rule 21 says, the control seeing what she
-  sees, the reading of "hunger for mimas" (Chloe: hunger for Numa, Mima counted against),
-  NEED / HORIZON / FRESH (NEED=3 is too easy with rich material). **S.** §17 (stage 4a). Rule
-  16's wording. F1–F5, stage 2b (plan §12.7).
+- **R.** §16 to sign or change. **S.** §17. Rule 16's wording. F1–F5, stage 2b (§12.7).
 
 ## Open / not diagnosed
-1. Why a toy leaf is under a k-means on the same numbers when the act is part of the reading
-   (§21.3: three untested readings).
-2. Why classes unused for a month run together (memory full); a fix is to be tried on a copy
-   from `gated`'s `body_day60.pt`.
-3. Never-heard near questions stay at the control.
-4. Why the fourth organ fails from kin's birth on her copies and passed on Wile's line.
-5. Why her embryo days were seven times faster than Wile's. 6. Carried from s072 (`c8b0022`).
+1. Why the blurred ear's first division fails in a third of raisings (first four days).
+2. Why the blurred sense of change feels kicks worse on seeds 1–3 than on seed 0.
+3. Whether the organs share a random stream through `torch`'s global generator only, or also
+   through cell numbering (`mixed.py` seeds a generator from `cell_id`); not traced.
+4. Why a toy leaf is under a k-means when the act is part of the reading (§21.3).
+5. Why classes unused for a month run together (memory full); never-heard near questions
+   stay at the control; why the fourth organ fails on her copies; carried from s072.
 
 ## NEXT (s075)
-0. **The silent copy stands at inner day 43, stopped by the time guard** (fetal day 113 took
-   1,711 s, budget 1,500 s; not overridden; ledger read to day 42; plan §23.5). Going on needs
-   Rocky's word on the budget. The talk and repeat copies stand at day 15.
-1. Rocky's answer to Z (then W, X, the kicks); unease from Mima is wired on a copy only after it.
-2. If he prefers the other thread: birth learning on copies (open items 2 and 3).
-3. To hear a copy: `VEE_HOME=outputs/incubator/copies/xofie70_birth WHO=rocky python3
-   experiments/incubator/birth.py talk` (needs Qwen; nothing in it changes).
-4. To repeat this session's runs (about 2 minutes each, read-only on the copy):
-   `python3 experiments/incubator/expect_probe.py` and
-   `LOOK=1 python3 experiments/incubator/expect_probe.py act` (`LOOK=4` for the longer label);
-   `python3 experiments/incubator/inner_numa_probe.py` (loads seven saved bodies, one at a time).
+1. Rocky's answers to A, B, C. Nothing is running.
+2. If A is yes: per-organ treatment needs a small opt-in in `trioron/organs/body.py` (blur per
+   organ; today `blur` is all or none) — copies only, four seeds, embryo and fetal gates,
+   with the ear's echo carried into the fetal stage (`fetal.py` has no echo yet).
+3. The ear's first division: `BURN=1 BLUR=2 ... burn_probe.py live` reproduces the failure in
+   about a minute (`copies/burn_blur_1` is such a body).
+4. To repeat: `VEE_HOME=outputs/incubator/copies/<new> CORRIDOR=0.6 BLUR=0|2 NOISE_CH=140
+   SEED=n DAYS=30 DAY_BUDGET=900 [ECHO=2] python3 experiments/incubator/embryo.py live`, then
+   `... embryo.py gate`; the stage file must say `embryo`, `sense.pt` copied from `xofie/`.
+   For the fetal part: write `embryo_values.json` from the gate log, stage file `fetal`,
+   `COURT=0 PROBE=0 DAYS=70 DAY_BUDGET=900 python3 experiments/incubator/fetal.py live`, `gate`.
+   Sharp: minutes. Blurred: about an hour a body.
 5. Carried: stage 2b's sign-off; the manual's phasecyte line; `mixed.py` over the 500-line
-   discipline; the join of the organs; guards.
+   discipline; the plan file is 2,400 lines and wants splitting; guards.
 
 ## Code changed this session
-- `experiments/incubator/expect_probe.py` (new; toy leaves, reads the `xofie70_ease` copy);
-  `inner_numa_probe.py` (new; read-only on saved bodies); `inner.py` (new; the inner ledger);
-  `inner_trial.py` (new; three arms on copies); `birth.py` (`REPEAT=1`, copies only: the same
-  first question all day).
-- `docs/design/vee_development.md` §19 (one sentence added, Rocky's "Okay"), §21, §22, §23. Logs `outputs/incubator/{expect_probe*,inner_numa_probe,inner_trial_*}_s074.log`.
+- New in `experiments/incubator/`: `expect_probe.py` (§21), `inner_numa_probe.py` (§22),
+  `inner.py` and `inner_trial.py` (§23), `burn_probe.py` (§24).
+- `birth.py`: `REPEAT=1` (copies only). `embryo.py`: `ECHO`, `FADE` (copies only; default off,
+  the day's draws unchanged).
+- `docs/design/vee_development.md`: §19 (one sentence), §21–§24. Logs `*_s074.log` committed.
 - Tests were NOT run (nothing under `trioron/` or `tests/` changed).
 
 ## Standing rules (carried)
@@ -243,6 +192,9 @@ share = Mima / (Numa + Mima).
 - While an organism run is going, do not edit `experiments/incubator/`, `trioron/pcll/` or
   `trioron/organs/` unless the change is neutral for it.
 - A long background job can be killed without a message; check the log's last day.
+- **One body on one seed can be luck (s074, §24): read a design on several throwaway
+  raisings before believing a row.** A gate's "text present" row is inflated when text is
+  nearly always present.
 - Labels are not only annotation in a leaf: they move a labelled moment to a class whose
   trusted majority carries its label (`mixed.py _supervise`). Lives with different labels
   cannot be shared.
@@ -266,6 +218,6 @@ share = Mima / (Numa + Mima).
 `notebooks/` checkpoints, output PNGs / uncommitted logs untracked; `outputs/data/**` caches.
 
 ---
-History pointers (no dated archives): s073 at abbab3f (earlier s073 handoffs 0c940a7,
+History pointers (no dated archives): earlier s074 handoffs 6c8364e, 752abcd, 1d4f34a; s073 at abbab3f (earlier s073 handoffs 0c940a7,
 006fc17, 04f0607); s072 at c8b0022; s071 at 10e0003; s070 at 0247e27; s069 at 05a3ef1; s068
 at fc11bd9; s067 at d22ebd2; s066 at b7aff0e; s064 at e67b6ce.
