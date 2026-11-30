@@ -2297,3 +2297,96 @@ The guard was not overridden. Odd days are the slow ones (1,016 s at day 41, 1,7
 - The collapse of §16.8 (classes unused for a month running together) does not appear here.
   That was a born copy whose fetal moments stopped; this copy's fetal world went on.
 - One copy, one seed.
+
+## 24. Blur, the random channel, echoes, and luck (s074; throwaway bodies under `copies/` only; Xofie only read)
+
+Rocky, 2026-11-30: "Our problem raised since we put blur in her world. Probably instead of
+blur the random channel as noise is enough. Can you check it?" Then: "Can you try 'echoes'?"
+Then: "class formation need to be adjusted for the type of data. And different type of data
+need a different treatment (echo, blur, probably something else)."
+
+### 24.1 What was raised
+All in the corridor world (.6) with random channel 140, 30 embryo days, plain division.
+- **sharp**: `BLUR=0`, seeds 0–3, then 70 fetal days. **blurred**: `BLUR=2` as Xofie, seeds
+  1–3 (seed 0 is Xofie herself, read only), then 70 fetal days.
+- **sharp with echo** (`embryo.py ECHO=n FADE=f`, new, copies only; Chloe's reading of
+  "echoes"): a heard sentence sounds again in up to n silent moments after it; the draws of
+  new sentences are unchanged. Seeds 0–3 with n=2; seed 0 also n=5 and n=2 fading (.6).
+- **Perturbed repeats of seed 0** (`burn_probe.py`, new): identical inputs, 1–8 random numbers
+  drawn once before the first sitting. Sharp ×3, blurred ×8.
+Logs `sharp_noise_*`, `echo_*`, `chk_*`, `burn_*` `_s074.log`.
+
+### 24.2 Luck (the same inputs, a few random draws apart)
+The organs learn one after another from one shared random stream: the body sense's numbers
+were identical with and without echo, yet its classes differ from day 5.
+- Sharp body sense, "memory full" at the embryo gate, seed 0, seven runs: .83 .84 .89 .90
+  .90 .93 .93 (k-means .95–.96): on the gate's bar, passing or failing by the draw.
+- Blurred body sense, seed 0, nine runs: .93–.95, all pass.
+- **Blurred ear, seed 0: forms in 7 of 9 (49–59 classes, text present 1.00); in 2 of 9 it
+  stays ONE class for 30 days** (.49), while taking 19 sharpening steps. Decided in the first
+  four days. With seeds 1–3: fails on two of three. **4 of 12 raisings in all.**
+- Every single-body reading in this plan, Xofie's gates included, carries this.
+
+### 24.3 Sharp against blurred on four seeds
+
+| embryo day 30 | sharp, seeds 0 1 2 3 | blurred, seeds 0 (Xofie) 1 2 3 |
+|---|---|---|
+| gate | pass, FAIL (busy .92, full .89), pass, pass | pass, FAIL (busy .87), pass, FAIL (full .91) |
+| ear classes | 11, 15, 5, 10 | 54, 1, 58, 1 |
+| ear tells silence from text (balanced; Chloe's measure, below) | .64 .58 .61 .73 | 1.00 .50 1.00 .50 |
+| body-sense classes | 85, 85, 103, 82 | 124, 97, 101, 116 |
+| time a day | 0.3–0.5 s | 23 s when the ear forms, 1 s when not |
+
+| fetal day 70 | sharp, seeds 0 1 2 3 | blurred, seeds 0 (Xofie) 1 2 3 |
+|---|---|---|
+| gate | FAIL, pass, FAIL, pass | pass, FAIL, FAIL, FAIL |
+| what failed | s0: busy / elsewhere / window lost; s2: full .88 | s1: kicks .94, full .90; s2: kicks .87, full .87; s3: kicks .91 |
+| feels her kicks (k-means 1.00) | .99 .97 .98 .97 | .99 .94 .87 .91 |
+| body-sense classes | 700, 668, 856, 720 | 2,094, 1,705, 1,748, 1,553 |
+| ear classes | 151, 281, 178, 327 | 188, 126 (formed late), 194, 1 |
+| ear: text present | .73 .64 .78 .79 | 1.00 1.00 1.00 .52 |
+
+- **Blur does not make her pass more reliably.** Sharp passes the fetal gate on 2 of 4
+  seeds, blurred on 1 of 4, and that one is Xofie.
+- **Blur costs classes: 2.4 times the body sense at fetal day 70 on every seed** (the s067
+  toy probe said four to five times fewer; not so on a body).
+- **The blurred sense of change feels her kicks worse** on the three new seeds (.87–.94).
+- **The sharp ear is poor on every seed**; the blurred ear is right whenever it forms.
+- "Blur makes the body sense steady" held across the perturbed repeats of seed 0 only, not
+  across seeds.
+
+### 24.4 Echoes (sharp ear, embryo day 30)
+Balanced reading of silence against text: classes voted on days 1–25 of the body's own life,
+read on its days 26–30 (the gate's "text present" row is inflated when text is nearly always
+present). Sharing: of pairs of different sentences, the share in one class.
+
+| | seed 0 | seed 1 | seed 2 | seed 3 |
+|---|---|---|---|---|
+| sharp, no echo: silence / sharing / classes | .64 / .56 / 11 | .58 / .77 / 15 | .61 / .60 / 5 | .73 / .29 / 10 |
+| sharp, echo 2 | .95 / .06 / 30 | .99 / .04 / 38 | .99 / .03 / 75 | **.50** / .05 / 108 |
+
+- **An exact echo of 2 moments makes the sharp ear separate sentences on every seed, and
+  tell silence on 3 of 4.** On seed 3 it kept no class for silence.
+- Seed 0 only: fading (.6) breaks it (.50; an echo is put with its sentence .57 of the time);
+  5 moments crowds silence out (.50, 123 classes).
+- The echo was not carried into the fetal stage; nothing is known past embryo day 30.
+
+### 24.5 What Chloe reads from it (hers; for Rocky)
+1. Neither body is reliable. Xofie is a good draw of a design that fails one raising in three
+   at the ear's first division, and more often at the fetal gate.
+2. The two organs' data differ in kind (a few states returning with noise; sentences heard
+   once, and exact silence), and the same treatment acts differently on each. No body with a
+   different treatment per organ has been raised yet.
+3. To modify the development (DRAFT, nothing built, each needs Rocky's yes):
+   a. **A stage's gate is read on several throwaway raisings (at least four seeds) before a
+      design is given to an organism**, and luck is measured with it. One organism's gate
+      says what she is, not what the design does.
+   b. **Treatment per organ**, to be tried on throwaway bodies: sharp body sense and sharp
+      sense of change; an ear with silence as a state of its own, with a short exact echo.
+   c. **The ear's first division** is to be diagnosed (first four days, cheap).
+   d. The body sense's own treatment is unknown: neither sharp nor blurred holds "memory
+      full" on every seed.
+   e. Each organ on a random stream of its own, so one organ's course does not move
+      another's. This changes the learners' code (rule 25: Rocky's yes).
+4. Rule 24/26: Xofie's blur is part of her body from genesis. A body with other treatment is
+   a new organism; nothing here is applied to her.

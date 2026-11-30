@@ -1,0 +1,17 @@
+# embryo gate: 30 days lived, 5 unseen days; soma 95 classes, ear 72; receptors {'ear': 64, 'soma': 81}; 48 moments a sitting, text in 0.5 of moments; world corridor 0.6; random channel 140
+state                  her classes  k-means   base   verdict (clearly above base, and not more than .05 under k-means)
+night                         0.75     0.84   0.50   (reported, not gated — Rocky s067)
+busy                          1.00     1.00   0.74   pass   (k-means without the random channel 1.00, reported)
+full                          0.83     0.96   0.62   FAIL   (k-means without the random channel 0.96, reported)
+elsewhere                     0.99     0.84   0.87   pass   (k-means without the random channel 0.94, reported)
+window                        1.00     0.99   0.86   pass   (k-means without the random channel 0.99, reported)
+night, window open            0.73     0.87   0.31   (reported, not in the gate as written)
+text present (ear)            0.87            0.87   (reported)
+class count (reported, not gated — Rocky s067): 52 at day 20 -> 95 at day 30 = +83%; ear 72
+stability (reported; Rocky s067 accepted 'same grouping' in place of 'same class', no bar set): probe moments day 20 -> day 30: same grouping (adjusted Rand) 0.46; same class 0.26
+classes used on unseen days: 67 of 95; share of unseen moments in her 3 biggest classes 0.16
+silent channels: all 47 silent reserved channels read exactly zero through the embryo: True; channel 140 is her random channel (mean -0.00, spread 0.99)
+classes she used in her last 10 days: 74 of 95
+mean day 0.6 s (first 5: 0.3, last 5: 1.0)
+
+GATE: NOT passed — for Rocky to read; no stage is promoted by code

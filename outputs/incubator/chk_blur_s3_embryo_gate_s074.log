@@ -1,0 +1,19 @@
+# embryo gate: 30 days lived, 5 unseen days; soma 116 classes, ear 1; receptors {'ear': 64, 'soma': 81}; 48 moments a sitting, text in 0.5 of moments; world corridor 0.6; random channel 140
+blur, ear: 19 steps taken; readings at 2 / 3 / more steps: 45 / 19 / 0; sharpened (sitting, reading, steps): [(4, 51, 3), (7, 40, 3), (10, 61, 3), (13, 3, 3), (16, 14, 3), (19, 5, 3), (22, 11, 3), (25, 46, 3), (28, 12, 3), (31, 2, 3), (34, 50, 3), (37, 48, 3), (40, 53, 3), (43, 58, 3), (46, 62, 3), (49, 13, 3), (52, 19, 3), (55, 27, 3), (58, 41, 3)]
+blur, soma: 0 steps taken; readings at 2 / 3 / more steps: 65 / 0 / 0; sharpened (sitting, reading, steps): []
+state                  her classes  k-means   base   verdict (clearly above base, and not more than .05 under k-means)
+night                         0.77     0.79   0.50   (reported, not gated — Rocky s067)
+busy                          0.98     1.00   0.76   pass   (k-means without the random channel 1.00, reported)
+full                          0.91     0.97   0.61   FAIL   (k-means without the random channel 0.99, reported)
+elsewhere                     1.00     0.46   0.40   pass   (k-means without the random channel 0.69, reported)
+window                        0.99     0.99   0.79   pass   (k-means without the random channel 0.99, reported)
+night, window open            0.81     0.76   0.65   (reported, not in the gate as written)
+text present (ear)            0.48            0.48   (reported)
+class count (reported, not gated — Rocky s067): 68 at day 20 -> 116 at day 30 = +71%; ear 1
+stability (reported; Rocky s067 accepted 'same grouping' in place of 'same class', no bar set): probe moments day 20 -> day 30: same grouping (adjusted Rand) 0.72; same class 0.56
+classes used on unseen days: 33 of 116; share of unseen moments in her 3 biggest classes 0.29
+silent channels: all 47 silent reserved channels read exactly zero through the embryo: True; channel 140 is her random channel (mean +0.02, spread 1.00)
+classes she used in her last 10 days: 77 of 116
+mean day 0.3 s (first 5: 0.1, last 5: 0.6)
+
+GATE: NOT passed — for Rocky to read; no stage is promoted by code

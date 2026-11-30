@@ -38,6 +38,8 @@ from world import HIDDEN, PER_DAY, World
 E = lambda k, d: type(d)(os.environ.get(k, d))
 DAYS, TEST, P_TEXT, SEED = E("DAYS", 30), E("TEST_DAYS", 5), E("P_TEXT", 0.5), E("SEED", 0)
 CORRIDOR, BLUR, DAY_BUDGET = E("CORRIDOR", 0.0), E("BLUR", 0), E("DAY_BUDGET", 30.0)
+ECHO, FADE = E("ECHO", 0), E("FADE", 1.0)   # COPIES only (Rocky s074: "Can you try 'echoes'?"): a sentence is heard again in up to
+assert not ECHO or "/copies/" in vb.HOME    # ECHO silent moments after it, each time FADE times weaker (1.0 = as loud); the draws are unchanged
 NOISE_CH = E("NOISE_CH", -1)                # read at genesis only; afterwards her body carries it (extra["noise_ch"])
 LOG = f"{vb.HOME}/embryo_log.pt"
 
@@ -49,7 +51,14 @@ def day_of(world: World, g: np.random.Generator, ambient: torch.Tensor, noise: n
     for _ in range(PER_DAY):
         raw, hid = world.step()
         i = int(g.integers(len(ambient))) if g.random() < P_TEXT else -1
-        X.append(vb.moment(ambient[i] if i >= 0 else None, raw))
+        lang = ambient[i] if i >= 0 else None
+        if ECHO:                                                  # a heard sentence sounds on through the silence after it
+            st = world.__dict__.setdefault("_echo", [-1, 0])      # [sentence, moments since it was heard]
+            if i >= 0: st[0], st[1] = i, 0
+            elif st[0] >= 0 and st[1] < ECHO:
+                st[1] += 1; i = st[0]; lang = ambient[i] * FADE ** st[1]
+            else: st[0] = -1
+        X.append(vb.moment(lang, raw))
         if noise is not None: X[-1][ch] = float(noise.standard_normal())
         Hd.append([hid[h] for h in HIDDEN]); T.append(i)
     return torch.stack(X), torch.tensor(Hd).long(), torch.tensor(T)

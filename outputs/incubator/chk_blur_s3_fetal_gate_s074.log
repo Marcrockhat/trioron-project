@@ -1,0 +1,20 @@
+# fetal gate: 70 fetal days lived (100 days old), 5 unseen days; classes {'ear': 1, 'soma': 1553, 'kin': 491}; receptors {'ear': 64, 'soma': 81, 'kin': 30}; kicks 1123 lived
+1 feels her kicks (which action, mean recall over 6):  hers 0.91  k-means 1.00  chance .17   FAIL
+2 knows what 'work' moves (changes hidden): 1.00 of 15 kicks point at the right reading
+2 knows what 'hold' moves (changes hidden): 1.00 of 18 kicks point at the right reading
+2 knows what 'let go' moves (changes hidden): 1.00 of 17 kicks point at the right reading
+2 knows what 'mark' moves (changes hidden): 1.00 of 14 kicks point at the right reading
+2 knows what 'wipe' moves (changes hidden): 1.00 of 14 kicks point at the right reading
+2 right for 5 of 5 acting kicks   pass (>= 4)
+3 CPU rise: hers or the world's, echo hidden (35 unseen events, 12 hers):  hers 0.97  k-means 1.00  base 0.66   pass
+3 memory rise: hers or the world's, echo hidden (24 unseen events, 18 hers):  hers 0.83  k-means 0.96  base 0.75   pass
+  lasting (reported): holding something, read from the body sense 0.84 (base 0.84)
+  lasting (reported): a mark exists, read from the body sense 0.66 (base 0.66)
+4 nothing lost: busy       1.00 (embryo 0.98, base 0.63)   pass
+4 nothing lost: full       0.97 (embryo 0.91, base 0.72)   pass
+4 nothing lost: elsewhere  1.00 (embryo 1.00, base 0.92)   pass
+4 nothing lost: window     1.00 (embryo 0.99, base 0.87)   pass
+4 the ear: text present 0.52 (embryo 0.48, base 0.52)   pass
+cost (reported): classes {'ear': 1, 'soma': 126, 'kin': 2} on fetal day 1 -> {'ear': 1, 'soma': 1553, 'kin': 491}; used in her last 10 days {'ear': 1, 'soma': 102, 'kin': 154}; mean day 11.9 s (first 5: 1.0, last 5: 34.9)
+
+GATE: NOT passed — for Rocky to read; no stage is promoted by code
