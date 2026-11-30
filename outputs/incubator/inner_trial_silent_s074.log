@@ -37,3 +37,85 @@
   fetal day  85: classes {'ear': 221, 'soma': 3495, 'kin': 566}, 67.5 s
     inner day 15 ear : all moments  gained    89  lost    81  numa    19  mima    25   | moments from before  gained    29  lost    31  numa     4  mima    10   | classes used 106
     inner day 15 soma: all moments  gained     4  lost     2  numa    12  mima     0   | moments from before  gained     3  lost     0  numa     0  mima     0   | classes used 166
+  fetal day  86: classes {'ear': 222, 'soma': 3714, 'kin': 568}, 267.9 s
+    inner day 16 ear : all moments  gained    74  lost    73  numa    56  mima     8   | moments from before  gained    31  lost    27  numa    16  mima     2   | classes used 106
+    inner day 16 soma: all moments  gained   245  lost   127  numa   148  mima    65   | moments from before  gained    78  lost    25  numa    34  mima     7   | classes used 170
+  fetal day  87: classes {'ear': 225, 'soma': 3867, 'kin': 570}, 75.6 s
+    inner day 17 ear : all moments  gained    96  lost    57  numa    49  mima     6   | moments from before  gained    30  lost    15  numa    17  mima     4   | classes used 107
+    inner day 17 soma: all moments  gained    32  lost   200  numa   299  mima    66   | moments from before  gained     9  lost    31  numa    46  mima    29   | classes used 162
+  fetal day  88: classes {'ear': 228, 'soma': 3839, 'kin': 577}, 354.3 s
+    inner day 18 ear : all moments  gained    91  lost    59  numa    60  mima    29   | moments from before  gained    21  lost    14  numa    22  mima     7   | classes used 110
+    inner day 18 soma: all moments  gained   350  lost   380  numa     0  mima     4   | moments from before  gained    64  lost    78  numa     0  mima     3   | classes used 156
+  fetal day  89: classes {'ear': 231, 'soma': 4227, 'kin': 588}, 80.9 s
+    inner day 19 ear : all moments  gained    96  lost    90  numa    51  mima    23   | moments from before  gained    20  lost    24  numa    25  mima     6   | classes used 109
+    inner day 19 soma: all moments  gained   317  lost   193  numa   149  mima    96   | moments from before  gained    26  lost    44  numa    42  mima    36   | classes used 168
+  fetal day  90: classes {'ear': 234, 'soma': 4236, 'kin': 589}, 88.9 s
+    inner day 20 ear : all moments  gained    57  lost    64  numa    75  mima    21   | moments from before  gained    10  lost    11  numa    23  mima     7   | classes used 112
+    inner day 20 soma: all moments  gained    84  lost    53  numa    26  mima     6   | moments from before  gained    17  lost     7  numa     4  mima     5   | classes used 171
+  fetal day  91: classes {'ear': 236, 'soma': 4462, 'kin': 603}, 500.8 s
+    inner day 21 ear : all moments  gained    90  lost    88  numa    42  mima    49   | moments from before  gained    21  lost    16  numa     9  mima    12   | classes used 112
+    inner day 21 soma: all moments  gained   387  lost   212  numa   238  mima   112   | moments from before  gained   101  lost    40  numa    41  mima    23   | classes used 183
+  fetal day  92: classes {'ear': 238, 'soma': 4607, 'kin': 603}, 91.9 s
+    inner day 22 ear : all moments  gained    80  lost    70  numa    73  mima    23   | moments from before  gained    10  lost    12  numa    15  mima     5   | classes used 114
+    inner day 22 soma: all moments  gained    43  lost    24  numa   261  mima    56   | moments from before  gained     6  lost    13  numa    22  mima     4   | classes used 185
+  fetal day  93: classes {'ear': 241, 'soma': 4572, 'kin': 614}, 548.6 s
+    inner day 23 ear : all moments  gained   173  lost   109  numa    43  mima    14   | moments from before  gained    26  lost    27  numa     7  mima     3   | classes used 115
+    inner day 23 soma: all moments  gained   157  lost   632  numa    19  mima    65   | moments from before  gained    24  lost   103  numa     5  mima    12   | classes used 161
+  fetal day  94: classes {'ear': 242, 'soma': 4946, 'kin': 625}, 113.2 s
+    inner day 24 ear : all moments  gained    62  lost    66  numa    64  mima    26   | moments from before  gained     8  lost    13  numa    16  mima     5   | classes used 117
+    inner day 24 soma: all moments  gained   263  lost    36  numa   345  mima    42   | moments from before  gained    65  lost     1  numa    95  mima     6   | classes used 173
+  fetal day  95: classes {'ear': 246, 'soma': 4952, 'kin': 630}, 142.0 s
+    inner day 25 ear : all moments  gained   145  lost   104  numa    51  mima    29   | moments from before  gained    21  lost     8  numa     6  mima     4   | classes used 120
+    inner day 25 soma: all moments  gained    47  lost    38  numa    15  mima    28   | moments from before  gained     2  lost     0  numa     1  mima     5   | classes used 172
+  fetal day  96: classes {'ear': 247, 'soma': 5186, 'kin': 642}, 694.5 s
+    inner day 26 ear : all moments  gained    54  lost    51  numa   151  mima    22   | moments from before  gained     9  lost     9  numa    25  mima     1   | classes used 121
+    inner day 26 soma: all moments  gained   337  lost   227  numa   110  mima    47   | moments from before  gained    42  lost    18  numa    18  mima     6   | classes used 179
+  fetal day  97: classes {'ear': 250, 'soma': 5327, 'kin': 650}, 120.7 s
+    inner day 27 ear : all moments  gained   119  lost   118  numa    41  mima    21   | moments from before  gained    17  lost    13  numa     5  mima     3   | classes used 124
+    inner day 27 soma: all moments  gained   230  lost   121  numa   246  mima    17   | moments from before  gained     2  lost     5  numa    56  mima     9   | classes used 190
+  fetal day  98: classes {'ear': 252, 'soma': 5596, 'kin': 653}, 668.7 s
+    inner day 28 ear : all moments  gained   123  lost   102  numa   110  mima    35   | moments from before  gained    13  lost    13  numa    20  mima     1   | classes used 124
+    inner day 28 soma: all moments  gained   344  lost   384  numa     7  mima    40   | moments from before  gained    25  lost    50  numa     2  mima     0   | classes used 186
+  fetal day  99: classes {'ear': 254, 'soma': 5747, 'kin': 661}, 69.0 s
+    inner day 29 ear : all moments  gained   143  lost   140  numa    48  mima     6   | moments from before  gained    22  lost    21  numa     7  mima     2   | classes used 127
+    inner day 29 soma: all moments  gained    85  lost    23  numa   235  mima   102   | moments from before  gained     7  lost     7  numa    32  mima    10   | classes used 188
+  fetal day 100: classes {'ear': 256, 'soma': 6004, 'kin': 668}, 525.5 s
+    inner day 30 ear : all moments  gained   133  lost   139  numa    80  mima    39   | moments from before  gained    28  lost    31  numa     8  mima     9   | classes used 128
+    inner day 30 soma: all moments  gained   457  lost   400  numa   180  mima    50   | moments from before  gained    41  lost    22  numa     1  mima     1   | classes used 190
+  fetal day 101: classes {'ear': 260, 'soma': 6167, 'kin': 669}, 85.9 s
+    inner day 31 ear : all moments  gained   135  lost    98  numa    94  mima    29   | moments from before  gained    22  lost    14  numa    11  mima     2   | classes used 130
+    inner day 31 soma: all moments  gained   159  lost   135  numa   241  mima   103   | moments from before  gained    18  lost    20  numa    16  mima     9   | classes used 192
+  fetal day 102: classes {'ear': 261, 'soma': 6428, 'kin': 678}, 583.3 s
+    inner day 32 ear : all moments  gained   137  lost   115  numa    96  mima    47   | moments from before  gained    22  lost     9  numa    15  mima     7   | classes used 133
+    inner day 32 soma: all moments  gained   616  lost   487  numa    27  mima    58   | moments from before  gained    45  lost    32  numa     2  mima     5   | classes used 194
+  fetal day 103: classes {'ear': 263, 'soma': 6577, 'kin': 684}, 96.8 s
+    inner day 33 ear : all moments  gained    94  lost   114  numa    79  mima    54   | moments from before  gained     2  lost     7  numa    22  mima     6   | classes used 134
+    inner day 33 soma: all moments  gained   114  lost    32  numa   324  mima   133   | moments from before  gained    14  lost     0  numa    24  mima    17   | classes used 202
+  fetal day 104: classes {'ear': 265, 'soma': 6537, 'kin': 692}, 845.2 s
+    inner day 34 ear : all moments  gained   145  lost   168  numa    94  mima    41   | moments from before  gained    19  lost    27  numa    20  mima     2   | classes used 133
+    inner day 34 soma: all moments  gained   368  lost   264  numa   104  mima    55   | moments from before  gained    16  lost    27  numa    12  mima     6   | classes used 197
+  fetal day 105: classes {'ear': 267, 'soma': 6982, 'kin': 694}, 101.0 s
+    inner day 35 ear : all moments  gained   204  lost   172  numa    64  mima    73   | moments from before  gained    20  lost    19  numa     6  mima    16   | classes used 135
+    inner day 35 soma: all moments  gained   161  lost   126  numa   530  mima    86   | moments from before  gained    13  lost    17  numa    34  mima    11   | classes used 205
+  fetal day 106: classes {'ear': 268, 'soma': 6987, 'kin': 703}, 83.8 s
+    inner day 36 ear : all moments  gained   146  lost   175  numa    70  mima    24   | moments from before  gained    12  lost    19  numa     1  mima     1   | classes used 137
+    inner day 36 soma: all moments  gained    15  lost    14  numa   101  mima    13   | moments from before  gained     1  lost     0  numa    12  mima     2   | classes used 205
+  fetal day 107: classes {'ear': 271, 'soma': 7253, 'kin': 709}, 826.2 s
+    inner day 37 ear : all moments  gained   218  lost   153  numa    61  mima    84   | moments from before  gained    16  lost     7  numa    14  mima     5   | classes used 137
+    inner day 37 soma: all moments  gained   401  lost   478  numa   237  mima   131   | moments from before  gained    31  lost    26  numa    11  mima     5   | classes used 206
+  fetal day 108: classes {'ear': 272, 'soma': 7397, 'kin': 716}, 128.3 s
+    inner day 38 ear : all moments  gained   187  lost   110  numa   154  mima    50   | moments from before  gained    21  lost    11  numa    14  mima     6   | classes used 139
+    inner day 38 soma: all moments  gained    68  lost   455  numa    96  mima    65   | moments from before  gained     3  lost    19  numa    11  mima     2   | classes used 203
+  fetal day 109: classes {'ear': 274, 'soma': 7344, 'kin': 719}, 916.0 s
+    inner day 39 ear : all moments  gained   135  lost   152  numa   106  mima    40   | moments from before  gained    12  lost    20  numa     8  mima     4   | classes used 142
+    inner day 39 soma: all moments  gained   858  lost  1012  numa     2  mima    13   | moments from before  gained    41  lost    47  numa     1  mima     0   | classes used 197
+  fetal day 110: classes {'ear': 275, 'soma': 7818, 'kin': 728}, 109.8 s
+    inner day 40 ear : all moments  gained   132  lost   145  numa   142  mima    76   | moments from before  gained     6  lost    18  numa     6  mima    10   | classes used 142
+    inner day 40 soma: all moments  gained   654  lost   219  numa   288  mima   113   | moments from before  gained    16  lost     7  numa    19  mima    12   | classes used 208
+  fetal day 111: classes {'ear': 281, 'soma': 7769, 'kin': 735}, 1016.4 s
+    inner day 41 ear : all moments  gained   243  lost   202  numa   150  mima    37   | moments from before  gained    24  lost    17  numa    16  mima     5   | classes used 147
+    inner day 41 soma: all moments  gained   642  lost   735  numa    58  mima    10   | moments from before  gained    36  lost    39  numa     3  mima     0   | classes used 205
+  fetal day 112: classes {'ear': 282, 'soma': 8237, 'kin': 736}, 139.0 s
+    inner day 42 ear : all moments  gained   202  lost   175  numa   102  mima    33   | moments from before  gained    14  lost    20  numa     8  mima     4   | classes used 149
+    inner day 42 soma: all moments  gained   204  lost    80  numa   501  mima   357   | moments from before  gained     9  lost     3  numa    29  mima    12   | classes used 213
+  fetal day 113: classes {'ear': 283, 'soma': 8188, 'kin': 744}, 1710.7 s

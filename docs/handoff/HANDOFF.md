@@ -17,7 +17,7 @@ lost. The inner ledger was then run, measuring only, on three new copies for 15 
 repeat, silent; plan §23): talking gives three times the settled distinctions of silence but
 the same share lost again; repetition halves that; silence showed no rise of Mima. Unease
 from Mima is NOT wired: as measured it would not make silence uneasy (decision Z). Nothing is
-built on an organism. The silent copy is being run on to 45 days (see NEXT 0).
+built on an organism. The silent copy was run on to day 42: still no rise of Mima; the time guard stopped it at day 43 (§23.5).
 
 ## READ THIS FIRST (s075)
 - Read `docs/design/matron_rules.md` and `docs/design/vee_development.md` **§21, §22 and §23** (this
@@ -139,8 +139,9 @@ share = Mima / (Numa + Mima).
 - **Interaction raises Numa:** yes in the count (ear 3x, body sense 1.7x), but only among the
   new days' moments (the 300 common ones are equal in all arms), and Mima rises with it (same
   share). The talk arm's days are also simply more varied; the count cannot separate the two.
-- **Prolonged silence raises Mima:** NOT seen in 15 days (share .34, not rising). Not refuted:
-  s073's collapse came after about a month.
+- **Prolonged silence raises Mima:** NOT seen in 15 days, and NOT in 42 (§23.5: share .34 /
+  .26 / .33 over days 4–15 / 16–30 / 31–42). What falls a little is what she gains on the
+  300 moments from before (19 a day to 14). Stopped by the time guard at day 43.
 - **Repetition discounts Numa:** direction there (half of talk's Numa, highest Mima share .40;
   the birth ledger's net for the repeated question stayed 0 every day).
 - Limits: no repeat of any arm, so no measure of run-to-run spread; single days swing widely;
@@ -176,7 +177,7 @@ share = Mima / (Numa + Mima).
 - **Z (new, from §23.4). What unease follows.** The Mima count (then talk makes her most
   uneasy), the Mima share (then all arms are alike), or something else for silence (for
   instance too little gained at all). Chloe's reading, unconfirmed: none of the measured
-  forms does what he intends yet; the 45-day silent run may change that. Also: the ledger is
+  forms does what he intends, at 42 days of silence either. Also: the ledger is
   read once a day and a Mima is known 3 days late, so such an unease moves by days, not by
   moments. His yes to try it on a copy stands; nothing is wired until the form is his.
 - **W (new). Her world has no warning before unease** (§21.4). Either expectation is about her
@@ -208,12 +209,9 @@ share = Mima / (Numa + Mima).
 5. Why her embryo days were seven times faster than Wile's. 6. Carried from s072 (`c8b0022`).
 
 ## NEXT (s075)
-0. **The silent copy is being run on to 45 days** (started 2026-11-30; it may have been
-   killed, check the log's last day): `DAYS=45 python3 experiments/incubator/inner_trial.py
-   silent >> outputs/incubator/inner_trial_silent_s074.log 2>>
-   outputs/incubator/inner_trial_silent_s074.err` — resumable. To read: does the Mima share
-   rise after about a month of silence (expectation 2)? Add the reading to plan §23 and
-   commit the log. The talk and repeat copies stand at day 15.
+0. **The silent copy stands at inner day 43, stopped by the time guard** (fetal day 113 took
+   1,711 s, budget 1,500 s; not overridden; ledger read to day 42; plan §23.5). Going on needs
+   Rocky's word on the budget. The talk and repeat copies stand at day 15.
 1. Rocky's answer to Z (then W, X, the kicks); unease from Mima is wired on a copy only after it.
 2. If he prefers the other thread: birth learning on copies (open items 2 and 3).
 3. To hear a copy: `VEE_HOME=outputs/incubator/copies/xofie70_birth WHO=rocky python3

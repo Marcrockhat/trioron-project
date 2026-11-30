@@ -2274,3 +2274,26 @@ Against Rocky's three expectations:
 - So as measured, neither form makes silence uneasy within 15 days. Either the silent arm
   must run longer (about 45 days, to pass where s073 collapsed) before the scale is set, or
   unease needs another source for silence.
+
+### 23.5 The silent copy run on past a month (s074; the same copy, to inner day 42)
+Run on with `DAYS=45`. **Stopped by the time guard at inner day 43** (fetal day 113 took
+1,710.7 s against the budget of 1,500 s; state kept, the ledger's last reading is day 42).
+The guard was not overridden. Odd days are the slow ones (1,016 s at day 41, 1,711 s at day
+43; the others 110–140 s); her body sense stood at 8,188 classes (2,099 at the start).
+
+| inner days | ear: Numa / Mima (share) | ear, the 300 from before: gained, Numa / Mima (share) | body sense: Numa / Mima (share) |
+|---|---|---|---|
+| 4–15 | 259 / 131 (.34) | 227, 166 / 88 (.35) | 764 / 246 (.24) |
+| 16–30 | 994 / 351 (.26) | 287, 221 / 71 (.24) | 2,278 / 796 (.26) |
+| 31–42 | 1,212 / 588 (.33) | 190, 141 / 68 (.33) | 2,509 / 1,137 (.31) |
+
+- **Prolonged silence raises Mima: not seen in 42 days.** The share stays between .24 and
+  .34 with no trend in either organ. The counts rise only because the standing set grows by
+  24 moments a day (Numa rises with Mima).
+- What does fall, modestly, is what she gains on the 300 moments from before: per day 19 in
+  days 4–15, 19 in days 16–30, 16 in days 31–42, and 14 in the last four days. Chloe's
+  reading, untested: in silence she finds less that is new in what she knows; she does not
+  lose more of it.
+- The collapse of §16.8 (classes unused for a month running together) does not appear here.
+  That was a born copy whose fetal moments stopped; this copy's fetal world went on.
+- One copy, one seed.
