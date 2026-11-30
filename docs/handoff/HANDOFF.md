@@ -13,12 +13,15 @@ eases, holding tightens); a leaf that reads the moment with the act gets the ord
 acts right but is under a k-means on the same numbers. Rocky then redirected: unease should be her feeling, tied to Mima, with Numa and
 Mima computed from her internal state and division left alone. A read-only probe shows such
 a measure exists: her lost distinctions jump thirteenfold exactly where "memory full" was
-lost. Nothing is built on an organism. A measuring trial of the inner ledger runs on three new
-copies (see NEXT 0).
+lost. The inner ledger was then run, measuring only, on three new copies for 15 days (talk,
+repeat, silent; plan §23): talking gives three times the settled distinctions of silence but
+the same share lost again; repetition halves that; silence showed no rise of Mima. Unease
+from Mima is NOT wired: as measured it would not make silence uneasy (decision Z). Nothing is
+built on an organism. The silent copy is being run on to 45 days (see NEXT 0).
 
 ## READ THIS FIRST (s075)
-- Read `docs/design/matron_rules.md` and `docs/design/vee_development.md` **§21 and §22** (this
-  session; §21.6 and §22.2 hold Rocky's latest words and Chloe's unconfirmed reading), **§19** (the draft and its unsigned safety condition), **§18** (unease), **§16.8**
+- Read `docs/design/matron_rules.md` and `docs/design/vee_development.md` **§21, §22 and §23** (this
+  session; §23 is the three-copy trial; §21.6 and §22.2 hold Rocky's latest words and Chloe's unconfirmed reading), **§19** (the draft and its unsigned safety condition), **§18** (unease), **§16.8**
   (birth diagnosed), **§15** (Xofie).
 - **One living organism, on this PC only, uncommitted:** `outputs/incubator/xofie/` — Xofie
   ("she"), 100 days old, held at fetal day 70, stage file `fetal`, never addressed. `body.pt`
@@ -28,7 +31,8 @@ copies (see NEXT 0).
 - Copies under `outputs/incubator/copies/` (not organisms; ~200–660 MB per saved body):
   `xofie30_{all,two,plain}`, `xofie70_birth` (talk works on it), `xofie70_birth_{sharp,court,
   rich,gated,balance}`, `xofie70_{ease,calm}` (the unease trial, fetal day 100). `gated` keeps
-  `body_day{15..90}.pt`. No copy was made or changed in s074.
+  `body_day{15..90}.pt`. New in s074: `xofie70_inner_{silent,talk,repeat}` (each with
+  `inner_ledger.pt`); no older copy was changed.
 - She cannot be moved to another PC by git.
 
 ## Rocky's words this session (s074)
@@ -120,6 +124,30 @@ together. No label, no hidden state, no matron.
   rises with her Mima, not with a memory reading; how a kick is "rewarded with Mima and Numa"
   is NOT understood yet.
 
+## 1f. The inner ledger on three copies (plan §23; one copy per arm, seed 0; measures only)
+`inner.py` (the ledger: 300 lived moments of fetal days 41–70 + 24 of each day, re-read after
+each day without learning; a gained distinction rests 3 days) and `inner_trial.py` (arms
+silent / talk / repeat, 15 days each from her fetal day-70 body). Sums over inner days 4–15;
+share = Mima / (Numa + Mima).
+
+| | ear, all moments | ear, the 300 from before | body sense, all | body sense, from before |
+|---|---|---|---|---|
+| silent | Numa 259, Mima 131 (.34) | 166, 88 (.35) | 764, 246 (.24) | 380, 141 (.27) |
+| talk   | 760, 364 (.32) | 156, 90 (.37) | 1,318, 544 (.29) | 512, 182 (.26) |
+| repeat | 379, 256 (.40) | 157, 83 (.35) | 719, 232 (.24) | 197, 77 (.28) |
+
+- **Interaction raises Numa:** yes in the count (ear 3x, body sense 1.7x), but only among the
+  new days' moments (the 300 common ones are equal in all arms), and Mima rises with it (same
+  share). The talk arm's days are also simply more varied; the count cannot separate the two.
+- **Prolonged silence raises Mima:** NOT seen in 15 days (share .34, not rising). Not refuted:
+  s073's collapse came after about a month.
+- **Repetition discounts Numa:** direction there (half of talk's Numa, highest Mima share .40;
+  the birth ledger's net for the repeated question stayed 0 every day).
+- Limits: no repeat of any arm, so no measure of run-to-run spread; single days swing widely;
+  no plain control (a reading, not a gate).
+- **For unease from Mima (§23.4):** by the Mima COUNT the talked-to copy would be the most
+  uneasy; by the SHARE the arms are nearly equal. Neither makes silence uneasy in 15 days.
+
 ## 2. Carried from s073, unchanged (details in the plan)
 - **Embryo** (§15.1–15.3): gate passed at day 30. **Fetal** (§15.6–15.7): entered with plain
   division (the fourth organ never passed on her copies), gate passed at fetal day 70, every
@@ -143,9 +171,14 @@ together. No label, no hidden state, no matron.
 - **Y (new). Is §22.2 what he means?** In particular: unease = her Mima (lost distinctions),
   replacing the memory reading of §18.5; and what "reward kicks with mima and numa" means —
   how a kick is credited with a Numa known only a re-test later.
-- **Z (new).** If yes: the first trial on a copy (never on her) — a standing set of lived
-  moments re-read at each sleep, Numa / Mima kept beside her body, unease from Mima on
-  channel 141. Needs his yes; W below then falls away (unease no longer comes from the world).
+- **Y is answered in part:** unease from Mima replacing the memory reading: "1. Yes." Kicks
+  and Numa / Mima: still open.
+- **Z (new, from §23.4). What unease follows.** The Mima count (then talk makes her most
+  uneasy), the Mima share (then all arms are alike), or something else for silence (for
+  instance too little gained at all). Chloe's reading, unconfirmed: none of the measured
+  forms does what he intends yet; the 45-day silent run may change that. Also: the ledger is
+  read once a day and a Mima is known 3 days late, so such an unease moves by days, not by
+  moments. His yes to try it on a copy stands; nothing is wired until the form is his.
 - **W (new). Her world has no warning before unease** (§21.4). Either expectation is about her
   own acts only, or her world is given signs that come before (memory filling slowly instead
   of by a switch). The second changes her world, not her layout.
@@ -175,17 +208,13 @@ together. No label, no hidden state, no matron.
 5. Why her embryo days were seven times faster than Wile's. 6. Carried from s072 (`c8b0022`).
 
 ## NEXT (s075)
-0. **A copy trial was started 2026-11-30 and may still be running or have been killed** (check
-   the last line of each log): `for arm in silent talk repeat; do DAYS=15 python3
-   experiments/incubator/inner_trial.py $arm >> outputs/incubator/inner_trial_${arm}_s074.log
-   2>> outputs/incubator/inner_trial_${arm}_s074.err; done` — resumable, the same command goes
-   on from the last saved day. Copies `copies/xofie70_inner_{silent,talk,repeat}` (new), each
-   with `inner_ledger.pt` beside its body. Rocky's yes: "Yes you can try it on the copy."
-   It MEASURES only (the inner ledger of plan §22, `inner.py`); unease from Mima is not wired
-   yet — its scale is to be taken from this trial. Rocky's three expectations to read from it:
-   the matron's interaction raises her Numa; prolonged silence raises Mima; boring repetition
-   discounts gained Numa ("you need to check this"). Not yet written into the plan (§23 to come).
-1. Rocky's answers to Y and Z (then W, X); nothing is built before them.
+0. **The silent copy is being run on to 45 days** (started 2026-11-30; it may have been
+   killed, check the log's last day): `DAYS=45 python3 experiments/incubator/inner_trial.py
+   silent >> outputs/incubator/inner_trial_silent_s074.log 2>>
+   outputs/incubator/inner_trial_silent_s074.err` — resumable. To read: does the Mima share
+   rise after about a month of silence (expectation 2)? Add the reading to plan §23 and
+   commit the log. The talk and repeat copies stand at day 15.
+1. Rocky's answer to Z (then W, X, the kicks); unease from Mima is wired on a copy only after it.
 2. If he prefers the other thread: birth learning on copies (open items 2 and 3).
 3. To hear a copy: `VEE_HOME=outputs/incubator/copies/xofie70_birth WHO=rocky python3
    experiments/incubator/birth.py talk` (needs Qwen; nothing in it changes).
@@ -198,8 +227,10 @@ together. No label, no hidden state, no matron.
 
 ## Code changed this session
 - `experiments/incubator/expect_probe.py` (new; toy leaves, reads the `xofie70_ease` copy);
-  `inner_numa_probe.py` (new; read-only on saved bodies).
-- `docs/design/vee_development.md` §19 (one sentence added, Rocky's "Okay"), §21, §22. Logs `outputs/incubator/expect_probe*_s074.log`.
+  `inner_numa_probe.py` (new; read-only on saved bodies); `inner.py` (new; the inner ledger);
+  `inner_trial.py` (new; three arms on copies); `birth.py` (`REPEAT=1`, copies only: the same
+  first question all day).
+- `docs/design/vee_development.md` §19 (one sentence added, Rocky's "Okay"), §21, §22, §23. Logs `outputs/incubator/{expect_probe*,inner_numa_probe,inner_trial_*}_s074.log`.
 - Tests were NOT run (nothing under `trioron/` or `tests/` changed).
 
 ## Standing rules (carried)
