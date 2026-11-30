@@ -2215,3 +2215,62 @@ learns. For each of the 114,960 pairs of moments her body sense puts the two in 
   her world (hold, mark, work), so it changes what she meets; the nearest reading is that a
   kick is kept or dropped by the Numa and Mima that follow it. How a kick is credited with a
   Numa that is only known a re-test later is open, and is the same question as §21.5.
+
+## 23. The inner ledger on three copies: talk, repeat, silent (s074; copies only; one copy each, seed 0)
+
+Rocky, 2026-11-30: "any interaction of you in her early stages should rise her Numa because it
+should be exciting and new for her. Any prolonged silence should raise Mima and any boring
+repetition should discounted the gained Numa." And: "Yes you can try it on the copy."
+
+### 23.1 What was run (`inner.py`, `inner_trial.py`; logs `inner_trial_{silent,talk,repeat}_s074.log`)
+- Three copies of her fetal day-70 body (`copies/xofie70_inner_<arm>`), 15 days each:
+  **silent** (her fetal days go on, nobody addresses her), **talk** (the birth exchanges, rich
+  material), **repeat** (the birth exchanges, the same first question 24 times a day).
+- The ledger only measures; nothing in her reads it. Standing set: 300 moments of fetal days
+  41–70 (the same in all arms) + 24 of each day lived. A gained distinction rests 3 days.
+- Unease from Mima is NOT wired in this trial.
+
+### 23.2 What was read (sums over inner days 4–15; Mima share = Mima / (Numa + Mima))
+
+| | ear, all moments | ear, the 300 from before | body sense, all | body sense, from before |
+|---|---|---|---|---|
+| silent | Numa 259, Mima 131 (.34) | 166, 88 (.35) | 764, 246 (.24) | 380, 141 (.27) |
+| talk   | Numa 760, Mima 364 (.32) | 156, 90 (.37) | 1,318, 544 (.29) | 512, 182 (.26) |
+| repeat | Numa 379, Mima 256 (.40) | 157, 83 (.35) | 719, 232 (.24) | 197, 77 (.28) |
+
+Against Rocky's three expectations:
+1. **Interaction raises Numa: yes in the count, with a limit.** Her ear settled about three
+   times as many distinctions when talked to (760 against 259), her body sense 1.7 times. But
+   the gain is entirely among the moments of the new days; on the 300 moments all arms share,
+   the ear is the same in all three (156 / 166 / 157). And Mima rose with it: the share that
+   did not stay is the same (.32 against .34). So she told more apart, not more lastingly.
+2. **Prolonged silence raises Mima: not seen in 15 days.** The silent copy's Mima share is
+   .34 (ear) and .24 (body sense) and does not rise from the first half to the second (ear
+   .37 → .31). Fifteen days may be too short; the s073 collapse came after about a month.
+   Not confirmed, not refuted.
+3. **Repetition discounts the gained Numa: the direction is there.** Repeat gave half of
+   talk's Numa in the ear (379 against 760) and the highest Mima share (.40; .42 in days
+   10–15 against talk's .29). It still stands above silence in the count (379 against 259).
+   The birth ledger agrees in its own way: net (Numa − Mima) for the one repeated question
+   stayed 0 on every day, while talk reached name 23, what 63, maker 15.
+
+### 23.3 Limits, said plainly
+- One copy per arm, one seed, no repeat of any arm: no measure of how much two runs of the
+  same arm differ. Single days swing widely (talk, ear, Numa 16 to 202). The differences on
+  the common moments are not distinguishable from nothing; the differences on all moments
+  are large, but see the next point.
+- "All moments" is not the same set in the three arms: each arm adds its own days, and the
+  talk arm's days contain the varied moments of being addressed. More varied moments give
+  more pairs that can part. The count cannot separate "more new for her" from "more variety
+  put before her"; these may be the same thing in Rocky's sense, and that is his to say.
+- No plain control was run beside this (a k-means has no history, so no Numa or Mima). This
+  is a reading, not a gate.
+- The ledger is read once a day and a Mima is known three days after the gain.
+
+### 23.4 What this means for unease from Mima (for Rocky; nothing wired)
+- If unease followed the Mima COUNT, the talked-to copy would be the most uneasy (364 against
+  131 silent): the opposite of the intent. If it followed the Mima SHARE, the three arms are
+  nearly equal (.32–.40), repetition slightly highest, silence not raised.
+- So as measured, neither form makes silence uneasy within 15 days. Either the silent arm
+  must run longer (about 45 days, to pass where s073 collapsed) before the scale is set, or
+  unease needs another source for silence.

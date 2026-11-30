@@ -1,0 +1,47 @@
+# inner trial, arm 'talk': a copy of her fetal day-70 body; standing set 300 moments of fetal days 41-70 + 24 of each day lived; a gained distinction rests 3 days; one copy, seed 0
+[born: she is 100 days old; her name is Rockz-LENOVO]
+  day   1: right before told  7 of 24; has ['name']; net (Numa - Mima) {'name': -1}; hungriest name 0.28; classes {'ear': 189, 'soma': 2099, 'kin': 457}, 39.9 s
+    inner day  1 ear : all moments  gained    16  lost    16  numa     -  mima     -   | moments from before  gained    16  lost    16  numa     -  mima     -   | classes used 77
+    inner day  1 soma: all moments  gained     6  lost     9  numa     -  mima     -   | moments from before  gained     6  lost     9  numa     -  mima     -   | classes used 105
+  day   2: right before told 21 of 24; has ['name']; net (Numa - Mima) {'name': 15}; hungriest name 0.28; classes {'ear': 191, 'soma': 2101, 'kin': 473}, 45.9 s
+    inner day  2 ear : all moments  gained    36  lost    43  numa     -  mima     -   | moments from before  gained    31  lost    33  numa     -  mima     -   | classes used 81
+    inner day  2 soma: all moments  gained     0  lost     0  numa     -  mima     -   | moments from before  gained     0  lost     0  numa     -  mima     -   | classes used 110
+  day   3: right before told  8 of 24; has ['name', 'what']; net (Numa - Mima) {'name': 18, 'what': 0}; hungriest what 1.00; classes {'ear': 192, 'soma': 2224, 'kin': 480}, 136.3 s
+    inner day  3 ear : all moments  gained    43  lost    33  numa     -  mima     -   | moments from before  gained    35  lost    25  numa     -  mima     -   | classes used 84
+    inner day  3 soma: all moments  gained    81  lost    57  numa     -  mima     -   | moments from before  gained    50  lost    53  numa     -  mima     -   | classes used 115
+  day   4: right before told 19 of 24; has ['name', 'what']; net (Numa - Mima) {'name': 21, 'what': 9}; hungriest name 0.28; classes {'ear': 195, 'soma': 2328, 'kin': 502}, 44.9 s
+    inner day  4 ear : all moments  gained    72  lost    66  numa    10  mima     6   | moments from before  gained    33  lost    21  numa    10  mima     6   | classes used 85
+    inner day  4 soma: all moments  gained    64  lost    40  numa     3  mima     3   | moments from before  gained    46  lost    26  numa     3  mima     3   | classes used 118
+  day   5: right before told  7 of 24; has ['name', 'what', 'maker']; net (Numa - Mima) {'name': 22, 'what': 13, 'maker': -3}; hungriest name 0.28; classes {'ear': 197, 'soma': 2306, 'kin': 501}, 149.5 s
+    inner day  5 ear : all moments  gained    51  lost    22  numa    24  mima    12   | moments from before  gained    12  lost    14  numa    21  mima    10   | classes used 86
+    inner day  5 soma: all moments  gained    99  lost   143  numa     0  mima     0   | moments from before  gained    41  lost    89  numa     0  mima     0   | classes used 118
+  day   6: right before told 12 of 24; has ['name', 'what', 'maker']; net (Numa - Mima) {'name': 25, 'what': 18, 'maker': -7}; hungriest name 0.28; classes {'ear': 198, 'soma': 2583, 'kin': 514}, 54.4 s
+    inner day  6 ear : all moments  gained    40  lost    57  numa    26  mima    17   | moments from before  gained    15  lost    23  numa    19  mima    16   | classes used 88
+    inner day  6 soma: all moments  gained   227  lost    87  numa    54  mima    27   | moments from before  gained   111  lost    45  numa    32  mima    18   | classes used 130
+  day   7: right before told 11 of 24; has ['name', 'what', 'maker']; net (Numa - Mima) {'name': 25, 'what': 21, 'maker': -8}; hungriest name 0.28; classes {'ear': 202, 'soma': 2568, 'kin': 530}, 177.1 s
+    inner day  7 ear : all moments  gained   117  lost    92  numa    40  mima    32   | moments from before  gained    24  lost    16  numa    13  mima    20   | classes used 93
+    inner day  7 soma: all moments  gained   112  lost   363  numa    58  mima     6   | moments from before  gained    47  lost   149  numa    42  mima     4   | classes used 124
+  day   8: right before told 20 of 24; has ['name', 'what', 'maker']; net (Numa - Mima) {'name': 28, 'what': 32, 'maker': -6}; hungriest name 0.28; classes {'ear': 205, 'soma': 2854, 'kin': 542}, 59.0 s
+    inner day  8 ear : all moments  gained    79  lost   113  numa    27  mima    24   | moments from before  gained    24  lost    21  numa     9  mima     3   | classes used 97
+    inner day  8 soma: all moments  gained   345  lost    94  numa    77  mima    22   | moments from before  gained   141  lost    32  numa    31  mima    10   | classes used 136
+  day   9: right before told 16 of 24; has ['name', 'what', 'maker']; net (Numa - Mima) {'name': 27, 'what': 41, 'maker': -4}; hungriest name 0.28; classes {'ear': 209, 'soma': 2847, 'kin': 541}, 211.0 s
+    inner day  9 ear : all moments  gained   130  lost   422  numa    16  mima    24   | moments from before  gained    24  lost    19  numa     7  mima     8   | classes used 96
+    inner day  9 soma: all moments  gained   179  lost   285  numa   136  mima    91   | moments from before  gained    63  lost    67  numa    77  mima    34   | classes used 132
+  day  10: right before told 16 of 24; has ['name', 'what', 'maker']; net (Numa - Mima) {'name': 25, 'what': 46, 'maker': 5}; hungriest name 0.28; classes {'ear': 210, 'soma': 3189, 'kin': 546}, 51.9 s
+    inner day 10 ear : all moments  gained   156  lost    94  numa    73  mima    44   | moments from before  gained     7  lost    12  numa    17  mima     7   | classes used 96
+    inner day 10 soma: all moments  gained   223  lost    70  numa    65  mima    47   | moments from before  gained    39  lost    14  numa    34  mima    13   | classes used 143
+  day  11: right before told  9 of 24; has ['name', 'what', 'maker', 'matron']; net (Numa - Mima) {'name': 23, 'what': 50, 'maker': 8, 'matron': 0}; hungriest matron 1.00; classes {'ear': 212, 'soma': 3167, 'kin': 545}, 246.4 s
+    inner day 11 ear : all moments  gained   272  lost    70  numa    76  mima     3   | moments from before  gained    20  lost    11  numa    23  mima     1   | classes used 100
+    inner day 11 soma: all moments  gained   251  lost   464  numa   286  mima    59   | moments from before  gained    50  lost   153  numa   113  mima    28   | classes used 137
+  day  12: right before told  8 of 24; has ['name', 'what', 'maker', 'matron']; net (Numa - Mima) {'name': 22, 'what': 53, 'maker': 9, 'matron': 0}; hungriest matron 1.00; classes {'ear': 215, 'soma': 3531, 'kin': 551}, 63.5 s
+    inner day 12 ear : all moments  gained   112  lost    91  numa    57  mima    73   | moments from before  gained     5  lost     6  numa    12  mima    12   | classes used 103
+    inner day 12 soma: all moments  gained   275  lost    70  numa   140  mima    39   | moments from before  gained   100  lost    15  numa    46  mima    17   | classes used 151
+  day  13: right before told 13 of 24; has ['name', 'what', 'maker', 'matron']; net (Numa - Mima) {'name': 22, 'what': 58, 'maker': 12, 'matron': 0}; hungriest matron 1.00; classes {'ear': 218, 'soma': 3496, 'kin': 556}, 266.9 s
+    inner day 13 ear : all moments  gained   122  lost   161  numa   138  mima    18   | moments from before  gained    24  lost    17  numa     5  mima     2   | classes used 106
+    inner day 13 soma: all moments  gained   256  lost   323  numa   119  mima   104   | moments from before  gained    54  lost    44  numa    20  mima    19   | classes used 145
+  day  14: right before told  9 of 24; has ['name', 'what', 'maker', 'matron']; net (Numa - Mima) {'name': 21, 'what': 60, 'maker': 14, 'matron': 3}; hungriest name 0.49; classes {'ear': 222, 'soma': 3922, 'kin': 559}, 67.6 s
+    inner day 14 ear : all moments  gained   357  lost   146  numa   202  mima    70   | moments from before  gained     5  lost    10  numa    16  mima     4   | classes used 105
+    inner day 14 soma: all moments  gained   335  lost   151  numa   174  mima    77   | moments from before  gained    24  lost    39  numa    28  mima    22   | classes used 153
+  day  15: right before told 11 of 24; has ['name', 'what', 'maker', 'matron', 'born']; net (Numa - Mima) {'name': 23, 'what': 63, 'maker': 15, 'matron': 4, 'born': 0}; hungriest born 1.00; classes {'ear': 223, 'soma': 3933, 'kin': 567}, 63.7 s
+    inner day 15 ear : all moments  gained   521  lost   308  numa    71  mima    41   | moments from before  gained    20  lost    13  numa     4  mima     1   | classes used 104
+    inner day 15 soma: all moments  gained    43  lost    94  numa   206  mima    69   | moments from before  gained    14  lost    38  numa    86  mima    14   | classes used 152
