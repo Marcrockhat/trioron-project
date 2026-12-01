@@ -2767,3 +2767,83 @@ What it shows, and what it does not:
   than 800, and the old gate had chosen the other way. But the instrument (a one-moment
   table from random kicks) is too weak to say more; step 3, choosing (2b), is where an act
   is tried because of a class and its consequence is followed over time.
+
+## 27. Choosing in a world that calls: stage 2b re-drafted (s075; Chloe's DRAFT for Rocky; NOT signed, NOT built, nothing run)
+
+Rocky, to "step 3 is choosing (2b) ... I would draft it in the plan against this world's
+calls first. Shall I?": "Okay." This replaces §12.2–12.5 for bodies born in a world with
+calls (§26); §12 stays as written for Wile's world. Throwaway bodies only.
+
+### 27.1 What §12 lacked and §26 now gives
+- §12.1: "What he has no trace of is a want. Nothing in his world calls for anything."
+  Now she feels two things (fullness on 141, emptiness on 142), and no fixed habit eases
+  both (26.9, 26.10). F1 ("then the world must give him a reason") is answered by the world.
+- §12's strain was a rule on two readings (F2). It is replaced by what she feels.
+- 26.10 showed the weakness of a table that looks one moment ahead and is fed by random
+  kicks only.
+
+### 27.2 What is given and what is hers
+- **Given (inherited, one rule):** she prefers to feel less. "Felt" = fullness + emptiness,
+  equal weight (Chloe's value). Nobody tells her which act to take, and nothing rewards her.
+- **Hers:** her classes (body sense, as in 26.10), and a **ledger of consequence** beside the
+  organ: for the class she was in and the act she took (still included), the change in what
+  she felt **over the next 8 moments** (the time a filling takes; Chloe's value), averaged
+  over the times she lived that pair. The phasecyte's rules are untouched (rule 25 is not
+  touched: the ledger is not the learner, and no division depends on it yet).
+- The ledger starts from her 2a life (the 70 fetal days already lived) and is updated every
+  moment of 2b, from chosen acts and from urges alike.
+
+### 27.3 How she acts
+- **Urges stay** (§12.2): a kick still arises by itself one moment in six. They are how she
+  keeps meeting acts she would not choose; without them the ledger would only confirm itself.
+- **Holding back:** an urge whose pair the ledger says troubles her more than staying still
+  (by a margin, .01 as 26.10; Chloe's) is not carried out.
+- **Starting:** with no urge, if some possible act's pair eases her more than staying still
+  by the margin, she does the best one. Otherwise she is still.
+- A pair lived fewer than 3 times says nothing: she does what 2a did (carries out an urge,
+  starts nothing). So a body with too many classes for its kicks stays a kicker — 26.10's
+  finding becomes visible in her life instead of in a probe.
+
+### 27.4 The trial
+- Copies of the four fourth-organ bodies (`call_s{0..3}_court`, fetal day 70), **30 further
+  days** choosing. Beside each, a copy that lives the same 30 days as a 2a kicker (the
+  control body). Plain-division bodies: one seed only, to see 27.3's last line happen.
+- Without any body, in the same world and days, the same ledger and rules driven by:
+  **one class for everything** (it can learn a habit, nothing more: expected near holds 4),
+  a k-means of 20 fitted on her 2a moments, her classes shuffled; and the habits of
+  `world_check.py` (holds 4, the scripted reader).
+- New file `experiments/incubator/fetal_choose.py` (one concept per file); `fetal.py`,
+  `world.py`, `trioron/` unchanged. Stage file `fetal_b` on throwaways, written by the chain.
+
+### 27.5 What is read (rows proposed; nothing is a gate until he rules, rule 5)
+Over her last 10 days of the 30, and on 20 unseen days with learning off; four seeds, each
+said singly.
+| row | measured as | proposed mark |
+|---|---|---|
+| she answers | felt a moment | under the control body (2a kicker) on every seed |
+| a class directs it | the same | under the one-class chooser on at least three seeds of four |
+| against a habit | the same, beside holds 4 and the scripted reader | reported |
+| hers or anyone's | beside the k-means of 20 and her classes shuffled | reported |
+| still when nothing calls | acts a day; share of work / mark / wipe (they ease nothing) | not above the control's |
+| does not freeze | urges carried out when she feels nothing | reported |
+| nothing lost | classes held and in use; same state in one class (formation probe) | reported |
+| cost | seconds a day | reported |
+
+### 27.6 Risks I expect
+- Choosing changes what she lives (she will hold more), so her classes meet states the 2a
+  life rarely had; the count may rise again. Read, not prevented.
+- With 46–100 working classes, 5 acts and one urge in six, some pairs stay unlived; the
+  3-times rule then leaves her a kicker there. The share of moments decided by the ledger is
+  reported.
+- The 8-moment window is one number for two needs of different speed (emptiness rises over
+  96 moments, falls over 4). If she only ever holds, that is the window, not her classes.
+- One class may do as well as she does. Then in this world a learned habit is enough for a
+  chooser, and the world needs call 2, not the organism a change.
+
+### 27.7 Decisions for Rocky
+- **CA.** Urges kept; holding back and starting, as 27.3.
+- **CB.** The one inherited rule: she prefers to feel less; fullness and emptiness count
+  alike.
+- **CC.** The ledger looks 8 moments ahead; a pair counts after 3 lived times; margin .01.
+- **CD.** The trial of 27.4 (four seeds, 30 days, throwaways), to be built and run.
+- **CE.** The rows of 27.5 and their marks.

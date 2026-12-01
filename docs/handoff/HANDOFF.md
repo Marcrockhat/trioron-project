@@ -19,7 +19,7 @@ changed (only read; checksums).
 
 ## READ THIS FIRST (s076)
 - Read `docs/design/matron_rules.md` and `docs/design/vee_development.md` **§25** (start
-  here), **§26** (the re-design, draft), then §24, §14, §13, §12 (choosing, never built), §8.
+  here), **§26** (the re-design, draft), **§27** (choosing re-drafted), then §24, §14, §13, §12, §8.
 - **One living organism, on this PC only, uncommitted:** `outputs/incubator/xofie/` — Xofie
   ("she"), 100 days old, held at fetal day 70, stage file `fetal`, never addressed. Ear 188
   classes, body sense 2,094, sense of change 447; `body.pt` 212 MB, untouched since
@@ -158,7 +158,7 @@ Seeds 0–3; 30 embryo days, then 70 fetal days as fourth organ (`court`) and pl
 ## Decisions waiting on Rocky
 - **BA–BE (§26.8):** BD done; BB (emptiness) accepted by him, **its rate (96) is Chloe's
   and waits on him**, as do sharp organs and feelings from the fetal stage only (§26.10).
-  Open: BA (the conditions a world must meet), BC (call 2, his two visitors, when), BE (the
+  **CA–CE (§27.7):** the 2b re-draft. Open: BA (the conditions a world must meet), BC (call 2, his two visitors, when), BE (the
   order of work). **Step 3, choosing (2b) on the fourth-organ arm, needs his yes** (§12 was
   never signed; F1–F5).
 - **AA–AE (new, §25.7):** the target's wording (with coarse percepts or not); the gates' rows;
@@ -176,9 +176,11 @@ Seeds 0–3; 30 embryo days, then 70 fetal days as fourth organ (`court`) and pl
    random stream; classes unused for a month running together; the rest of that list.
 
 ## NEXT (s076)
-1. Nothing is running. Rocky's word on step 3 (§26.7): choosing (2b, §12) with the calls of
-   §26.2, on throwaway copies of the fourth-organ bodies; she must end less uneasy than the
-   2a kicker and near the best fixed habit, on four seeds. Design it in the plan first.
+1. Nothing is running. **Plan §27 is the draft of step 3** (choosing, 2b, in the calling
+   world; written on Rocky's "Okay"): urges kept, holding back and starting from a ledger
+   of consequence 8 moments ahead; 30 days on copies of the four fourth-organ bodies; rows
+   in §27.5. NOT signed, NOT built. Needs his word on CA–CE (§27.7) before
+   `fetal_choose.py` is written.
 2. A better instrument before or with it: the table looks one moment ahead; a consequence
    followed over several moments may change the reading of step 2.
 3. To repeat: `python3 experiments/incubator/world_check.py`; `bash
