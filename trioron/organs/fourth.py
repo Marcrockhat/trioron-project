@@ -30,6 +30,13 @@ and column.
 `refine` gives the fine reading: the class a moment falls in, followed by the
 held children it falls to. A gate may read it beside the working organ's own.
 
+Judged by consequence (plan §28, Rocky s075; off unless ``consequence`` is set on
+the organ, so every body raised before is unchanged): whoever lives with the
+organ marks a held pair ``p["pays"]`` when its two children are followed by
+different things. Then the Numa rule no longer decides: a pair that pays is
+carried out, and a pair that has not paid TRIAL boundaries after it was heard
+falls asleep ("unpaid"). The organ does not know what a consequence is.
+
 BATCH / BATCHES / TRIAL are the Numa rule's; KEEP, DEPTH and TRIES are Chloe's
 values (s072).
 """
@@ -168,7 +175,7 @@ class FourthOrgan:
                             "dim": p["dim"], "floor": p["floor"], "why": why,
                             "passed": p["passed"], "world": list(p["total"]),
                             "T": p["T"], "woken": p["woken"]})
-        self.counts[why] += 1
+        self.counts[why] = self.counts.get(why, 0) + 1
         self.log.append((period, why, parent, p["dim"]))
 
     def hear(self, parents: List[str], bufs: List[torch.Tensor], candidates: list,
@@ -195,6 +202,9 @@ class FourthOrgan:
             for d, p in sorted(self.held.get(parent, {}).items()):
                 self._judge_inner(p, period)
                 v = self._judge(p, period)
+                if getattr(self, "consequence", None):               # plan §28: what follows decides, not coherence
+                    v = ("numa" if p.get("pays") else "starved" if v == "starved"
+                         else "unpaid" if period - p["born"] >= self.trial else None)
                 if v is None:
                     continue
                 if v != "numa":
@@ -216,7 +226,7 @@ class FourthOrgan:
         p = self._carry.pop(parent, None)
         if p is None:
             return
-        self.counts["numa"] += 1
+        self.counts["paid" if p.get("pays") else "numa"] = self.counts.get("paid" if p.get("pays") else "numa", 0) + 1
         self.counts["carried"] += 1
         self.counts["woken_numa"] += p["woken"]
         self.log.append((p["born"], "numa", parent, p["dim"]))

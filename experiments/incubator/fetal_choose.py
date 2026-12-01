@@ -21,6 +21,7 @@ is fixed through that day.
     read    VEE_HOME=<a body after live, or a 2a body that went on kicking>: her last LAST days
 
 Every command also gives UNSEEN days in a fresh world, learning off, ledger fixed.
+    WORTH=follows|does (live): her body sense's fourth organ carries a division out only when it pays (plan 28)
 Env: DAYS=30 LAST=10 UNSEEN=20 DAY_BUDGET=900 H=96 Z=2 MARGIN=0 MEAN=1 AIM=0
 """
 from __future__ import annotations
@@ -41,6 +42,8 @@ DAYS, LAST, UNSEEN, DAY_BUDGET = E("DAYS", 30), E("LAST", 10), E("UNSEEN", 20), 
 # the difference between the two pairs; MEAN=1 what she felt on average over the H moments, 0 = only at the H-th
 # (plan 27.8's first trial: H=8 Z=0 MARGIN=0.01 MEAN=0; the second, 27.9: the defaults)
 H, MIN, MARGIN, Z, MEAN = E("H", 96), 3, E("MARGIN", 0.0), E("Z", 2.0), E("MEAN", 1)
+WORTH, ZP, MINP = E("WORTH", ""), 3.0, 5    # plan 28: "" = divisions as before; "follows" / "does" = a held division of her body
+# sense is carried out only when its two children are followed by different things (ZP standard errors, MINP lived times each)
 AIM = E("AIM", 0)                           # 1 = urges aimed at the pair she has lived least (plan 27.10)
 NA, RAM = len(ACTIONS), 69
 HD, LG = ACTIONS.index("hold"), ACTIONS.index("let go")
@@ -127,6 +130,41 @@ def row(label: str, X: torch.Tensor, A: torch.Tensor, Xu: torch.Tensor, Au: torc
     print(f"  {label:34} last {LAST} lived days {f(X)}  acts {sh(A)} | {UNSEEN} unseen days {f(Xu)}  acts {sh(Au)}{extra}", flush=True)
 
 
+def worth(body, X, A, felt) -> tuple[int, int]:
+    """Mark the pairs her body sense's fourth organ holds: does the division pay?  (pairs judged, pairs that pay).
+    follows: after some act (still included) the two children are followed by a different change in what she feels;
+    does:    the ADVANTAGE of some act over staying still differs between the two children."""
+    from trioron.organs.fourth import _side
+    from trioron.pcll import N_QUANTA
+    import math
+    m = body.soma.mixed; court = m.court
+    Zx = torch.exp(1j * 2 * math.pi * m.pockets_of(body.seen("soma", body.part("soma", X))) / N_QUANTA)
+    cls = m._margins(Zx)[0]
+    N = len(felt) - H
+    cs = torch.cat([torch.zeros(1), felt.cumsum(0)])
+    d, act = (cs[H + 1:] - cs[1:N + 1]) / H - felt[:N], A[1:N + 1]
+    names, judged, pay = [c.name for c in m.classes], 0, 0
+    def stat(v): return (float(v.mean()), float(v.var() / len(v))) if len(v) >= MINP else None
+    for parent, pairs in court.held.items():
+        if parent not in names: continue
+        rows = (cls[:N] == names.index(parent)).nonzero().flatten()
+        for p in pairs.values():
+            p["pays"] = False
+            if not len(rows) or Zx.shape[1] < p["T"].shape[1]: continue
+            side = _side(p, Zx[rows]); judged += 1
+            S = [[stat(d[rows][(side == i) & (act[rows] == a)]) for a in range(NA)] for i in (0, 1)]
+            for a in range(NA):
+                if WORTH == "follows" and S[0][a] and S[1][a]:
+                    diff, var = S[0][a][0] - S[1][a][0], S[0][a][1] + S[1][a][1]
+                elif WORTH == "does" and a and all(S[i][b] for i in (0, 1) for b in (0, a)):
+                    diff = (S[0][a][0] - S[0][0][0]) - (S[1][a][0] - S[1][0][0])
+                    var = sum(S[i][b][1] for i in (0, 1) for b in (0, a))
+                else: continue
+                if abs(diff) > ZP * max(var, 1e-12) ** 0.5: p["pays"] = True
+            pay += p["pays"]
+    return judged, pay
+
+
 class Hers:
     """Her body-sense classes, read through the body as it stands (learning or frozen)."""
     def __init__(self, body): self.body, self.m = body, body.soma.mixed
@@ -147,6 +185,10 @@ def live(ambient):
     while ex["choose_day"] < DAYS:
         t0 = time.time()
         X, A = torch.cat([X0] + log["X"]), torch.cat([A0] + log["action"])
+        note = ""
+        if WORTH:
+            body.soma.mixed.court.consequence = WORTH
+            note = ", pairs judged %d, pay %d" % worth(body, X, A, felt_of(X))
         cls, n = hers.all(X)
         L = ledger(cls, A, felt_of(X), n); cnt = L[1]
         Xd, Ad, Ud, Wd = day_of(ex["world"], ex["rng"], ex["kicks"], ambient, ex.get("noise") if F.NOISE_CH >= 0 else None, X[-1], by_ledger(L, hers.one))
@@ -157,7 +199,7 @@ def live(ambient):
         log["classes"].append(dict(body.classes)); log["secs"].append(time.time() - t0)
         body.save(); torch.save(log, LOG + ".tmp"); os.replace(LOG + ".tmp", LOG)
         print(f"  choosing day {ex['choose_day']:3}: felt {felt_of(Xd).mean():.3f}, acts {int((Ad != 0).sum())} (held back {int((Wd == 1).sum())}, started {int((Wd == 2).sum())}), "
-              f"pairs known {(cnt >= MIN).float().mean():.2f}, classes {body.classes}, {log['secs'][-1]:.1f} s", flush=True)
+              f"pairs known {(cnt >= MIN).float().mean():.2f}{note}, classes {body.classes}, {log['secs'][-1]:.1f} s", flush=True)
         if log["secs"][-1] > DAY_BUDGET:
             raise SystemExit(f"ALARM: choosing day {ex['choose_day']} took {log['secs'][-1]:.1f} s, over the budget; stopped, state kept")
     print("the days are lived; for Rocky to read, no stage is promoted by code", flush=True)

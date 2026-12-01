@@ -21,7 +21,7 @@ changed (only read; checksums).
 
 ## READ THIS FIRST (s076)
 - Read `docs/design/matron_rules.md` and `docs/design/vee_development.md` **§25** (start
-  here), **§26** (the re-design, draft), **§27** (choosing re-drafted), then §24, §14, §13, §12, §8.
+  here), **§26** (the re-design, draft), **§27** (choosing), **§28** (division by consequence), then §24, §14, §13, §12, §8.
 - **One living organism, on this PC only, uncommitted:** `outputs/incubator/xofie/` — Xofie
   ("she"), 100 days old, held at fetal day 70, stage file `fetal`, never addressed. Ear 188
   classes, body sense 2,094, sense of change 447; `body.pt` 212 MB, untouched since
@@ -29,7 +29,7 @@ changed (only read; checksums).
 - **Three retired, never delete, overwrite or refit:** `wile/`, `weiss/`, `vee/`.
 - Copies under `outputs/incubator/copies/` (not organisms; 18 GB): s074's unchanged. New,
   throwaways: `call_s{0..3}_{embryo,court,plain,choose,kick}`, `call_s0_plainchoose`, and the
-  chains `call_trial_s075.sh`, `choose_trial_s075.sh`, `choose2_trial_s075.sh`, `choose3_trial_s075.sh`; bodies `call_s{0..3}_choose{2,3}`. The §24 throwaways may be deleted when Rocky agrees (decision C).
+  chains `call_trial_s075.sh`, `choose_trial_s075.sh`, `choose2_trial_s075.sh`, `choose3_trial_s075.sh`; bodies `call_s{0..3}_choose{2,3}`, `call_s{0..3}_worth_{follows,does}`, chain `worth_trial_s075.sh`. The §24 throwaways may be deleted when Rocky agrees (decision C).
 - She cannot be moved to another PC by git.
 
 ## Rocky's words this session (s075)
@@ -215,21 +215,37 @@ Rocky, of three ways offered: "Try 2." `fetal_choose.py AIM=1`; bodies `call_s{0
   plain classes do as well as hers**. Chloe's reading: the distance left to the reader needs
   classes made where the answer changes (§26.7 step 4; rule 25, needs Rocky's yes).
 
+## 1i. Step 4: a division judged by consequence, tried (§28)
+Rocky: "Okay and try to run it gain." He did not read the design before it ran; every
+value is Chloe's (3 standard errors, at least 5 lived times, Numa replaced not added, body
+sense only). `FourthOrgan.consequence` (opt-in, off in every earlier body), `fetal_choose.py
+WORTH=follows|does`; bodies `call_s{0..3}_worth_{follows,does}`, 30 days, as §27.10.
+- Mean of four seeds, lived / unseen: Numa rule (27.10) .426 / .392; **follows .484 / .475**
+  (worse; ~200 divisions carried out, classes 275–345, ledger thinner); **does .425 / .394**
+  (no change; 5–10 divisions carried out, classes as before). Reader .215 / .181.
+- Chloe's reading: "what follows differs" marks the state of the world, not a response; and
+  a verdict at the gate only chooses among candidates the phasecyte proposes (one-column
+  cuts, proposed for coherence). It does not make the cut where the answer changes.
+- Tests: 172 pass, the four known v2 failures.
+
 ## NEXT (s076)
-1. Nothing is running. For Rocky: §26.7 step 4 — a division judged by consequence (kept
-   only when it changes what she does or what follows). It changes the learner or the
-   fourth organ: rule 25, design first, his yes. Also offered and not tried: more days; a
-   ledger on coarser classes (AA). Still open: the emptiness rate 96, sharp organs, feelings
-   from the fetal stage only (§26.10); BA, BC, BE.
-2. To repeat: `bash outputs/incubator/copies/choose_trial_s075.sh` (skips bodies that
-   exist); `VEE_HOME=outputs/incubator/copies/call_s0_choose python3
-   experiments/incubator/fetal_choose.py read`; `... call_s0_court ... minds`.
+1. Nothing is running. For Rocky, after §28.4: where candidates come from. Offered by Chloe,
+   none drafted: (a) candidate divisions proposed FROM the ledger (cut a class where the
+   best act differs within it), rule 25; (b) "does" with a lower bar or more days (it kept
+   5–10 pairs in 30 days); (c) ask whether the classes are the limit at all: the reader
+   reads two numbers (held, memory); what would she need to match it. Still open: the
+   emptiness rate 96, sharp organs, feelings from the fetal stage only (§26.10); BA, BC, BE;
+   whether `consequence` stays in `fourth.py`.
+2. To repeat: `bash outputs/incubator/copies/worth_trial_s075.sh`; `VEE_HOME=outputs/incubator/copies/call_s0_worth_does
+   python3 experiments/incubator/fetal_choose.py read`; earlier: `choose3_trial_s075.sh`,
+   `... call_s0_court ... minds`.
 3. Earlier steps: `python3 experiments/incubator/world_check.py`; `bash
    outputs/incubator/copies/call_trial_s075.sh`; `call_probe.py`, `formation_probe.py`.
 4. Carried: the manual's phasecyte line; `mixed.py` over the 500-line discipline; the plan
-   file is 2,900 lines and wants splitting; guards.
+   file is 3,000 lines and wants splitting; guards.
 
 ## Code changed this session
+- `trioron/organs/fourth.py`: opt-in `consequence` verdict (plan §28; unset = unchanged path). `fetal_choose.py`: `WORTH`. Logs `worth_*_s075.log`. Tests run after: 172 pass, four known v2 failures.
 - New: `experiments/incubator/fetal_choose.py` (2b in a calling world; copies only); logs
   `choose_*_s075.log`, `choose2_*_s075.log`, `choose3_*_s075.log`, `formation_probe_call_s*_choose_s075.log`.
 - New: `experiments/incubator/formation_probe.py`, `call_probe.py` (both read-only),

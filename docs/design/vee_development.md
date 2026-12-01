@@ -2995,3 +2995,84 @@ Felt a moment, last 10 lived days / 20 unseen days:
   .18) is not closed by her classes as they are: they are born on the input's statistics
   (§13.1), and nothing yet makes a class where the answer changes. That is 26.7 step 4
   (a division kept only when it changes what she does or what follows; rule 25, his yes).
+
+## 28. A division judged by consequence (s075; step 4 of 26.7; throwaway copies only)
+
+Rocky, to "that is step 4 ... it changes the learner or the fourth organ, so it needs a
+design first and your yes (rule 25). Shall I draft it in the plan?": "Okay and try to run it
+gain." Read as his yes to the draft AND to running it on throwaways. He has not read the
+design below before it ran; every value in it is Chloe's.
+
+### 28.1 What is changed, and what is not
+- Today a division is found on the input's statistics (`try_divide`, §13.1) and, with the
+  fourth organ, held and judged by the Numa rule: is each child coherent on the split
+  column, twice. Neither asks what the division is FOR. In the four bodies of 26.10 the
+  organ had heard 380–450 pairs each and carried out 21–24.
+- **Changed (opt-in, `FourthOrgan.consequence`; unset in every body raised before, whose
+  path is unchanged):** a held pair is carried out when it PAYS, and falls asleep
+  ("unpaid") when it has not paid 60 boundaries (30 days) after it was heard. Numa's
+  coherence no longer decides. A child unfed for 60 boundaries still sleeps the pair.
+- **Not changed:** how candidates arise (`try_divide`), the working organ, the phasecyte's
+  rules, the other organs (ear and sense of change keep the Numa rule), the ledger and her
+  choosing (27.10). The organ does not know what a consequence is: the driver marks pairs.
+- Files: `trioron/organs/fourth.py` (the verdict; 12 lines), `fetal_choose.py`
+  (`WORTH=follows|does`, the marking, once a day before she lives it).
+
+### 28.2 When a pair pays (two readings, tried as two arms)
+From all the moments she has lived in the parent class, each falling to one child by the
+pair's own templates; the consequence of a moment as in 27.9 (what she felt on average
+over the next 96 moments, less what she felt then), by the act that followed it:
+- **follows:** for some act (still included) lived at least 5 times in each child, the two
+  children's mean consequences differ by more than 3 standard errors.
+- **does:** for some act other than still, its ADVANTAGE over staying still differs between
+  the two children by more than 3 standard errors (all four cells lived at least 5 times).
+  Nearer to his words (a class directs a response); needs four times the evidence.
+- 3 standard errors, not 2: about 160 pairs are judged a day on up to 6 acts each.
+
+### 28.3 The trial
+As 27.10 (aimed urges, ledger of 96 moments, 2 standard errors to act), 30 days, copies of
+the four fourth-organ bodies at day 70: `call_s{0..3}_worth_{follows,does}`. Baseline: the
+bodies of 27.10 (`choose3`: the same days with the Numa rule). Chain
+`copies/worth_trial_s075.sh`; logs `worth_s{n}_{follows,does}_{live,read}_s075.log`.
+Read: what she feels (lived, unseen) beside 27.10's rows; classes held and in use; pairs
+that paid.
+
+### 28.4 Read (s075; four seeds, one body per seed and arm; every value in 28.1–28.3 Chloe's, not read by Rocky before it ran)
+What she feels per moment, last 10 lived days / 20 unseen days:
+
+| seed | Numa rule (27.10) | follows | does |
+|---|---|---|---|
+| 0 | .435 / .395 | .495 / .489 | .411 / .438 |
+| 1 | .497 / .331 | .502 / .512 | .532 / .356 |
+| 2 | .496 / .389 | .631 / .435 | .478 / .359 |
+| 3 | .274 / .451 | .307 / .464 | .280 / .421 |
+| **mean** | **.426 / .392** | **.484 / .475** | **.425 / .394** |
+
+Beside them, from 27.10: k-means of 20 .420 / .401; holds 4 .421 / .379; scripted reader
+.215 / .181.
+
+| | Numa rule | follows | does |
+|---|---|---|---|
+| pairs carried out over the 30 days (paid) | — | 173 / 239 / 184 / 238 | 6 / 10 / 5 / 6 |
+| body-sense classes at day 100 | 124 / 125 / 123 / 128 | 275 / 343 / 296 / 345 | 117 / 128 / 122 / 126 |
+| in use over her choosing days | 55 / 43 / 38 / 40 | 172 / 185 / 160 / 175 | 76 / 76 / 37 / 58 |
+| pairs of class and act known | .35 / .30 / .29 / .29 | .27 / .22 / .25 / .22 | .37 / .34 / .29 / .29 |
+
+- **follows is worse**, on every seed in the unseen days and on the mean in both. It
+  carries out about 200 divisions in 30 days; classes nearly triple; each class is lived
+  less, the ledger knows fewer pairs, and she chooses worse. "What follows differs" is true
+  of far too many divisions: what she feels next depends on where the world already is
+  (how much is held, how full memory is), whatever she does. It marks state, not response.
+- **does changes nothing measurable**: .425 / .394 against .426 / .392, two seeds better
+  and two worse in the unseen days. It carries out 5–10 divisions in 30 days; the classes
+  number as under the Numa rule. Whether the few it keeps are better ones is not shown.
+- **Neither arm moves her toward the reader.** A verdict at the gate chooses among the
+  candidates the phasecyte proposes; it does not make candidates. The candidates are cuts
+  on one column of body sense, proposed for coherence. If the cut that separates "hold
+  now" from "let go now" is not among them, no verdict finds it.
+- Not shown, either way: that judging by consequence is the wrong idea. Shown: these two
+  tests of it, at 3 standard errors and 5 lived times, on these candidates, in 30 days.
+- Limits: one body per seed and arm; 30 days; the baseline bodies lived the same days but
+  their own acts, so the worlds diverge after day 70; Numa was replaced, not added to.
+- Tests after the change to `trioron/organs/fourth.py`: 172 pass, the four known v2
+  failures, as s072.
