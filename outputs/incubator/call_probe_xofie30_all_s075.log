@@ -1,0 +1,7 @@
+# the call, xofie30_all: seed 0, 90 fetal days, 8639 lived steps, 479 unseen; body sense 152 classes held, 20 in use; read-only; one body, one seed
+  her body sense                     pairs known 1.00 | adds to the forecast: RAM +0.01  CPU +0.03 | work, CPU forecast in a quiet / busy world +0.67 / +0.09 | strained and holding: lets go 1.00, holds 0.00 | strained, holding nothing: holds 0.00
+  hers, shuffled over lived moments  pairs known 1.00 | adds to the forecast: RAM -0.01  CPU -0.01 | work, CPU forecast in a quiet / busy world +0.60 / +0.53 | strained and holding: lets go 0.31, holds 0.00 | strained, holding nothing: holds 0.00
+  k-means of 152                     pairs known 0.91 | adds to the forecast: RAM -0.03  CPU +0.04 | work, CPU forecast in a quiet / busy world +0.66 / +0.44 | strained and holding: lets go 0.74, holds 0.00 | strained, holding nothing: holds 0.00
+  k-means of 20                      pairs known 1.00 | adds to the forecast: RAM -0.02  CPU +0.02 | work, CPU forecast in a quiet / busy world +0.58 / +0.53 | strained and holding: lets go 0.89, holds 0.00 | strained, holding nothing: holds 0.00
+  one class for everything           pairs known 1.00 | adds to the forecast: RAM +0.00  CPU -0.00 | work, CPU forecast in a quiet / busy world +0.62 / +0.62 | strained and holding: lets go 1.00, holds 0.00 | strained, holding nothing: holds 0.00
+  what really followed a work kick, CPU: quiet world +0.88 (12 kicks), busy world -0.18 (6); unseen moments strained and holding 140, strained and holding nothing 8

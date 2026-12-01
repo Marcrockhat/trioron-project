@@ -2,7 +2,7 @@
 
 **Session date:** 2026-12-01
 **Session number:** 075
-**Session title:** The target restated by Rocky: a class is a distinction that directs a response. The four homes read against it (read-only): most classes held are empty; the gates asked the wrong question. A test of a "call" drafted (plan §25), not signed, nothing built
+**Session title:** The target restated by Rocky: a class is a distinction that directs a response. The four homes read against it (read-only): most classes held are empty; the gates asked the wrong question. The one call her world has needs no class (plan §25.8): the world is the third thing wrong
 
 **Summary.** Rocky went back to the beginning: "we haven't address the core problem what is
 the expected class formation?" The plan never said it: the gates ask only whether a hidden
@@ -68,14 +68,27 @@ readings and Chloe's draft of the revised gates and of the test of a call.
   not tested); the empties of embryo days (echo silent) are not separated from replay-born
   ones; Weiss's flat count not traced.
 
-## 1b. Drafted, NOT signed, nothing built (§25.4–25.6)
+## 1b. The call, part A, read (§25.8; `call_probe.py`; read-only, one body each, seed 0)
+Rocky: "I think what we did before is okay, only the target is wrong and the gate is wrong.
+Can you check it again?" (read as his yes to part A).
+- A table from her lived moments (body-sense class before an act, the act, what followed);
+  on 5 unseen days, memory strained and holding: lets go Vee .72, Weiss .39, Wile .91, Xofie
+  .96, `xofie30_all` 1.00, `wile30_fourth` .36. **ONE class for everything: 1.00.** Shuffled
+  classes .31–.94 (the table's noise). Nobody holds while strained.
+- Her classes add +.01 to +.03 to the forecast of RAM, +.02 to +.08 of CPU; a k-means as
+  little. In her world what follows an act hardly depends on the state.
+- The one consequence that does (work raises CPU in a quiet world, really +.88 / −.18): the
+  fourth organ's bodies forecast +.67 / +.09 and +.92 / −.08; Vee and Wile +.6 / +.6. 18
+  unseen kicks: a hint.
+- **Chloe's reading:** the bodies are not shown wrong; beside the target and the gate, her
+  WORLD is wrong for this target: it holds no call whose right answer needs a distinction.
+  The old gate chose plain division over the fourth organ on rows nothing pays for.
+
+## 1c. Drafted, NOT signed, nothing built (§25.4, §25.6)
 - Revised gate rows (count settles; same state in the same class; held = in use; a 2b row:
   different calls, different acts; fine readability reported only), on four seeds.
-- Part A of the call test (read-only): from lived moments a table (class before, act, change
-  in the strained reading); on unseen days, is the act the table picks the right one (let go
-  when memory is strained and she holds; still when she holds nothing; no work when busy;
-  still when nothing calls). Bodies: Xofie, `xofie30_plain`, `xofie30_all`. Controls: k-means
-  of as many, k-means of 20, one class, table shuffled.
+- A world with calls: at least two states she can tell apart in which the SAME act has
+  opposite consequences that she feels (his good and bad human). Not designed.
 - Part B (copies; needs signature): §12's choosing with a felt consequence; then division
   judged by consequence (rule 25).
 
@@ -100,8 +113,8 @@ readings and Chloe's draft of the revised gates and of the test of a call.
 
 ## Decisions waiting on Rocky
 - **AA–AE (new, §25.7):** the target's wording (with coarse percepts or not); the gates' rows;
-  part A to run as drafted; a call of his example's kind ("someone is here" exists in her
-  world, no act answers it); part B on copies.
+  **AD is now the first one: a world with calls** (§25.8; "someone is here" exists in her
+  world, no act answers it and nothing follows); part B on copies. AC (part A) is done.
 - **A, B, C (s074, §24.5):** per-organ treatment on throwaways; Xofie herself (held); delete
   the §24 throwaways. A is now behind AA: treatment was being tuned against the old gate.
 - **Z, W, X, V, T, Q, R, S, F1–F5:** as in the s074 handoff (`ac34bfb`); unchanged. F1–F5
@@ -114,18 +127,18 @@ readings and Chloe's draft of the revised gates and of the test of a call.
    random stream; classes unused for a month running together; the rest of that list.
 
 ## NEXT (s076)
-1. Rocky's answers to AA–AE. Nothing is running.
-2. If AC is yes: build part A as `experiments/incubator/call_probe.py` (read-only; state
-   before = moment t−1, act = `action[t]`, outcome = RAM / CPU reading at t against t−1;
-   `fetal_log.pt` holds X, hidden, action).
+1. Rocky's answers to AA–AE, AD first. Nothing is running.
+2. If AD is yes: design the calls in `world.py` for copies / throwaways only (two states she
+   can tell apart, one act, opposite felt consequences), written in the plan before built;
+   then `call_probe.py` reads whether a class is needed (the one-class control must FAIL).
 3. To repeat this session's reading: `VEE_HOME=outputs/incubator/<home or copies/x> python3
    experiments/incubator/formation_probe.py` (minutes; a copy needs `fetal_log.pt`).
 4. Carried: stage 2b's sign-off; the manual's phasecyte line; `mixed.py` over the 500-line
    discipline; the plan file is 2,560 lines and wants splitting; guards.
 
 ## Code changed this session
-- New: `experiments/incubator/formation_probe.py` (read-only). Plan §25. Logs
-  `formation_probe_*_s075.log` committed. The empty-class read (§25.3) was an ad hoc script,
+- New: `experiments/incubator/formation_probe.py`, `call_probe.py` (both read-only). Plan §25.
+  Logs `formation_probe_*_s075.log`, `call_probe_*_s075.log` committed. The empty-class read (§25.3) was an ad hoc script,
   not kept. Tests were NOT run (nothing under `trioron/` or `tests/` changed).
 
 ## Standing rules (carried)

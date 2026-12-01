@@ -2525,3 +2525,43 @@ That changes the phasecyte's rules (rule 25) and is not designed here.
   her world has "someone is here" when the window is open, but no act answers it and nothing
   follows from it. Adding that changes her world before birth; for copies, or not yet.
 - **AE.** Part B after A, on copies of Xofie's embryo body, plain and with the fourth organ.
+
+### 25.8 Part A, read (s075; `call_probe.py`, logs `call_probe_*_s075.log`; read-only; one body each, seed 0)
+Rocky: "I think what we did before is okay, only the target is wrong and the gate is wrong.
+Can you check it again?" Read as his yes to part A (AC). Table from the body-sense class
+before an act; 5 unseen days (479 steps; 140 moments strained and holding, 8 strained and
+holding nothing; 12 work kicks in a quiet world, 6 in a busy one). `xofie30_plain` is the
+arm Xofie came from and reads exactly as she does.
+
+| | classes held / in use | strained and holding: lets go | work, CPU forecast quiet / busy (really +.88 / −.18) | the class adds to the forecast, RAM / CPU |
+|---|---|---|---|---|
+| Vee | 1,781 / 394 | .72 | +.61 / +.60 | +.01 / +.02 |
+| Weiss | 1,769 / 123 | .39 | +1.00 / +.20 | +.03 / +.08 |
+| Wile | 4,540 / 211 | .91 | +.68 / +.62 | +.01 / +.02 |
+| Xofie | 2,094 / 162 | .96 | +.68 / +.47 | +.01 / +.05 |
+| `xofie30_all` (fourth organ) | 152 / 20 | 1.00 | +.67 / +.09 | +.01 / +.03 |
+| `wile30_fourth` | 354 / 57 | .36 | +.92 / −.08 | +.03 / +.06 |
+| ONE class for everything (every body) | 1 | **1.00** | +.60 to +.66 both | 0 |
+| k-means of 20 (Vee, Weiss, Wile, Xofie) | 20 | .46 .84 .74 .84 | +.78/−.01, +.71/+.33, +.72/.00, +.53/+.60 | up to +.04 / +.11 |
+
+No body ever chose to hold while strained. Her classes shuffled over her lived moments let go
+.31–.94: the row moves that much by the table's noise alone.
+- **The call is answered, and it needs no class.** "Let go lowers RAM" is true in every
+  state, so one class answers 1.00; a table split over many classes can only lose by its
+  thin cells (Weiss .39, `wile30_fourth` .36; the margin, half a mean let go, is Chloe's).
+- **Her classes add almost nothing to what an act will do** (+.01 to +.03 of the RAM error,
+  +.02 to +.08 of the CPU error), and a k-means adds as little. Not because they are bad:
+  in her world what follows an act hardly depends on the state.
+- **The one consequence that does depend on the state is work** (CPU rises in a quiet world,
+  not in a busy one). The two bodies with the fourth organ tell it best (+.67 / +.09 and
+  +.92 / −.08), Weiss next; Vee and Wile, with thousands of classes, not at all. 18 unseen
+  kicks, one seed: a hint, not a result.
+- **Chloe's reading, for Rocky.** His sentence holds in part. Nothing here says the bodies
+  are wrong. But a third thing is wrong beside the target and the gate: **her world. It
+  holds no call whose right answer needs a distinction**, so no organism could show a class
+  directing a response and no gate could ask it. Every act that helps, helps everywhere.
+  And the old gate chose plain division over the fourth organ on rows that nothing in her
+  world pays for; on the one row that is paid for, the fourth organ's bodies read better.
+- What a world with calls needs (not designed; AD): at least two states that she can tell
+  apart, in which the SAME act has opposite consequences that she feels — his good and bad
+  human.
