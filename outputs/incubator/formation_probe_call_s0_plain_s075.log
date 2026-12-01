@@ -1,0 +1,23 @@
+# formation, call_s0_plain: seed 0, 100 days old (70 fetal), 9600 moments lived; blur no; corridor 0.6; random channel 140; read-only; one organism, one seed
+
+  count (classes held at the end of a fetal day)
+    ear   day 10: 20  day 40: 77  day 50: 96  day 60: 123  day 70: 165   | new a day over the last 10 days: 4.2
+    soma  day 10: 161  day 40: 385  day 50: 465  day 60: 558  day 70: 646   | new a day over the last 10 days: 8.8
+    kin   day 10: 25  day 40: 162  day 50: 220  day 60: 293  day 70: 353   | new a day over the last 10 days: 6.0
+
+  ear: 165 classes held
+    use: her 6720 fetal moments fall in 97 classes (0.59 of those held); her last 10 days in 70; 40.7 moments a class; classes with 1 or 2 of these moments 20, with none 68
+    the 480 unseen moments fall in 46 classes
+    same state [silence or text]: 2 states lived, 2 among the unseen | pairs in one class: same state hers 0.69 (k-means of 2: 0.81); different state hers 0.607 (k-means 0.736)
+    pairs in one class: two silent moments 1.00; two different sentences 0.37; silence takes 1 classes, text 46
+
+  soma: 646 classes held
+    use: her 6720 fetal moments fall in 363 classes (0.56 of those held); her last 10 days in 183; 10.4 moments a class; classes with 1 or 2 of these moments 56, with none 283
+    the 480 unseen moments fall in 103 classes
+    same state [busy, full, elsewhere, window]: 16 states lived, 15 among the unseen | pairs in one class: same state hers 0.09 (k-means of 16: 0.41); different state hers 0.006 (k-means 0.099)
+    same state [the same + holds, marks, night]: 646 states lived, 95 among the unseen | pairs in one class: same state hers 0.33 (k-means of 646: 0.25); different state hers 0.013 (k-means 0.009)
+
+  kin: 353 classes held
+    use: her 6720 fetal moments fall in 274 classes (0.78 of those held); her last 10 days in 152; 19.0 moments a class; classes with 1 or 2 of these moments 53, with none 79
+    the 480 unseen moments fall in 104 classes
+    same state [the kick, which state switched]: 35 states lived, 23 among the unseen | pairs in one class: same state hers 0.05 (k-means of 35: 0.13); different state hers 0.005 (k-means 0.022)

@@ -2,18 +2,20 @@
 
 **Session date:** 2026-12-01
 **Session number:** 075
-**Session title:** The target restated by Rocky: a class is a distinction that directs a response. The four homes read against it (read-only): most classes held are empty; the gates asked the wrong question. The one call her world has needs no class (plan §25.8): the world is the third thing wrong
+**Session title:** The target restated by Rocky: a class is a distinction that directs a response. Homes read against it; her world held no call that needs a class. Re-design: a world that calls (fullness and emptiness), built; eight throwaway bodies raised and read (plan §25–§26.10)
 
 **Summary.** Rocky went back to the beginning: "we haven't address the core problem what is
-the expected class formation?" The plan never said it: the gates ask only whether a hidden
-state can be READ from her classes. His definition: a class directs a correct response (a
-good human: greeting; a bad one: avoidance). Read-only on the four homes: in the body sense
-67–93 % of the classes held claim no moment of her whole life and read nothing of the world;
-her working classes are few (100–400), pure, but fragmented. The fourth organ (§14) stops the
-count but leaves 84–88 % empty; it and the fold were judged by the old gate. Rocky: "I think
-that's our target. We've been knocking at the wrong door for this whole time." Nothing lived,
-no organism or copy changed (every home's `body.pt` checked by checksum). Plan §25 holds the
-readings and Chloe's draft of the revised gates and of the test of a call.
+the expected class formation?" His definition: a class directs a correct response (a good
+human: greeting; a bad one: avoidance). Read-only on the four homes: 67–93 % of body-sense
+classes held are empty; the gates asked only whether a state can be READ. The one call her
+world had is answered by one class, and in that world doing nothing is the best habit: the
+target, the gate and the WORLD were wrong; the bodies were not shown wrong. Re-design (§26):
+a world with call 1 (memory fills slowly; emptiness as a second need, accepted by Rocky),
+checked with no organism (no fixed habit comes near reading the state), then eight throwaway
+bodies (seeds 0–3, fourth organ and plain). One class now fails on every seed; plain
+division (650–930 classes) directs nothing on four of four; the fourth organ's ~115 classes
+direct something on three of four; nobody reaches the best fixed habit yet. No home was
+changed (only read; checksums).
 
 ## READ THIS FIRST (s076)
 - Read `docs/design/matron_rules.md` and `docs/design/vee_development.md` **§25** (start
@@ -23,8 +25,8 @@ readings and Chloe's draft of the revised gates and of the test of a call.
   classes, body sense 2,094, sense of change 447; `body.pt` 212 MB, untouched since
   2026-11-27 19:24. Only read this session.
 - **Three retired, never delete, overwrite or refit:** `wile/`, `weiss/`, `vee/`.
-- Copies under `outputs/incubator/copies/` (not organisms; 18 GB): as in s074, none added,
-  none changed. The §24 throwaways may be deleted when Rocky agrees (decision C).
+- Copies under `outputs/incubator/copies/` (not organisms; 18 GB): s074's unchanged. New,
+  throwaways: `call_s{0..3}_{embryo,court,plain}` and the chain `call_trial_s075.sh`. The §24 throwaways may be deleted when Rocky agrees (decision C).
 - She cannot be moved to another PC by git.
 
 ## Rocky's words this session (s075)
@@ -45,6 +47,13 @@ readings and Chloe's draft of the revised gates and of the test of a call.
   fucntion?" "I think we have implemented an organ that removes unwanted classes?"
 - To "shall I draft that test in the plan for your sign-off": "Okay. Because I think that's
   our target. We've been knocking at the wrong door for this whole time."
+
+- "I think what we did before is okay, only the target is wrong and the gate is wrong. Can
+  you check it again?" "Yes we need a re-design." "Yes, build and run step 1. It should be
+  fast with less classes."
+- To emptiness, its rate, and step 2 (wire channels 141 / 142 for throwaways; four seeds,
+  plain and fourth organ): "Yes I accept the empiness. Phasecyte is tream learner anyway.
+  Yes." He named no rate.
 
 ## 1. The target and what the homes show (plan §25)
 - **Target (his):** a class is a distinction that directs a response; two moments are apart
@@ -93,9 +102,31 @@ emptiness as a second need) and `world_check.py`. Without calls the world is bit
   habit (.075); reading the state .097.** World with call 1: best fixed habit (holds 4) .403,
   the 2a kicker .643, reading the state **.283 = .70 of the best habit**. The world calls; the
   margin is modest.
-- It rests on Chloe's two values: emptiness rising over 24 / 48 / 96 moments gives .89 / .70
-  / .52; a thing weighing .15 breaks it (the RAM reading saturates).
-- Emptiness as the second need (BB) was not ruled on; it is in as drafted.
+- Emptiness rising over 24 / 48 / 96 moments gives .89 / .70 / .52; a thing weighing .15
+  breaks it (the RAM reading saturates). **96 is now the value (Chloe's choice):** still
+  1.052, holds 4 .403, kicker .582, reading the state .211 (`world_check_calls96_s075.log`).
+
+## 1e. Step 2: eight throwaway bodies in the calling world (§26.10)
+`embryo.py CALLS=1`, `fetal.py` (fullness / emptiness on channels 141 / 142, 3 × the
+feeling, fetal stage only), `call_probe.py` rollout mode (her table drives 20 unseen days;
+her body only classifies). Sharp organs, random channel 140, corridor .6 (Chloe's choices).
+Seeds 0–3; 30 embryo days, then 70 fetal days as fourth organ (`court`) and plain.
+- Felt a moment (fullness + emptiness), seeds 0 / 1 / 2 / 3:
+  fourth organ, her table **.602 / .344 / .492 / 1.011**; plain, her table 1.011 / .993 /
+  .994 / .985; one class (= still) 1.011 / .993 / .994 / 1.011; k-means of 20 .739 / .786 /
+  .294 / .338; kicker .545 / .437 / .598 / .567; holds 4 .410 / .329 / .370 / .406; scripted
+  reader .214 / .155 / .152 / .203.
+- Body-sense classes held: fourth organ 111–120 (flat, .3–.7 new a day; in use 46–100;
+  same coarse state in one class .23–.62, at or above a k-means of 16); plain 646–933
+  (rising 9–19 a day; in use 363–458; .07–.23).
+- **One class fails on every seed: the world is a test.** Plain directs nothing because
+  7–10 lived moments a class leave no (class, act) pair lived three times; a k-means of as
+  many fails the same way. The fourth organ's classes direct on three seeds of four; on
+  seed 3 not, and shuffled classes move on two seeds: the table is noisy.
+- **Limits:** the table looks one moment ahead (emptiness takes 96); kicks are random, 1 in
+  6; one raising a seed and arm. Not a gate. Chloe's reading: on the first thing her world
+  pays for, ~115 classes beat ~800, and the old gate chose the other way; the instrument is
+  too weak for more — choosing (2b, step 3) is the real test.
 
 ## 1c. Drafted, NOT signed, nothing built (§25.4, §25.6)
 - Revised gate rows (count settles; same state in the same class; held = in use; a 2b row:
@@ -125,11 +156,11 @@ emptiness as a second need) and `world_check.py`. Without calls the world is bit
   never her. She must feel uneasy. Aldarof is an example only.
 
 ## Decisions waiting on Rocky
-- **BA–BE (new, plan §26.8; Rocky: "Yes we need a re-design"):** the conditions a world must
-  meet (no fixed habit does well, checked with no organism); call 1 (memory fills slowly;
-  emptiness as a second need on channel 142 — Chloe's invention); call 2 (his two visitors
-  and a greeting) after call 1; step 1 (world code + `world_check.py`) to be built; the order
-  of work. §26 is a DRAFT: nothing built.
+- **BA–BE (§26.8):** BD done; BB (emptiness) accepted by him, **its rate (96) is Chloe's
+  and waits on him**, as do sharp organs and feelings from the fetal stage only (§26.10).
+  Open: BA (the conditions a world must meet), BC (call 2, his two visitors, when), BE (the
+  order of work). **Step 3, choosing (2b) on the fourth-organ arm, needs his yes** (§12 was
+  never signed; F1–F5).
 - **AA–AE (new, §25.7):** the target's wording (with coarse percepts or not); the gates' rows;
   **AD is now the first one: a world with calls** (§25.8; "someone is here" exists in her
   world, no act answers it and nothing follows); part B on copies. AC (part A) is done.
@@ -145,24 +176,26 @@ emptiness as a second need) and `world_check.py`. Without calls the world is bit
    random stream; classes unused for a month running together; the rest of that list.
 
 ## NEXT (s076)
-1. Rocky's word on BB (emptiness; and its rate: 48 or 96 moments) and on step 2. Nothing is
-   running. `python3 experiments/incubator/world_check.py` repeats step 1 (CALLS=0 for the
-   homes' world).
-2. Step 2 needs, before any body: `embryo.py` / `fetal.py` to raise a throwaway in a world
-   with calls and to carry fullness and emptiness on channels 141 / 142 (copies only, as
-   `UNEASE`); `call_probe.py` to read the calls of §26.2 with the one-class control.
-3. Then throwaway bodies in it (four seeds, plain and fourth organ), read with
-   `call_probe.py`; the one-class control must FAIL there.
-3. To repeat this session's reading: `VEE_HOME=outputs/incubator/<home or copies/x> python3
-   experiments/incubator/formation_probe.py` (minutes; a copy needs `fetal_log.pt`).
-4. Carried: stage 2b's sign-off; the manual's phasecyte line; `mixed.py` over the 500-line
-   discipline; the plan file is 2,560 lines and wants splitting; guards.
+1. Nothing is running. Rocky's word on step 3 (§26.7): choosing (2b, §12) with the calls of
+   §26.2, on throwaway copies of the fourth-organ bodies; she must end less uneasy than the
+   2a kicker and near the best fixed habit, on four seeds. Design it in the plan first.
+2. A better instrument before or with it: the table looks one moment ahead; a consequence
+   followed over several moments may change the reading of step 2.
+3. To repeat: `python3 experiments/incubator/world_check.py`; `bash
+   outputs/incubator/copies/call_trial_s075.sh` (skips bodies that exist);
+   `VEE_HOME=outputs/incubator/copies/call_s0_court python3
+   experiments/incubator/call_probe.py` and `formation_probe.py`.
+4. Carried: the manual's phasecyte line; `mixed.py` over the 500-line discipline; the plan
+   file is 2,750 lines and wants splitting; guards.
 
 ## Code changed this session
 - New: `experiments/incubator/formation_probe.py`, `call_probe.py` (both read-only),
-  `world_check.py` (no organism). `world.py`: `calls=True` (default off, old worlds bit-identical). Plan §25–26.
-  Logs `formation_probe_*_s075.log`, `call_probe_*_s075.log`, `world_check_*_s075.log` committed. The empty-class read (§25.3) was an ad hoc script,
-  not kept. Tests were NOT run (nothing under `trioron/` or `tests/` changed).
+  `world_check.py` (no organism). `world.py`: `calls=True` (default off, old worlds
+  bit-identical by fingerprint, rechecked after every edit). `embryo.py` / `fetal.py`:
+  `CALLS=1` for copies and throwaways only. Plan §25–26. Logs committed:
+  `formation_probe_*_s075.log`, `call_probe_*_s075.log`, `world_check_*_s075.log`,
+  `call_s*_s075.log`, `call_trial_chain_s075.log`. Tests were NOT run (nothing under
+  `trioron/` or `tests/` changed).
 
 ## Standing rules (carried)
 - `docs/design/matron_rules.md` binds the matron. In role with an organism, no word of

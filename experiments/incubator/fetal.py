@@ -53,6 +53,8 @@ assert not UNEASE or "/copies/" in os.path.abspath(vb.HOME), "unease is tried on
 PROBE = E("PROBE", 0)
 COURT = E("COURT", 0)
 assert NOISE_CH < 0 or "/copies/" in os.path.abspath(vb.HOME), "the random channel is tried on copies only (rule 27)"
+CALLS = False               # her world calls (plan §26, throwaway bodies): set from her own world, with her random channel
+FEEL_FULL, FEEL_EMPTY = 141, 142   # what she feels of a world with calls: fullness and emptiness, silent at ease (as UNEASE: 3 at most)
 CORRIDOR = 0.0              # set from her own world in gate(): unseen days come from the same kind of world
 LOG = f"{vb.HOME}/fetal_log.pt"
 EMBRYO = {"busy": 0.99, "full": 0.95, "elsewhere": 1.00, "window": 1.00}     # Vee's embryo gate values (plan §7.3a)
@@ -79,14 +81,17 @@ def day_of(world: World, g: np.random.Generator, k: np.random.Generator, ambient
         X.append(vb.moment(ambient[i] if i >= 0 else None, raw, action=a))
         if noise is not None: X[-1][NOISE_CH] = float(noise.standard_normal())
         if UNEASE: X[-1][UNEASE_CH] = 3.0 * world.unease             # silent when she is at ease
+        if world.calls: X[-1][FEEL_FULL], X[-1][FEEL_EMPTY] = 3.0 * world.fullness, 3.0 * world.empty
         Hd.append([hid[h] for h in HIDDEN]); T.append(i); A.append(a)
     return torch.stack(X), torch.tensor(Hd).long(), torch.tensor(T), torch.tensor(A)
 
 
 def own_channel(body) -> None:
     """Her random channel is her body's, set at genesis; the variable is for copies only."""
-    global NOISE_CH
+    global NOISE_CH, CALLS
     NOISE_CH = body.extra.get("noise_ch", NOISE_CH)
+    CALLS = body.extra["world"].calls
+    assert not (CALLS and UNEASE), "a world with calls carries its own feelings; UNEASE is the older trial"
 
 
 def live(ambient):
@@ -131,7 +136,7 @@ def live(ambient):
 
 def probe(ambient, seed):
     """Days she never lives (another world run, with kicks); she is elsewhere from the third day."""
-    w, g, k = World(9100 + seed, corridor=CORRIDOR), np.random.default_rng(9600 + seed), np.random.default_rng(9700 + seed)
+    w, g, k = World(9100 + seed, corridor=CORRIDOR, calls=CALLS), np.random.default_rng(9600 + seed), np.random.default_rng(9700 + seed)
     nz = np.random.default_rng(9800 + seed) if NOISE_CH >= 0 else None
     days = []
     for d in range(TEST):

@@ -2566,7 +2566,7 @@ No body ever chose to hold while strained. Her classes shuffled over her lived m
   apart, in which the SAME act has opposite consequences that she feels — his good and bad
   human.
 
-## 26. The re-design: a world that calls, and gates that ask for a response (s075; Chloe's DRAFT for Rocky; not signed, nothing built)
+## 26. The re-design: a world that calls, and gates that ask for a response (s075; Chloe's DRAFT for Rocky, not signed; steps 1 and 2 built and run on his word, 26.9–26.10)
 
 Rocky, 2026-12-01, to "shall I design such calls into the world": "Yes we need a re-design."
 What is kept: the bodies, the learner, the organs (the fourth organ and the fold included),
@@ -2666,7 +2666,7 @@ pays for.
 ### 26.9 Step 1, built and run (s075; Rocky: "Yes, build and run step 1. It should be fast with less classes."; no organism, nothing lived)
 Built: `world.py` `World(seed, corridor, calls=True)` (memory fills and drains over 8
 moments; a thing held weighs .10; `fullness` as §18.5; `empty` moves toward the free share
-of her hands, over 48 moments rising and 4 falling) and `world_check.py`. A world without
+of her hands, over 48 moments rising and 4 falling; 96 since step 2, see 26.10) and `world_check.py`. A world without
 calls gives the same numbers as before the change, bit for bit (3,000 moments with kicks,
 corridor 0 and .6, checked by fingerprint), so no home's world is altered. Emptiness as the
 second need (BB) was not ruled on by him; it is in this step as drafted.
@@ -2694,3 +2694,76 @@ feel a moment (fullness + emptiness, each 0..1).
 - Not yet in a body: `fetal.py` does not carry fullness and emptiness to channels 141 / 142
   for a world with calls (step 2). Tests not run (nothing under `trioron/` or `tests/`
   changed; no test reads `world.py`).
+
+### 26.10 Step 2, raised and read (s075; throwaway bodies under `copies/` only; four seeds; nothing chooses yet)
+Rocky, to "do you accept emptiness as the second need, and its rate; may I wire fullness and
+emptiness to channels 141 and 142 for throwaway bodies, then raise four seeds each with plain
+division and with the fourth organ": "Yes I accept the empiness. Phasecyte is tream learner
+anyway. Yes." BB is his for emptiness. He named no rate: **96 moments rising is Chloe's
+choice** (`world.py EMPTY_UP`; 26.2 and 26.9 were written at 48). At 96, on the world alone
+(`world_check_calls96_s075.log`): still 1.052, holds 4 **.403**, the 2a kicker .582, reading
+the state **.211 = .52 of the best habit**.
+
+Built (copies and throwaways only; a world without calls is still bit-identical):
+`embryo.py CALLS=1` (genesis in a world with calls), `fetal.py` (in such a world, fullness
+and emptiness ride channels 141 / 142 as 3 × the feeling), `call_probe.py` (for such a body:
+her table DRIVES a fresh world). Chain `copies/call_trial_s075.sh`.
+Chloe's choices, to overrule: sharp organs (`BLUR=0`), random channel 140, corridor .6; the
+embryo's 30 days are lived in the calling world but **the feelings reach her only from the
+fetal stage**; she kicks by herself (2a), restlessness off.
+
+Bodies: seeds 0–3, 30 embryo days, then 70 fetal days twice from the same embryo: fourth
+organ on (`COURT=1`) and plain. A day cost 12–15 s with the fourth organ, 17–71 s plain.
+
+**The reading** (`call_probe_call_s{0..3}_{court,plain}_s075.log`). From her 6,719 lived
+steps: body-sense class before an act, the act, the change in what she felt. Then 20 unseen
+days in which each moment's act is the one her table says eases her most (still unless it
+beats still by .01; Chloe's mark); her body only classifies. Felt a moment, fullness +
+emptiness:
+
+| who chooses | seed 0 | seed 1 | seed 2 | seed 3 |
+|---|---|---|---|---|
+| fourth organ, her table | .602 | **.344** | .492 | 1.011 |
+| plain division, her table | 1.011 | .993 | .994 | .985 |
+| one class for everything (= still) | 1.011 | .993 | .994 | 1.011 |
+| fourth organ's classes, shuffled | 1.011 | .665 | .994 | .743 |
+| k-means of as many as she holds (fourth / plain) | .974 / 1.011 | .875 / .993 | .994 / .994 | .941 / 1.011 |
+| k-means of 20 | .739 | .786 | **.294** | **.338** |
+| habit: the 2a kicker | .545 | .437 | .598 | .567 |
+| habit: holds 4 (best fixed habit) | .410 | .329 | .370 | .406 |
+| scripted reading of the state | .214 | .155 | .152 | .203 |
+
+Formation (`formation_probe_call_s*_s075.log`), body sense:
+
+| | fourth organ | plain |
+|---|---|---|
+| classes held at fetal day 70 | 111, 118, 117, 120 | 646, 716, 834, 933 |
+| her fetal moments fall in | 100, 46, 55, 72 | 363, 377, 421, 458 |
+| new classes a day, last 10 days | .3 – .7 | 8.8 – 19.2 |
+| same coarse state in one class (k-means of 16) | .62, .43, .47, .23 (.41, .30, .43, .24) | .09, .23, .22, .07 |
+| lived moments a class | 56 – 61 | 7 – 10 |
+
+What it shows, and what it does not:
+- **The one-class control fails on every seed**, as 26.1 asked: here an answer needs a
+  distinction. The world is a test.
+- **Plain division directs nothing, on four seeds of four**: its table never leaves "still".
+  With 7–10 lived moments a class and a kick one moment in six, almost no (class, act) pair
+  was lived three times, so the table falls back to the act alone. A k-means of as many
+  classes fails the same way: it is the NUMBER of classes against the kicks she lived, not
+  whose classes they are.
+- **The fourth organ's classes direct something on three seeds of four** (.34–.60 against
+  1.0), better than a k-means of as many; on seed 3 they do not, and there shuffled classes
+  do better than hers. The shuffled row moves on two seeds: this table is noisy (she also
+  picks work, mark or wipe in .11–.24 of moments, acts that ease nothing).
+- **Nobody reaches the best fixed habit by her own classes** (.33–.41), let alone the
+  scripted reader (.15–.21). A k-means of 20 does on seeds 2 and 3 and not on 0 and 1.
+- The count: with the fourth organ it is flat near 115 on every seed and the same state
+  shares a class as often as under a k-means of 16, or more; plain rises 9–19 a day.
+- **Limits.** The table looks one moment ahead; emptiness rises over 96 moments and
+  fullness follows a filling by several, so most of what an act earns is not in it. Kicks
+  are 1 in 6 and random: 70 days hold about 1,100 kicks over 5 acts. One raising a seed and
+  arm; the rollout is 20 days on one world seed a body. Not a gate; nothing signed.
+- **Chloe's reading:** on the first thing her world pays for, 115 classes are worth more
+  than 800, and the old gate had chosen the other way. But the instrument (a one-moment
+  table from random kicks) is too weak to say more; step 3, choosing (2b), is where an act
+  is tried because of a class and its consequence is followed over time.

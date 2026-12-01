@@ -20,6 +20,8 @@ Set at genesis only, then carried by her body for life (s068, plan §11):
     CORRIDOR=0.6   her world varies inside a corridor (world.py); 0 = Vee's world
     BLUR=1         her organs start blurred and sharpen slowly (blur.py); 0 = Vee's organs;
                    2 = blurred, and a silent reading ("none") is a state of its own
+    CALLS=0        THROWAWAY bodies under copies/ only (s075, plan §26): 1 = a world that calls (world.py calls=True);
+                   what she feels of it (channels 141, 142) begins with her body, in the fetal stage
     NOISE_CH=-1    one spare input channel (140..147) that carries a fresh random number every moment,
                    from a stream of its own (Rocky s072 / s073, rule 16 as amended; plan §15); -1 = none
 
@@ -40,6 +42,8 @@ DAYS, TEST, P_TEXT, SEED = E("DAYS", 30), E("TEST_DAYS", 5), E("P_TEXT", 0.5), E
 CORRIDOR, BLUR, DAY_BUDGET = E("CORRIDOR", 0.0), E("BLUR", 0), E("DAY_BUDGET", 30.0)
 ECHO, FADE = E("ECHO", 0), E("FADE", 1.0)   # COPIES only (Rocky s074: "Can you try 'echoes'?"): a sentence is heard again in up to
 assert not ECHO or "/copies/" in vb.HOME    # ECHO silent moments after it, each time FADE times weaker (1.0 = as loud); the draws are unchanged
+CALLS = E("CALLS", 0)                      # read at genesis only; her world carries it
+assert not CALLS or "/copies/" in os.path.abspath(vb.HOME), "a world with calls is for throwaway bodies only (plan §26)"
 NOISE_CH = E("NOISE_CH", -1)                # read at genesis only; afterwards her body carries it (extra["noise_ch"])
 LOG = f"{vb.HOME}/embryo_log.pt"
 
@@ -69,7 +73,7 @@ def live(ambient):
         body, log = vb.Body.load(), torch.load(LOG, weights_only=False)
     else:
         body = vb.Body(SEED, vb.genesis_pool(SEED, ambient, p_text=P_TEXT, corridor=CORRIDOR), blur={0: False, 1: True, 2: "none"}[BLUR])
-        body.extra = {"world": World(SEED, corridor=CORRIDOR), "rng": np.random.default_rng(1000 + SEED), "day": 0}
+        body.extra = {"world": World(SEED, corridor=CORRIDOR, calls=bool(CALLS)), "rng": np.random.default_rng(1000 + SEED), "day": 0}
         if NOISE_CH >= 0:
             assert vb.LAYOUT["spare"][0] <= NOISE_CH < vb.LAYOUT["spare"][1], "the random channel is a spare one (140..147)"
             body.extra["noise_ch"], body.extra["noise"] = NOISE_CH, np.random.default_rng(5000 + SEED)
@@ -97,11 +101,11 @@ def sharpness(body) -> str:
     return ", steps taken " + str({k: len(b.history) for k, b in body.blur.items()})
 
 
-def probe(ambient, corridor: float = 0.0, ch: int = -1):
+def probe(ambient, corridor: float = 0.0, ch: int = -1, calls: bool = False):
     """A fixed set of moments she never lives (another world run), for stability and the gate.
     The rare state is made to occur: she is elsewhere from the start of the third day
     (it then lasts as long as the world lets it), so home / elsewhere can be scored."""
-    w, g = World(9000 + SEED, corridor=corridor), np.random.default_rng(9500 + SEED)
+    w, g = World(9000 + SEED, corridor=corridor, calls=calls), np.random.default_rng(9500 + SEED)
     nz = np.random.default_rng(9800 + SEED) if ch >= 0 else None
     days = []
     for d in range(TEST):
@@ -112,14 +116,14 @@ def probe(ambient, corridor: float = 0.0, ch: int = -1):
 
 def probe_names(body, ambient) -> list[str]:
     names = body.class_names()
-    return [names[int(c)] if c >= 0 else "-" for c in body.read(probe(ambient, body.extra["world"].corridor, body.extra.get("noise_ch", -1))[0])[0]]
+    return [names[int(c)] if c >= 0 else "-" for c in body.read(probe(ambient, body.extra["world"].corridor, body.extra.get("noise_ch", -1), body.extra["world"].calls)[0])[0]]
 
 
 def gate(ambient):
     body, log = vb.Body.load(), torch.load(LOG, weights_only=False)
     X, Hd = torch.cat(log["X"]), torch.cat(log["hidden"])
     ch = body.extra.get("noise_ch", -1)
-    Xp, Hp, Tp = probe(ambient, body.extra["world"].corridor, ch)
+    Xp, Hp, Tp = probe(ambient, body.extra["world"].corridor, ch, body.extra["world"].calls)
     n, k = len(X), body.classes["soma"]
     cls = body.read(torch.cat([X, Xp]))[0]
     km = torch.cdist(torch.cat([X, Xp])[:, vb.LANG:], kmeans(X[:, vb.LANG:], k, SEED)).argmin(1)   # control on the numbers the soma reads

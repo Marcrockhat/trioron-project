@@ -17,7 +17,16 @@ a saved body without anything being lived:
 Controls on the same numbers: a k-means with as many classes as she holds, a k-means of 20,
 ONE class for everything, and her classes shuffled over the lived moments.
 
-    VEE_HOME=outputs/incubator/<home> python3 experiments/incubator/call_probe.py
+A body born in a world that calls (plan §26, world.py calls=True) is read another way: her
+table DRIVES the world.  From her lived fetal moments: the body-sense class before an act, the
+act, the change in what she felt (fullness + emptiness).  Then a fresh world of ROLL days, in
+which each moment's act is the one her table says eases her most from the class she is in
+(still unless it beats staying still by MARGIN).  Her body only classifies: nothing is lived,
+learned or saved.  Read: what she would feel a moment.  Beside her, the same with a k-means,
+with one class, with her classes shuffled; and the habits of world_check.py (the best fixed
+habit, the 2a kicker, the scripted reading of the state).
+
+    VEE_HOME=outputs/incubator/<home> python3 experiments/incubator/call_probe.py     Env: ROLL=20
 """
 from __future__ import annotations
 import os, sys
@@ -68,10 +77,74 @@ def read(name, cls, clsp, n, act, d, actp, dp, Xp_before, Hp_before):
     return int(a.sum()), int(b.sum()), dp[quiet, 1].mean().item(), dp[busy, 1].mean().item(), int(quiet.sum()), int(busy.sum())
 
 
+ROLL, MARGIN = int(os.environ.get("ROLL", 20)), 0.01
+
+
+def rollout(policy, seed, corridor, noise_ch):
+    """A fresh world with calls, ROLL days; ``policy(world, moment before, rng) -> act``.  Returns [moments, 2] felt and the acts."""
+    import numpy as np
+    from world import PER_DAY, World
+    w, g = World(9100 + seed, corridor=corridor, calls=True), np.random.default_rng(seed)
+    nz, x, felt, acts = np.random.default_rng(9800 + seed), None, [], []
+    for _ in range(ROLL * PER_DAY):
+        a = policy(w, x, g) if x is not None else 0
+        if not w.can(a): a = 0                                         # an act that cannot happen does nothing
+        raw, _ = w.step(a)
+        x = vb.moment(None, raw, action=a)
+        if noise_ch >= 0: x[noise_ch] = float(nz.standard_normal())
+        x[F.FEEL_FULL], x[F.FEEL_EMPTY] = 3.0 * w.fullness, 3.0 * w.empty
+        felt.append((w.fullness, w.empty)); acts.append(a)
+    return torch.tensor(felt), torch.tensor(acts)
+
+
+def calls_main(body):
+    import world_check as wc
+    ex = body.extra
+    log = torch.load(F.LOG, weights_only=False)
+    X, A = torch.cat(log["X"]), torch.cat(log["action"])
+    m = body.soma.mixed
+    see = lambda M: body.seen("soma", body.part("soma", M))
+    S = see(X)
+    n = len(m.classes)
+    hers = m.classify(S)[0].clamp(min=0)
+    felt = (X[:, F.FEEL_FULL] + X[:, F.FEEL_EMPTY]) / 3.0
+    act, d = A[1:], (felt[1:] - felt[:-1])[:, None]
+    name = os.path.basename(os.path.normpath(vb.HOME))
+    used = hers.unique().numel()
+    print(f"# the call, {name}: seed {body.seed}, {ex['fetal_day']} fetal days in a world that calls, {len(act)} lived steps; body sense {n} classes held, "
+          f"{used} in use; {ROLL} unseen days driven by her table, her body only classifies; one body, one seed")
+    print(f"  {'who chooses':36} fullness  emptiness  sum     acts: hold / let go / other")
+
+    def table_policy(cls_lived, k, classify):
+        T = table(cls_lived, act, d, k)[0][:, :, 0]
+        def policy(w, x, g):
+            f = T[int(classify(x[None]))]
+            a = int(f.argmin())
+            return a if f[a] < f[0] - MARGIN else 0
+        return policy
+    her = lambda x: m.classify(see(x))[0].clamp(min=0)
+    g = torch.Generator().manual_seed(body.seed)
+    rows = [("her body sense", table_policy(hers[:-1], n, her)),
+            ("hers, shuffled over lived moments", table_policy(hers[:-1][torch.randperm(len(act), generator=g)], n, her))]
+    for k in sorted({n, used, 20}, reverse=True):
+        C = kmeans(S, k, body.seed)
+        rows.append((f"k-means of {k}", table_policy(torch.cdist(S, C).argmin(1)[:-1], k, lambda x, C=C: torch.cdist(see(x), C).argmin(1))))
+    rows.append(("one class for everything", table_policy(torch.zeros(len(act), dtype=torch.long), 1, lambda x: 0)))
+    ram = lambda x: (float(x[RAM]) + 1) / 2
+    rows += [(f"habit: {h}", (lambda fn: lambda w, x, g: fn(w, ram(x), g))(fn)) for h, fn in wc.HABITS if h in ("still", "holds 4", "kicker (2a)", "reads the state")]
+    lg, hd = ACTIONS.index("let go"), ACTIONS.index("hold")
+    for label, pol in rows:
+        f, a = rollout(pol, body.seed, ex["world"].corridor, ex.get("noise_ch", -1))
+        print(f"  {label:36} {f[:, 0].mean():.3f}     {f[:, 1].mean():.3f}      {f.sum(1).mean():.3f}   "
+              f"{(a == hd).float().mean():.2f} / {(a == lg).float().mean():.2f} / {((a != hd) & (a != lg) & (a != 0)).float().mean():.2f}", flush=True)
+
+
 if __name__ == "__main__":
     body = vb.Body.load()
     ex = body.extra
     F.own_channel(body); F.CORRIDOR = getattr(ex["world"], "corridor", 0.0)
+    if F.CALLS:
+        calls_main(body); raise SystemExit
     log = torch.load(F.LOG, weights_only=False)
     X, Hd, A = (torch.cat(log[k]) for k in ("X", "hidden", "action"))
     Xp, Hp, _, Ap = F.probe(vb.language_sense()(vb.wiki_states()), body.seed)

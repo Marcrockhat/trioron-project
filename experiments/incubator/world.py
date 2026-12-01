@@ -53,7 +53,7 @@ ACTIONS = ("still", "work", "hold", "let go", "mark", "wipe")
 MAX_HELD, MAX_MARKS = 4, 8
 HIDDEN = ("night", "busy", "full", "elsewhere", "window")
 RHO, WANDER = 0.5, 0.43     # the wander: persistence, and step size as a share of the corridor (spread ~ half the band)
-FILL, HOLD, HOLD_CALLS, EMPTY_UP, EMPTY_DOWN = 8, 0.05, 0.10, 48, 4      # calls (plan §26.2): Chloe's values
+FILL, HOLD, HOLD_CALLS, EMPTY_UP, EMPTY_DOWN = 8, 0.05, 0.10, 96, 4      # calls (plan §26.2): Chloe's values
 STRAIN_FROM = 0.80
 
 

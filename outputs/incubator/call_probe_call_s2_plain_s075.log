@@ -1,0 +1,12 @@
+# the call, call_s2_plain: seed 2, 70 fetal days in a world that calls, 6719 lived steps; body sense 834 classes held, 421 in use; 20 unseen days driven by her table, her body only classifies; one body, one seed
+  who chooses                          fullness  emptiness  sum     acts: hold / let go / other
+  her body sense                       0.044     0.951      0.994   0.00 / 0.00 / 0.07
+  hers, shuffled over lived moments    0.044     0.951      0.994   0.00 / 0.00 / 0.05
+  k-means of 834                       0.044     0.951      0.994   0.00 / 0.00 / 0.00
+  k-means of 421                       0.044     0.951      0.994   0.00 / 0.00 / 0.02
+  k-means of 20                        0.123     0.171      0.294   0.10 / 0.10 / 0.34
+  one class for everything             0.044     0.951      0.994   0.00 / 0.00 / 0.00
+  habit: still                         0.044     0.951      0.994   0.00 / 0.00 / 0.00
+  habit: holds 4                       0.370     0.000      0.370   0.00 / 0.00 / 0.00
+  habit: kicker (2a)                   0.141     0.457      0.598   0.03 / 0.03 / 0.12
+  habit: reads the state               0.066     0.086      0.152   0.06 / 0.05 / 0.00
