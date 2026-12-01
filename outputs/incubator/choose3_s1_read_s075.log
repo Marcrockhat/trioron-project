@@ -1,0 +1,12 @@
+# call_s1_choose3: seed 1, 100 fetal days, the last 30 choosing; classes {'ear': 15, 'soma': 125, 'kin': 18}, body sense in use over her choosing days 43; pairs known 0.30; classes at the first / last choosing day 119 / 125; seconds a day 10.7
+  she chooses (her body, living)     last 10 lived days 0.497 (0.432 + 0.064)  acts 0.04 / 0.04 / 0.11 | 20 unseen days 0.331 (0.321 + 0.010)  acts 0.03 / 0.03 / 0.10 | held back 0.025, started 0.014 of moments
+  urges when she felt nothing: 60, carried out 0.77; acts a day 17.6
+# call_s1_court: seed 1, read at fetal day 70; the same 30 days from her world as it stood, no body learning; ledger 96 moments ahead (mean over them), a pair counts after 3, margin 0.0 + 2.0 standard errors; urges aimed at the least lived pair
+  her classes, frozen at the end of 2a last 10 lived days 0.507 (0.403 + 0.104)  acts 0.04 / 0.03 / 0.10 | 20 unseen days 0.378 (0.295 + 0.082)  acts 0.04 / 0.04 / 0.09 | held back 0.041, started 0.013 of moments
+  the same, shuffled over lived moments last 10 lived days 0.664 (0.313 + 0.351)  acts 0.03 / 0.03 / 0.11 | 20 unseen days 0.374 (0.296 + 0.078)  acts 0.03 / 0.03 / 0.11 | held back 0.041, started 0.022 of moments
+  k-means of 20                      last 10 lived days 0.492 (0.487 + 0.006)  acts 0.03 / 0.03 / 0.10 | 20 unseen days 0.337 (0.319 + 0.017)  acts 0.03 / 0.03 / 0.08 | held back 0.034, started 0.005 of moments
+  one class for everything           last 10 lived days 0.811 (0.254 + 0.558)  acts 0.04 / 0.04 / 0.11 | 20 unseen days 0.838 (0.061 + 0.777)  acts 0.04 / 0.04 / 0.11 | held back 0.007, started 0.000 of moments
+  habit: still                       last 10 lived days 0.695 (0.445 + 0.250)  acts 0.00 / 0.00 / 0.00 | 20 unseen days 0.993 (0.042 + 0.951)  acts 0.00 / 0.00 / 0.00
+  habit: holds 4                     last 10 lived days 0.493 (0.493 + 0.000)  acts 0.00 / 0.00 / 0.00 | 20 unseen days 0.329 (0.329 + 0.000)  acts 0.00 / 0.00 / 0.00
+  habit: kicker (2a)                 last 10 lived days 0.574 (0.350 + 0.224)  acts 0.03 / 0.03 / 0.12 | 20 unseen days 0.437 (0.223 + 0.214)  acts 0.03 / 0.03 / 0.10
+  habit: reads the state             last 10 lived days 0.220 (0.089 + 0.131)  acts 0.06 / 0.06 / 0.00 | 20 unseen days 0.155 (0.064 + 0.090)  acts 0.05 / 0.05 / 0.00

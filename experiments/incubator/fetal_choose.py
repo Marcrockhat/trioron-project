@@ -5,7 +5,8 @@ Given, one inherited rule: she prefers to feel less (fullness + emptiness, alike
 body-sense classes and a LEDGER of consequence beside the organ: for the class she was in and
 the act that followed (still included), the change in what she felt over the next H moments,
 averaged over the times she lived that pair.  The phasecyte is untouched (rule 25).
-  urge        a kick still arises by itself one moment in six (2a)
+  urge        a kick still arises by itself one moment in six (2a); with AIM=1 it is the possible act she has
+              lived least often from the class she is in, not any possible act
   holds back  an urge whose pair troubles her more than staying still (by MARGIN) is not done
   starts      with no urge, the possible act whose pair eases her most, if it beats still by MARGIN
   unknown     a pair lived under MIN times says nothing: she does what 2a did
@@ -20,7 +21,7 @@ is fixed through that day.
     read    VEE_HOME=<a body after live, or a 2a body that went on kicking>: her last LAST days
 
 Every command also gives UNSEEN days in a fresh world, learning off, ledger fixed.
-Env: DAYS=30 LAST=10 UNSEEN=20 DAY_BUDGET=900 H=96 Z=2 MARGIN=0 MEAN=1
+Env: DAYS=30 LAST=10 UNSEEN=20 DAY_BUDGET=900 H=96 Z=2 MARGIN=0 MEAN=1 AIM=0
 """
 from __future__ import annotations
 import copy, os, sys, time
@@ -40,6 +41,7 @@ DAYS, LAST, UNSEEN, DAY_BUDGET = E("DAYS", 30), E("LAST", 10), E("UNSEEN", 20), 
 # the difference between the two pairs; MEAN=1 what she felt on average over the H moments, 0 = only at the H-th
 # (plan 27.8's first trial: H=8 Z=0 MARGIN=0.01 MEAN=0; the second, 27.9: the defaults)
 H, MIN, MARGIN, Z, MEAN = E("H", 96), 3, E("MARGIN", 0.0), E("Z", 2.0), E("MEAN", 1)
+AIM = E("AIM", 0)                           # 1 = urges aimed at the pair she has lived least (plan 27.10)
 NA, RAM = len(ACTIONS), 69
 HD, LG = ACTIONS.index("hold"), ACTIONS.index("let go")
 LOG = f"{vb.HOME}/choose_log.pt"
@@ -89,7 +91,18 @@ def day_of(world, g, k, ambient, noise, x, act_of):
 
 
 def by_ledger(L, one):
-    return lambda x, urge, ok, w: choose(L, int(one(x[None])), urge, ok)
+    """With AIM, an urge is no longer any possible act: it is the possible act she has lived least often from the class she is in."""
+    today = torch.zeros_like(L[1])
+    def act_of(x, urge, ok, w):
+        c = int(one(x[None]))
+        if urge and AIM:
+            n = L[1][c] + today[c]
+            least = [a for a in ok if n[a] == min(n[b] for b in ok)]
+            urge = least[urge % len(least)]
+        a, why = choose(L, c, urge, ok)
+        today[c, a] += 1
+        return a, why
+    return act_of
 
 
 def by_habit(fn, g):
@@ -191,7 +204,7 @@ def minds(ambient):
     zero = lambda X: torch.zeros(len(X), dtype=torch.long)
     name = os.path.basename(os.path.normpath(vb.HOME))
     print(f"# {name}: seed {body.seed}, read at fetal day {ex['fetal_day']}; the same {DAYS} days from her world as it stood, no body learning; "
-          f"ledger {H} moments ahead ({'mean over them' if MEAN else 'the last one'}), a pair counts after {MIN}, margin {MARGIN} + {Z} standard errors")
+          f"ledger {H} moments ahead ({'mean over them' if MEAN else 'the last one'}), a pair counts after {MIN}, margin {MARGIN} + {Z} standard errors; urges {'aimed at the least lived pair' if AIM else 'any possible act'}")
     for label, many, k, shuffle in (("her classes, frozen at the end of 2a", lambda X: hers.all(X)[0], n, False),
                                     ("the same, shuffled over lived moments", lambda X: hers.all(X)[0], n, True),
                                     ("k-means of 20", km, 20, False), ("one class for everything", zero, 1, False)):

@@ -14,9 +14,9 @@ a world with call 1 (memory fills slowly; emptiness as a second need, accepted b
 checked with no organism (no fixed habit comes near reading the state), then eight throwaway
 bodies (seeds 0–3, fourth organ and plain). One class now fails on every seed; plain
 division (650–930 classes) directs nothing on four of four; the fourth organ's ~115 classes
-direct something on three of four. Choosing (2b, §27) tried on copies: she feels less than a
-kicker and one class fails, but she thrashes, does not reach the best fixed habit, and her
-classes are not shown better than any 20. No home was
+direct something on three of four. Choosing (2b, §27) tried three times on copies: with a ledger of 96 moments, a margin of 2
+standard errors and urges aimed at what she lived least, she is still when nothing calls and
+level with the best fixed habit; one class fails; but 20 plain classes do as well as hers. No home was
 changed (only read; checksums).
 
 ## READ THIS FIRST (s076)
@@ -29,7 +29,7 @@ changed (only read; checksums).
 - **Three retired, never delete, overwrite or refit:** `wile/`, `weiss/`, `vee/`.
 - Copies under `outputs/incubator/copies/` (not organisms; 18 GB): s074's unchanged. New,
   throwaways: `call_s{0..3}_{embryo,court,plain,choose,kick}`, `call_s0_plainchoose`, and the
-  chains `call_trial_s075.sh`, `choose_trial_s075.sh`, `choose2_trial_s075.sh`; bodies `call_s{0..3}_choose2`. The §24 throwaways may be deleted when Rocky agrees (decision C).
+  chains `call_trial_s075.sh`, `choose_trial_s075.sh`, `choose2_trial_s075.sh`, `choose3_trial_s075.sh`; bodies `call_s{0..3}_choose{2,3}`. The §24 throwaways may be deleted when Rocky agrees (decision C).
 - She cannot be moved to another PC by git.
 
 ## Rocky's words this session (s075)
@@ -206,11 +206,21 @@ first trial: `H=8 MEAN=0 Z=0 MARGIN=0.01`, still reproduces). Bodies `call_s{0..
   pairs are sure at 2 standard errors. Ahead of shuffled and k-means on the means in both
   trials, inside the seed spread. Holds 4 not reached.
 
+## 1h. Urges aimed at the pair she has lived least (§27.10)
+Rocky, of three ways offered: "Try 2." `fetal_choose.py AIM=1`; bodies `call_s{0..3}_choose3`.
+- Mean of four seeds, lived / unseen: **she .426 / .392**, level with holds 4 (.421 / .379);
+  control body .590 / .537; her classes frozen .422 / .391; **k-means of 20 .420 / .401**;
+  shuffled .530 / .498; one class .822 / .772; scripted reader .215 / .181.
+- She is still when nothing calls (16–31 acts a day). A distinction is needed, but **20
+  plain classes do as well as hers**. Chloe's reading: the distance left to the reader needs
+  classes made where the answer changes (§26.7 step 4; rule 25, needs Rocky's yes).
+
 ## NEXT (s076)
-1. Nothing is running. For Rocky: what to try so that she chooses more on evidence — more
-   days; urges aimed at pairs she is unsure of; or a ledger keyed on fewer, coarser classes
-   (AA). None is designed or approved. Still open: the emptiness rate 96, sharp organs,
-   feelings from the fetal stage only (§26.10); BA, BC, BE.
+1. Nothing is running. For Rocky: §26.7 step 4 — a division judged by consequence (kept
+   only when it changes what she does or what follows). It changes the learner or the
+   fourth organ: rule 25, design first, his yes. Also offered and not tried: more days; a
+   ledger on coarser classes (AA). Still open: the emptiness rate 96, sharp organs, feelings
+   from the fetal stage only (§26.10); BA, BC, BE.
 2. To repeat: `bash outputs/incubator/copies/choose_trial_s075.sh` (skips bodies that
    exist); `VEE_HOME=outputs/incubator/copies/call_s0_choose python3
    experiments/incubator/fetal_choose.py read`; `... call_s0_court ... minds`.
@@ -221,7 +231,7 @@ first trial: `H=8 MEAN=0 Z=0 MARGIN=0.01`, still reproduces). Bodies `call_s{0..
 
 ## Code changed this session
 - New: `experiments/incubator/fetal_choose.py` (2b in a calling world; copies only); logs
-  `choose_*_s075.log`, `choose2_*_s075.log`, `formation_probe_call_s*_choose_s075.log`.
+  `choose_*_s075.log`, `choose2_*_s075.log`, `choose3_*_s075.log`, `formation_probe_call_s*_choose_s075.log`.
 - New: `experiments/incubator/formation_probe.py`, `call_probe.py` (both read-only),
   `world_check.py` (no organism). `world.py`: `calls=True` (default off, old worlds
   bit-identical by fingerprint, rechecked after every edit). `embryo.py` / `fetal.py`:

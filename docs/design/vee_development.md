@@ -2954,3 +2954,44 @@ Felt a moment, last 10 lived days / 20 unseen days:
   six and about 50 working classes, few pairs are ever sure at 2 standard errors. The
   scripted reader shows how much the world still offers (.18–.22). Not tried: more days;
   urges aimed at pairs she is unsure of; a ledger keyed on fewer, coarser classes (AA).
+
+### 27.10 Urges aimed at what she has lived least (s075; Rocky, of three ways offered: "Try 2."; throwaway copies only; four seeds, one raising each)
+One change (`fetal_choose.py AIM=1`): an urge still arises one moment in six, but it is the
+possible act she has lived least often from the class she is in (the day's own acts
+counted), not any possible act. All else as 27.9. Without `AIM` the second trial's seed-0
+row is reproduced. Bodies `call_s{0..3}_choose3`; the bodiless minds get the same aimed
+urges; the control bodies still kick at random. Chain `copies/choose3_trial_s075.sh`; logs
+`choose3_s{n}_{live,read}_s075.log`.
+
+Felt a moment, last 10 lived days / 20 unseen days:
+
+| who chooses | seed 0 | seed 1 | seed 2 | seed 3 | mean |
+|---|---|---|---|---|---|
+| **she chooses (living), aimed urges** | .435 / .395 | .497 / .331 | .496 / .389 | .274 / .451 | **.426 / .392** |
+| she chooses, second trial (27.9) | .491 / .471 | .497 / .354 | .631 / .500 | .297 / .395 | .479 / .430 |
+| control body (random kicks) | .630 / .545 | .614 / .437 | .639 / .598 | .476 / .567 | .590 / .537 |
+| her 2a classes, frozen | .413 / .417 | .507 / .378 | .487 / .382 | .279 / .387 | .422 / .391 |
+| her 2a classes, shuffled | .573 / .486 | .664 / .374 | .520 / .568 | .363 / .564 | .530 / .498 |
+| k-means of 20 | .412 / .410 | .492 / .337 | .488 / .411 | .286 / .446 | .420 / .401 |
+| one class for everything | .956 / .867 | .811 / .838 | .483 / .369 | 1.037 / 1.012 | .822 / .772 |
+| habit: holds 4 | .412 / .410 | .493 / .329 | .485 / .370 | .292 / .406 | .421 / .379 |
+| scripted reading of the state | .226 / .214 | .220 / .155 | .284 / .152 | .128 / .203 | .215 / .181 |
+
+- **She now stands level with the best fixed habit** (.426 / .392 against .421 / .379), from
+  .479 / .430; under the control body on 4 seeds of 4 in both readings, by a quarter.
+  Per seed she is under holds 4 once in each reading and within .02 of it on most others.
+- **She is still when nothing calls:** 16–18 acts a day on seeds 0 and 1, 29–31 on seeds 2
+  and 3 (kicker: about 16). She starts an act in .01–.17 of moments.
+- **A distinction is needed:** one class feels .82 / .77 (on seed 2 it happens on a good
+  habit: .483 / .369); her classes shuffled .53 / .50.
+- **But not her distinctions in particular:** a k-means of 20 does exactly as well (.420 /
+  .401), and her classes frozen at day 70 as well as her living body (.422 / .391). On no
+  row of this trial are her ~50 working classes ahead of 20 plain ones.
+- Part of the gain is the aiming itself: with shuffled classes, aimed urges give .53 / .50
+  against the random kicker's .59 / .54.
+- Classes 111–120 → 123–128, as before. 10.4–11.5 s a day.
+- **Chloe's reading:** feeding the ledger was the missing piece for reaching a habit's
+  level without being told the habit. The distance left to the scripted reader (.39 against
+  .18) is not closed by her classes as they are: they are born on the input's statistics
+  (§13.1), and nothing yet makes a class where the answer changes. That is 26.7 step 4
+  (a division kept only when it changes what she does or what follows; rule 25, his yes).
