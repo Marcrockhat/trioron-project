@@ -2565,3 +2565,100 @@ No body ever chose to hold while strained. Her classes shuffled over her lived m
 - What a world with calls needs (not designed; AD): at least two states that she can tell
   apart, in which the SAME act has opposite consequences that she feels — his good and bad
   human.
+
+## 26. The re-design: a world that calls, and gates that ask for a response (s075; Chloe's DRAFT for Rocky; not signed, nothing built)
+
+Rocky, 2026-12-01, to "shall I design such calls into the world": "Yes we need a re-design."
+What is kept: the bodies, the learner, the organs (the fourth organ and the fold included),
+the stages, the rules. What is re-designed: her world (26.2–26.4), the gates (26.6) and the
+order of work (26.7). Nothing here touches Xofie or a retired home; everything is for
+throwaway bodies first (§24.5a).
+
+### 26.1 What a world must have for the target of 25.1 (the test of the world itself)
+1. **Each call has a right act that depends on a state she can tell.** The same act eases
+   her in one state and troubles her in another.
+2. **No fixed habit does well.** A scripted "always this act" and the spontaneous kicker of
+   2a must both end clearly more uneasy than a scripted answer that reads the state. This is
+   measured on the world alone, with no organism, before anything is raised in it. If one
+   habit is enough, the world is no test (25.8) and is changed, not the organism.
+3. **What she will feel can be sensed coming** (§21: today unease starts on a random
+   switch). A state that troubles her is entered through a stretch she can read.
+4. **The consequence is the world's own answer**, the same every time (rule 16: a corridor,
+   never at random; her one random channel stays). No death, no staged punishment (§18.4);
+   what she feels is unease and its passing, bounded.
+5. **The layout does not change** (148 numbers; rule 24). Feelings ride reserved channels
+   that have had receptors since genesis (141 is unease; 142 is proposed below).
+6. **One need at a time is taught** (rule 19), though the world may hold two.
+
+### 26.2 Call 1, of the machine: to hold or to let go (two needs pulling on one act)
+- **Fullness** (as §18.5): unease on channel 141 as memory used passes .80. New: memory
+  does not jump to full; it **fills over about 8 moments** and drains as slowly (the reading
+  climbs; swap follows). What she holds counts for more than today (.10 a thing instead of
+  .05; Chloe's value), so that letting go while it fills keeps her under .80 in most fillings.
+- **Emptiness** (new, Chloe's proposal; his "fasting" remark of s074 is the nearest word of
+  his): what she holds is her own. Holding nothing for more than 12 moments is felt, rising
+  slowly, on channel 142; taking something up ends it.
+- **The right act:** roomy and empty → hold; filling or full → let go; otherwise still.
+  "Always hold" is uneasy in every filling; "always let go" is empty all day.
+- She can tell the states: memory's reading and its climb (body sense, sense of change),
+  what she holds (echo 7).
+
+### 26.3 Call 2, of someone: his example (two visitors, one greeting)
+- Her window already shows "someone is here". New: the someone is one of two, told apart by
+  the presence block (two fixed patterns of its three numbers; the matron's and Rocky's own
+  patterns are not used, and nobody addresses her: a visitor is only there).
+- **A greeting is a mark made while someone is here.**
+- **The world's answer:** the familiar one, greeted, stays a while and the machine goes
+  quiet around her (CPU and its strain fall); ungreeted, leaves and nothing follows. The
+  other one, greeted, stays and uses the machine (busy for as long as it stays: strain);
+  left alone, goes within a few moments.
+- **The right act:** familiar → mark; the other → still. The same act, opposite answers.
+- This needs a second strain she feels (CPU busy, on 141 with memory or on a channel of its
+  own). It is the larger change and puts a someone into her world before birth: proposed
+  AFTER call 1 has been read, not with it.
+
+### 26.4 What changes in the code (after signature)
+- `experiments/incubator/world.py`: a subclass or switch for throwaways and copies only
+  (`CALLS=1`): the slow filling, the emptiness, later the visitors. The world of the four
+  homes is not altered; a body is born into one world and keeps it.
+- `experiments/incubator/world_check.py` (new, no organism): 26.1 row 2 — unease a day under
+  always-still, always-hold, always-let-go, the 2a kicker, and the scripted right answer; on
+  four seeds.
+- `fetal.py`: channel 142 beside 141 (copies / throwaways). `call_probe.py`: the calls of
+  26.2, read from her classes; the one-class control beside her, which must now fail.
+- No change to `trioron/` until 26.7 step 4.
+
+### 26.5 What is read on the bodies (throwaways, four seeds, plain division and fourth organ side by side)
+From spontaneous kicks only (2a; she does not choose yet), with `call_probe.py`:
+- at each call, does the act her table picks match the right one: hers, a k-means of as
+  many classes, a k-means of 20, one class (must fail), her classes shuffled;
+- how many classes she holds and how many are in use (25.3) for that answer.
+This is the first place where 2,000 classes and 20 can be compared on something her world
+pays for.
+
+### 26.6 The gates (draft rows of 25.4, made exact once the world exists; rule 5: his ruling)
+- embryo: the same state falls in the same class; the count stops rising; classes held are
+  in use; the states of 26.2 (roomy, filling, full; empty or holding) can be told. Fine
+  readability of every hidden state is reported, not gated.
+- fetal 2a: feels her kicks, knows what each moves (kept); **her table answers each call
+  above the one-class control and within reach of the k-means**; count bounded.
+- fetal 2b: she answers (§12 with 26.2's calls): less uneasy than the 2a kicker in the same
+  days; still when nothing calls.
+- birth: §16 in kind.
+
+### 26.7 The order of work
+1. The world of 26.2, and `world_check.py` on four seeds (no organism; minutes).
+2. Throwaway bodies in it, four seeds, plain and fourth organ, embryo and fetal 2a; read as
+   26.5.
+3. Choosing (2b) on the better arm.
+4. A division kept only when it changes what she does or what follows (rule 25; the fourth
+   organ is the place for it). Designed after 2 and 3 are read.
+5. Call 2. Then his decision B: a fifth organism in this world, or Xofie.
+
+### 26.8 Decisions for Rocky
+- **BA.** 26.1 as the conditions a world must meet, row 2 above all.
+- **BB.** Call 1 as drafted: the slow filling, and emptiness as a second need (the invention
+  here is Chloe's; another reason to hold may be his).
+- **BC.** Call 2 after call 1, or first, or not before birth.
+- **BD.** Step 1 to be built and run (world code and a check with no organism).
+- **BE.** The order of 26.7.

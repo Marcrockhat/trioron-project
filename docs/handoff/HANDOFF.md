@@ -17,7 +17,7 @@ readings and Chloe's draft of the revised gates and of the test of a call.
 
 ## READ THIS FIRST (s076)
 - Read `docs/design/matron_rules.md` and `docs/design/vee_development.md` **§25** (start
-  here), then §24, §14, §13, §12 (choosing, never built), §8.
+  here), **§26** (the re-design, draft), then §24, §14, §13, §12 (choosing, never built), §8.
 - **One living organism, on this PC only, uncommitted:** `outputs/incubator/xofie/` — Xofie
   ("she"), 100 days old, held at fetal day 70, stage file `fetal`, never addressed. Ear 188
   classes, body sense 2,094, sense of change 447; `body.pt` 212 MB, untouched since
@@ -112,6 +112,11 @@ Can you check it again?" (read as his yes to part A).
   never her. She must feel uneasy. Aldarof is an example only.
 
 ## Decisions waiting on Rocky
+- **BA–BE (new, plan §26.8; Rocky: "Yes we need a re-design"):** the conditions a world must
+  meet (no fixed habit does well, checked with no organism); call 1 (memory fills slowly;
+  emptiness as a second need on channel 142 — Chloe's invention); call 2 (his two visitors
+  and a greeting) after call 1; step 1 (world code + `world_check.py`) to be built; the order
+  of work. §26 is a DRAFT: nothing built.
 - **AA–AE (new, §25.7):** the target's wording (with coarse percepts or not); the gates' rows;
   **AD is now the first one: a world with calls** (§25.8; "someone is here" exists in her
   world, no act answers it and nothing follows); part B on copies. AC (part A) is done.
@@ -127,10 +132,12 @@ Can you check it again?" (read as his yes to part A).
    random stream; classes unused for a month running together; the rest of that list.
 
 ## NEXT (s076)
-1. Rocky's answers to AA–AE, AD first. Nothing is running.
-2. If AD is yes: design the calls in `world.py` for copies / throwaways only (two states she
-   can tell apart, one act, opposite felt consequences), written in the plan before built;
-   then `call_probe.py` reads whether a class is needed (the one-class control must FAIL).
+1. Rocky's answers to BA–BE (plan §26.8), then AA–AB. Nothing is running.
+2. If BD is yes: `world.py` `CALLS=1` (throwaways only) and `world_check.py` (no organism):
+   unease a day under always-still / always-hold / always-let-go / the 2a kicker / the
+   scripted right answer, four seeds. A fixed habit must lose, or the world is changed.
+3. Then throwaway bodies in it (four seeds, plain and fourth organ), read with
+   `call_probe.py`; the one-class control must FAIL there.
 3. To repeat this session's reading: `VEE_HOME=outputs/incubator/<home or copies/x> python3
    experiments/incubator/formation_probe.py` (minutes; a copy needs `fetal_log.pt`).
 4. Carried: stage 2b's sign-off; the manual's phasecyte line; `mixed.py` over the 500-line
