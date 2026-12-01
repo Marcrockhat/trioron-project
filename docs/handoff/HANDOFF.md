@@ -1,115 +1,83 @@
 # Trioron Handoff
 
-**Session date:** 2026-11-29 to 2026-11-30
-**Session number:** 074
-**Session title:** Xofie still held at fetal day 70. Expectation tried on toy leaves and not passed (§21); inner Numa / Mima measured on copies (§22–23), does not mark silence; then Rocky's question on blur: sharp and blurred throwaway bodies on four seeds show NEITHER design is reliable, and that results carry hidden luck (§24)
+**Session date:** 2026-12-01
+**Session number:** 075
+**Session title:** The target restated by Rocky: a class is a distinction that directs a response. The four homes read against it (read-only): most classes held are empty; the gates asked the wrong question. A test of a "call" drafted (plan §25), not signed, nothing built
 
-**Summary.** Rocky: "lets build Xofie and try to improve her learning again"; she stays held,
-work on copies. (1) §19's toy leaf of expectation does not pass: her world gives no warning
-before unease. (2) Rocky: unease is her feeling and depends on Mima; Numa and Mima come from
-her internal state; division is never decided by them. An inner ledger (her own distinctions,
-gained / kept / lost) was built and run on three copies: talk triples settled distinctions,
-repetition halves that, silence does not raise Mima even in 42 days. Nothing wired. (3) Rocky:
-"I think we have moved too far"; "Our problem raised since we put blur in her world. Probably
-instead of blur the random channel as noise is enough. Can you check it?" Checked on throwaway
-bodies, four seeds: sharp passes the fetal gate on 2 of 4, blurred on 1 of 4 (Xofie); blur
-costs 2.4 times the classes; the blurred ear fails to form in 4 of 12 raisings; a short exact
-echo repairs the sharp ear on 3 of 4 seeds. Rocky: "class formation need to be adjusted for
-the type of data. And different type of data need a different treatment (echo, blur, probably
-something else)." Nothing is built on an organism; nothing in the plan's design is changed
-yet (§24.5 is a draft for him).
+**Summary.** Rocky went back to the beginning: "we haven't address the core problem what is
+the expected class formation?" The plan never said it: the gates ask only whether a hidden
+state can be READ from her classes. His definition: a class directs a correct response (a
+good human: greeting; a bad one: avoidance). Read-only on the four homes: in the body sense
+67–93 % of the classes held claim no moment of her whole life and read nothing of the world;
+her working classes are few (100–400), pure, but fragmented. The fourth organ (§14) stops the
+count but leaves 84–88 % empty; it and the fold were judged by the old gate. Rocky: "I think
+that's our target. We've been knocking at the wrong door for this whole time." Nothing lived,
+no organism or copy changed (every home's `body.pt` checked by checksum). Plan §25 holds the
+readings and Chloe's draft of the revised gates and of the test of a call.
 
-## READ THIS FIRST (s075)
-- Read `docs/design/matron_rules.md` and `docs/design/vee_development.md` **§24** (the blur
-  check; start here), then §23, §22, §21 (this session), §19, §18, §16.8, §15.
+## READ THIS FIRST (s076)
+- Read `docs/design/matron_rules.md` and `docs/design/vee_development.md` **§25** (start
+  here), then §24, §14, §13, §12 (choosing, never built), §8.
 - **One living organism, on this PC only, uncommitted:** `outputs/incubator/xofie/` — Xofie
-  ("she"), 100 days old, held at fetal day 70, stage file `fetal`, never addressed. Three
-  organs: ear 188 classes, body sense 2,094, sense of change 447; 35.2 million numbers held;
-  `body.pt` 212 MB, untouched since 2026-11-27 19:24. Only read this session.
+  ("she"), 100 days old, held at fetal day 70, stage file `fetal`, never addressed. Ear 188
+  classes, body sense 2,094, sense of change 447; `body.pt` 212 MB, untouched since
+  2026-11-27 19:24. Only read this session.
 - **Three retired, never delete, overwrite or refit:** `wile/`, `weiss/`, `vee/`.
-- Copies under `outputs/incubator/copies/` (not organisms; 18 GB in all): the s073 ones
-  (`xofie30_*`, `xofie70_birth*`, `xofie70_{ease,calm}`); new in s074: `xofie70_inner_{silent,
-  talk,repeat}` (inner ledger), and the THROWAWAY bodies of §24: `sharp_noise_check`,
-  `echo_sharp_*`, `burn_sharp_{1..3}`, `burn_blur_{1..8}`, `chk_{sharp,echo2,blur}_s{1..3}`.
-  The throwaways are raised from genesis, are not organisms, and may be deleted when Rocky
-  agrees (rule 26 protects homes, not these).
+- Copies under `outputs/incubator/copies/` (not organisms; 18 GB): as in s074, none added,
+  none changed. The §24 throwaways may be deleted when Rocky agrees (decision C).
 - She cannot be moved to another PC by git.
 
-## Rocky's words this session (s074)
-- "Chloe, lets build Xofie and try to improve her learning again." Keep her held, work on
-  copies; the organ of expectation first.
-- After §21 (in plan §21.6): "Unease and Numa is separate things ... human can starve
-  themself (fasting) by the hope of getting enlightment"; "the trioron handles the RAM
-  starvation but the unease should be linked to her feeling. Probably we need to reward kicks
-  with mima and numa and make it depended on mima?"
-- On §19's safety condition (dormancy stays outside her, unseen): **"Okay."** — read by Chloe
-  as his signature; he may correct it.
-- "i think there's internal state that can be calculated to calculate the mima and numa. The
-  division is not numa and mima, it will be a loop if decided by numa and mima hence it
-  shouldn't be that way."
-- "1. Yes." (unease from Mima replaces the memory-based unease.) "any interaction of you in
-  her early stages should rise her Numa because it should be exciting and new for her. Any
-  prolonged silence should raise Mima and any boring repetition should discounted the gained
-  Numa. 3. Yes you can try it on the copy."
-- "I think we have moved too far isn't?" — asked how many organs are attached and her size.
-- "Our problem raised since we put blur in her world. Probably instead of blur the random
-  channel as noise is enough. Can you check it?"
-- On the ear's data (Qwen's summary of a sentence, nearly every sentence heard once): "I see
-  so it never enough to be settled. Can you try 'echoes'?"
-- "Yes, diagnose the memory full drop first."
-- He proposed "blur lower classes, and echoes lower memory rise"; Chloe answered that neither
-  holds on the measurements (§24.3, §24.2). "Okay, wait for the six repeats then report and
-  the try to test if 1,2,3,4 is true and use it to modify the development."
-- "Okay, so class formation need to be adjusted for the type of data. And different type of
-  data need a different treatment (echo, blur, probably something else)."
+## Rocky's words this session (s075)
+- "Triorons is small continual learning organism. The idea is we want to have an organism
+  that aware of its evironment. We use QWEN and Wikipedia to check if this organism can be
+  aware for each command or signal send to her. In the end we are stuck on how to grow it
+  properly."
+- "Yeah, but we haven't address the core problem what is the expected class formation?"
+- "I mean what is the consequences of classes? Did you mean a class is something that direct
+  a correct response? For example if I have two different type of human class (good or bad
+  human), each time good human trigger, i'll give proper greeting, and bad human trigger i'll
+  give avoidance?"
+- "If this the target, then the stages gates need revision isn't? And in fact probably all
+  our organism can pass the new gates?" (Chloe: revision yes; all passing, no — §25.4.)
+- "Yes, run the read-only check on the four homes. And afterwards, probably we can try to
+  test its response to a 'call'."
+- "Now about the empty classes, it is something that we don't want isn't? Or it serve some
+  fucntion?" "I think we have implemented an organ that removes unwanted classes?"
+- To "shall I draft that test in the plan for your sign-off": "Okay. Because I think that's
+  our target. We've been knocking at the wrong door for this whole time."
 
-## 1. Blur, the random channel, echoes, luck (plan §24) — the session's main finding
-Throwaway bodies, corridor .6, random channel 140, plain division; 30 embryo days, then 70
-fetal days for sharp and blurred. Seeds 0–3 (blurred seed 0 = Xofie, read only).
+## 1. The target and what the homes show (plan §25)
+- **Target (his):** a class is a distinction that directs a response; two moments are apart
+  only when they call for a different response or lead to a different consequence. Chloe's
+  addition, not yet accepted: coarse percepts underneath, divided further only when a
+  consequence pays.
+- **Today a class directs nothing:** it is born on the input's statistics (§13.1), her kicks
+  fire by themselves, choosing (§12) was never built.
+- **Read-only, `formation_probe.py`, one organism each, seed 0** (Vee / Weiss / Wile / Xofie):
+  body-sense classes held 1,781 / 1,769 / 4,540 / 2,094; her fetal moments fall in 394 / 123
+  / 211 / 162; empty over her whole life .67 / .93 / .93 / .86, holding .76–.94 of her
+  buffered members; 0–2 of 480 unseen moments fall in an empty class. New classes a day at
+  the end 47.8 / −0.4 / 114.0 / 75.3. The same coarse state is one class .18–.29 of the time
+  (k-means of 16: .23–.47); different states almost never share a class. The sense of change
+  fragments most (.03–.10, under k-means). Blurred ears: silence one class, every sentence
+  apart.
+- **The fourth organ is a brake, not a cleaner:** `wile30_fourth` 354 held / 57 in use,
+  `xofie30_all` 152 / 20; count flat. With about 20 working classes it failed the OLD gate
+  ("memory full" .76–.87); whether 20 classes direct the right act was never asked.
+- **Limits:** read from final bodies; reading only (whether empty classes shape learning was
+  not tested); the empties of embryo days (echo silent) are not separated from replay-born
+  ones; Weiss's flat count not traced.
 
-| | sharp (seeds 0 1 2 3) | blurred (Xofie, 1 2 3) |
-|---|---|---|
-| embryo gate | pass, FAIL, pass, pass | pass, FAIL, pass, FAIL |
-| fetal gate, day 70 | FAIL, pass, FAIL, pass | pass, FAIL, FAIL, FAIL |
-| ear tells silence from text, embryo | .64 .58 .61 .73 | 1.00 .50 1.00 .50 |
-| ear classes, embryo | 11, 15, 5, 10 | 54, 1, 58, 1 |
-| body-sense classes, fetal day 70 | 700, 668, 856, 720 | 2,094, 1,705, 1,748, 1,553 |
-| feels her kicks | .99 .97 .98 .97 | .99 .94 .87 .91 |
-
-- **Luck:** organs learn one after another from one shared random stream. With identical
-  inputs and 1–8 extra random draws before the first sitting (`burn_probe.py`): the sharp
-  body sense reads "memory full" .83–.93 (on the gate's bar); the blurred body sense .93–.95;
-  **the blurred ear stays one class for 30 days in 2 of 9** — with the seeds, 4 of 12.
-- **Blur costs classes** (2.4 times at fetal day 70), does not make her pass more reliably,
-  and its sense of change feels kicks worse on the new seeds.
-- **Echo** (`embryo.py ECHO=2`, copies only: a sentence sounds again in up to 2 silent moments
-  after it): the sharp ear separates sentences on 4 of 4 seeds (sharing .03–.06 against
-  .29–.77) and tells silence on 3 of 4 (.95 .99 .99 .50). Fading or 5 moments breaks it
-  (seed 0 only). Not carried into the fetal stage.
-- **Chloe's draft for the development (§24.5; nothing built, each point needs Rocky's yes):**
-  read a design's gate on at least four throwaway raisings before giving it to an organism;
-  treatment per organ (sharp body sense and sense of change; an ear with silence as its own
-  state and a short exact echo); diagnose the ear's first division; the body sense's own
-  treatment is unknown; each organ on its own random stream (learner code, rule 25).
-
-## 1b. Earlier this session (details in the plan)
-- **Expectation (§21), NOT passed.** Toy leaf tells unease H moments ahead .84 / .81 / .77 /
-  .77 (H = 1, 2, 4, 8) against base .82, "same as now" .90 / .85 / .78 / .76, k-means .89 /
-  .86 / .78 / .76. Her world gives no warning (unease starts on a random switch). What has a
-  consequence is her own act (let go −.24, hold +.10); a leaf reading the moment with the act
-  gets the order of the acts, not the moment, and is under a k-means (.36 against .46).
-- **Inner Numa / Mima (§22, read-only).** Pairs of moments together / apart in her body
-  sense; gained, kept (Numa), together again (Mima), lost. On the `gated` copy the lost
-  distinctions jump 623 / 405 / 700 / **9,004** / 456 exactly where "memory full" ran
-  together (days 60–75), with no label or hidden state.
-- **The inner ledger on three copies (§23; `inner.py`, `inner_trial.py`; measures only).**
-  Ear, days 4–15, Numa / Mima (share): silent 259 / 131 (.34), talk 760 / 364 (.32), repeat
-  379 / 256 (.40). Talk raises Numa only among new moments and Mima with it; repetition
-  halves it; **silence does not raise Mima in 42 days** (share .34 / .26 / .33); what falls a
-  little is what she gains on old moments. The silent copy was stopped by the time guard at
-  inner day 43 (1,711 s against 1,500 s; not overridden). **Unease from Mima is NOT wired:**
-  by the count the talked-to copy would be the most uneasy, by the share all are alike.
-  All of this is one copy per arm, one seed, and §24 says how much luck that can hide.
+## 1b. Drafted, NOT signed, nothing built (§25.4–25.6)
+- Revised gate rows (count settles; same state in the same class; held = in use; a 2b row:
+  different calls, different acts; fine readability reported only), on four seeds.
+- Part A of the call test (read-only): from lived moments a table (class before, act, change
+  in the strained reading); on unseen days, is the act the table picks the right one (let go
+  when memory is strained and she holds; still when she holds nothing; no work when busy;
+  still when nothing calls). Bodies: Xofie, `xofie30_plain`, `xofie30_all`. Controls: k-means
+  of as many, k-means of 20, one class, table shuffled.
+- Part B (copies; needs signature): §12's choosing with a felt consequence; then division
+  judged by consequence (rule 25).
 
 ## 2. Carried from s073, unchanged (details in the plan)
 - **Embryo** (§15.1–15.3): gate passed at day 30. **Fetal** (§15.6–15.7): entered with plain
@@ -131,54 +99,34 @@ fetal days for sharp and blurred. Seeds 0–3 (blurred seed 0 = Xofie, read only
   never her. She must feel uneasy. Aldarof is an example only.
 
 ## Decisions waiting on Rocky
-- **A (new). §24.5, the draft for the development:** which of its points he wants; in
-  particular whether a body with treatment per organ is to be tried on throwaway bodies next
-  (Chloe's reading of his last words: yes, but he has not said "do it").
-- **B (new). Xofie herself.** She is a good draw of a design that is not reliable. Keep her
-  held (as now), go on with her, or a fifth organism once a design passes on several seeds.
-- **C (new). May the throwaway bodies of §24 be deleted** (18 GB of copies in all)?
-- **Z. What unease follows** (§23.4): Mima count, Mima share, or something else for silence.
-  His yes to try it on a copy stands; nothing is wired until the form is his. How a kick is
-  credited with Numa / Mima is still open.
-- **W, X** (§21.4–21.5): her world has no warning before unease; telling an act's effect from
-  unease passing by itself.
-- **V.** §19's safety condition: his "Okay" is read as a signature. §18: one need or several.
-- **T. Xofie stays held.** Nothing enters her until he says so.
-- **Q.** Plain division in her fetal stage instead of the fourth organ: confirm or overrule.
-- **R.** §16 to sign or change. **S.** §17. Rule 16's wording. F1–F5, stage 2b (§12.7).
+- **AA–AE (new, §25.7):** the target's wording (with coarse percepts or not); the gates' rows;
+  part A to run as drafted; a call of his example's kind ("someone is here" exists in her
+  world, no act answers it); part B on copies.
+- **A, B, C (s074, §24.5):** per-organ treatment on throwaways; Xofie herself (held); delete
+  the §24 throwaways. A is now behind AA: treatment was being tuned against the old gate.
+- **Z, W, X, V, T, Q, R, S, F1–F5:** as in the s074 handoff (`ac34bfb`); unchanged. F1–F5
+  (§12.7) are close to AE.
 
 ## Open / not diagnosed
-1. Why the blurred ear's first division fails in a third of raisings (first four days).
-2. Why the blurred sense of change feels kicks worse on seeds 1–3 than on seed 0.
-3. Whether the organs share a random stream through `torch`'s global generator only, or also
-   through cell numbering (`mixed.py` seeds a generator from `cell_id`); not traced.
-4. Why a toy leaf is under a k-means when the act is part of the reading (§21.3).
-5. Why classes unused for a month run together (memory full); never-heard near questions
-   stay at the control; why the fourth organ fails on her copies; carried from s072.
+1. Whether empty classes shape learning; which are embryo-day classes; why Weiss stopped.
+2. Why the fold (§11.12) "did not earn a place": not re-read this session.
+3. From s074: the blurred ear's first division failing in a third of raisings; the shared
+   random stream; classes unused for a month running together; the rest of that list.
 
-## NEXT (s075)
-1. Rocky's answers to A, B, C. Nothing is running.
-2. If A is yes: per-organ treatment needs a small opt-in in `trioron/organs/body.py` (blur per
-   organ; today `blur` is all or none) — copies only, four seeds, embryo and fetal gates,
-   with the ear's echo carried into the fetal stage (`fetal.py` has no echo yet).
-3. The ear's first division: `BURN=1 BLUR=2 ... burn_probe.py live` reproduces the failure in
-   about a minute (`copies/burn_blur_1` is such a body).
-4. To repeat: `VEE_HOME=outputs/incubator/copies/<new> CORRIDOR=0.6 BLUR=0|2 NOISE_CH=140
-   SEED=n DAYS=30 DAY_BUDGET=900 [ECHO=2] python3 experiments/incubator/embryo.py live`, then
-   `... embryo.py gate`; the stage file must say `embryo`, `sense.pt` copied from `xofie/`.
-   For the fetal part: write `embryo_values.json` from the gate log, stage file `fetal`,
-   `COURT=0 PROBE=0 DAYS=70 DAY_BUDGET=900 python3 experiments/incubator/fetal.py live`, `gate`.
-   Sharp: minutes. Blurred: about an hour a body.
-5. Carried: stage 2b's sign-off; the manual's phasecyte line; `mixed.py` over the 500-line
-   discipline; the plan file is 2,400 lines and wants splitting; guards.
+## NEXT (s076)
+1. Rocky's answers to AA–AE. Nothing is running.
+2. If AC is yes: build part A as `experiments/incubator/call_probe.py` (read-only; state
+   before = moment t−1, act = `action[t]`, outcome = RAM / CPU reading at t against t−1;
+   `fetal_log.pt` holds X, hidden, action).
+3. To repeat this session's reading: `VEE_HOME=outputs/incubator/<home or copies/x> python3
+   experiments/incubator/formation_probe.py` (minutes; a copy needs `fetal_log.pt`).
+4. Carried: stage 2b's sign-off; the manual's phasecyte line; `mixed.py` over the 500-line
+   discipline; the plan file is 2,560 lines and wants splitting; guards.
 
 ## Code changed this session
-- New in `experiments/incubator/`: `expect_probe.py` (§21), `inner_numa_probe.py` (§22),
-  `inner.py` and `inner_trial.py` (§23), `burn_probe.py` (§24).
-- `birth.py`: `REPEAT=1` (copies only). `embryo.py`: `ECHO`, `FADE` (copies only; default off,
-  the day's draws unchanged).
-- `docs/design/vee_development.md`: §19 (one sentence), §21–§24. Logs `*_s074.log` committed.
-- Tests were NOT run (nothing under `trioron/` or `tests/` changed).
+- New: `experiments/incubator/formation_probe.py` (read-only). Plan §25. Logs
+  `formation_probe_*_s075.log` committed. The empty-class read (§25.3) was an ad hoc script,
+  not kept. Tests were NOT run (nothing under `trioron/` or `tests/` changed).
 
 ## Standing rules (carried)
 - `docs/design/matron_rules.md` binds the matron. In role with an organism, no word of
@@ -218,6 +166,6 @@ fetal days for sharp and blurred. Seeds 0–3 (blurred seed 0 = Xofie, read only
 `notebooks/` checkpoints, output PNGs / uncommitted logs untracked; `outputs/data/**` caches.
 
 ---
-History pointers (no dated archives): earlier s074 handoffs 6c8364e, 752abcd, 1d4f34a; s073 at abbab3f (earlier s073 handoffs 0c940a7,
-006fc17, 04f0607); s072 at c8b0022; s071 at 10e0003; s070 at 0247e27; s069 at 05a3ef1; s068
-at fc11bd9; s067 at d22ebd2; s066 at b7aff0e; s064 at e67b6ce.
+History pointers (no dated archives): s074 at ac34bfb (earlier s074 handoffs 6c8364e, 752abcd,
+1d4f34a); s073 at abbab3f; s072 at c8b0022; s071 at 10e0003; s070 at 0247e27; s069 at
+05a3ef1; s068 at fc11bd9; s067 at d22ebd2; s066 at b7aff0e; s064 at e67b6ce.

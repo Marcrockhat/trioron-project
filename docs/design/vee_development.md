@@ -2390,3 +2390,138 @@ present). Sharing: of pairs of different sentences, the share in one class.
       another's. This changes the learners' code (rule 25: Rocky's yes).
 4. Rule 24/26: Xofie's blur is part of her body from genesis. A body with other treatment is
    a new organism; nothing here is applied to her.
+
+## 25. What a class is for: the target restated, the homes read against it, and a test of a call (s075; read-only on homes and copies; §25.5–25.7 are Chloe's DRAFT, not signed, nothing built)
+
+Rocky, 2026-12-01: "we haven't address the core problem what is the expected class
+formation?" Then: "what is the consequences of classes? Did you mean a class is something
+that direct a correct response? For example if I have two different type of human class
+(good or bad human), each time good human trigger, i'll give proper greeting, and bad human
+trigger i'll give avoidance?" On the gates: "If this the target, then the stages gates need
+revision isn't?" After the readings below: "I think that's our target. We've been knocking
+at the wrong door for this whole time."
+
+### 25.1 The target (his; the wording of the rows is Chloe's)
+**A class is a distinction that directs a response.** Two moments belong in different
+classes when they call for a different response or lead to a different consequence, and not
+otherwise.
+- What the plan said until now: §2 "classes that follow real regularities of her world",
+  "class count stops rising on a stationary world"; rule 14 (s067) waived the count; the gates
+  (§7.3, §8.6) ask only whether a hidden state can be READ from her classes, within .05 of a
+  k-means. That is passed as well by thousands of tiny classes as by twenty.
+- What a class does in an organism today: it is born when its buffer splits cleanly on one
+  reading (§13.1), it is read by the gate, in the sense of change it forecasts what a kick
+  moves (§8.6 row 2), and at birth the matron's labels attach to it. It directs no act: her
+  kicks fire by themselves (§8.4); choosing (§12) was never signed or built.
+- Chloe's addition, for him to accept or strike: percepts before she can act stay (rule 12),
+  as few coarse groupings; a percept divides further only when a consequence pays for it.
+
+### 25.2 The four homes read against formation (`formation_probe.py`; logs `formation_probe_{vee,weiss,wile,xofie}_s075.log`; read-only, each one organism on seed 0; every `body.pt` checked unchanged by checksum)
+
+| body sense | Vee | Weiss | Wile | Xofie |
+|---|---|---|---|---|
+| classes held | 1,781 | 1,769 | 4,540 | 2,094 |
+| classes her fetal moments fall in (no learning) | 394 | 123 | 211 | 162 |
+| used in her last 10 days | 125 | 73 | 122 | 103 |
+| new classes a day, last 10 days | 47.8 | −0.4 | 114.0 | 75.3 |
+| same state (busy, full, elsewhere, window) in one class; k-means of 16 | .20; .27 | .29; .47 | .18; .43 | .23; .23 |
+| the same with holds, marks and night added; k-means of as many | .56; .49 | .66; .46 | .60; .52 | .59; .26 |
+| different state in one class | .000 | .005 | .001 | .006 |
+| 480 unseen moments (95 fine states) fall in | 75 | 43 | 52 | 46 classes |
+
+| | Vee | Weiss | Wile | Xofie |
+|---|---|---|---|---|
+| sense of change: held / fetal moments fall in | 550 / 412 | 93 / 83 | 710 / 345 | 447 / 269 |
+| the same kick with the same switch in one class; k-means | .03; .16 | .10; .15 | .04; .19 | .03; .13 |
+| ear: held / fetal moments fall in | 344 / 162 | 178 / 162 | 231 / 132 | 188 / 104 |
+| ear: two silent moments in one class | 1.00 | 1.00 | 1.00 | 1.00 |
+| ear: two different sentences in one class | .25 | .01 | .01 | .01 |
+
+- Her working classes are pure and not far from her world's count (43–75 classes for 95
+  fine states among the unseen); what is wrong is fragmentation (the same coarse state is
+  one class only a fifth of the time) and the classes nothing falls in (25.3).
+- The sense of change fragments most, under the k-means on every organism, yet row 2 of the
+  fetal gate passes (Vee 4 of 5, Wile and Xofie 5 of 5; Weiss's log not looked up).
+- Blurred ears: silence is exactly one class, nearly every sentence is apart from every
+  other. Vee's sharp ear puts silence with text in half the pairs.
+- Only Weiss's count has stopped rising; not traced why, and see 25.3.
+
+### 25.3 The empty classes (ad hoc read, the script was not kept; whole life = embryo and fetal moments, classified by her final body)
+
+| body sense | Vee | Weiss | Wile | Xofie |
+|---|---|---|---|---|
+| classes that claim no moment of her whole life | 1,198 (.67) | 1,644 (.93) | 4,202 (.93) | 1,808 (.86) |
+| unseen moments of 480 that fall in one | 2 | 0 | 0 | 0 |
+| share of her buffered members they hold | .76 | .94 | .92 | .85 |
+
+Ear: .52 / .09 / .43 / .45 empty; sense of change .25 / .11 / .51 / .40. Over all organs and
+homes 3 of 5,760 unseen readings fall in an empty class.
+- They are not memories of states she no longer meets (no lived moment has one as its best
+  class) and they read nothing of the world. They hold as many members as the working
+  classes (90–170 each), which can only be replays of their own sketch (§11.11).
+- Cost: most of her memory, the time of every consolidation, the wall near 2,700 (§11.10),
+  and the count that never settles.
+- Limits: read from the final body (a class may have held lived moments when it was born);
+  reading only. Whether they shape learning (margins, refusals, the next division) was not
+  tested.
+- **With the fourth organ** (§14; copies, fetal day 90, fetal moments only):
+
+| body sense | held | fetal moments fall in | empty | new a day |
+|---|---|---|---|---|
+| Wile, plain | 4,540 | 211 | 4,329 | 114.0 |
+| `wile30_fourth` | 354 | 57 | 297 | 0.3 |
+| `xofie30_all` | 152 | 20 | 132 | 0.3 |
+| `xofie30_two` | 157 | 19 | 138 | 0.4 |
+
+  It is a brake, not a cleaner: the count stops, 84–88 % of what is held is still empty
+  (already there at embryo day 30; some may be classes of her embryo days, when her echo was
+  silent: not separated). The cleaner is the fold (§11.12). Both were judged by the old gate,
+  where fewer classes can only read worse; neither judges by consequence (the fourth organ
+  settles on coherence over world members). Xofie's copy with it works with about 20
+  body-sense classes and fails the old gate on "memory full" (.76–.87). Whether 20 classes
+  direct the right act was never asked.
+
+### 25.4 What follows for the gates (DRAFT; rule 5: only Rocky changes a gate)
+| stage | rows |
+|---|---|
+| embryo | percepts coarse and stable; count stops rising on a stationary world; the same state falls in the same class; every class held is claimed by moments she lives; fine readability reported, not gated |
+| fetal 2a | feels her kicks, knows what each moves (kept); count bounded; held = in use |
+| fetal 2b (new) | in moments that call for different acts she acts differently, above a control; still when nothing calls |
+| birth | as §16 in kind: the right answer to wordings never heard |
+
+Every row on at least four throwaway seeds (§24.5a). As they are, no home passes "held = in
+use"; only Weiss passes the count; none can be asked about response.
+
+### 25.5 The test of a call, part A: do her classes tell which act is right? (DRAFT; read-only, nothing lives)
+Her world already holds calls whose right answers differ, and her spontaneous kicks have
+tried every act in every state, so the question can be asked of saved bodies:
+- **The calls** (strain = RAM used in the upper step, as §12.2): memory strained and she
+  holds something → *let go* is right; memory strained and she holds nothing → *still* (a
+  hold makes it worse); the machine busy → not *work*; no strain → *still*.
+- **Her answer.** From her lived moments a table: the class she was in before an act, the
+  act, the change in the strained reading that followed. On 5 unseen days, at each moment the
+  act her table says lowers the strain most (still when none does).
+- **Read:** the share of called moments where that act is the right one, per call; the share
+  of uncalled moments where she stays still.
+- **Bodies:** Xofie (2,094 body-sense classes), `xofie30_plain`, `xofie30_all` (about 20
+  working classes). **Controls on the same numbers:** a k-means with as many classes as she
+  holds, a k-means of 20, one class for everything (the act that helps on average), and her
+  table shuffled between classes.
+- It says whether the classes carry what a response needs, and whether 2,000 are better
+  than 20 for it. It does not say she can act: nothing here is lived.
+
+### 25.6 Part B: she answers (DRAFT; copies only; needs his signature, rule 4)
+§12's choosing on a copy for 30 days, the act taken from the table of 25.5, the consequence
+felt (the unease of §18 is the one feeling built). Then the question of 25.1 can be put to
+division itself: a division is kept when it changes what she does or what follows, taken
+back when not (the Numa rule of §13 with consequence as the payer, in the fourth organ).
+That changes the phasecyte's rules (rule 25) and is not designed here.
+
+### 25.7 Decisions for Rocky
+- **AA.** 25.1 as the target, with or without the coarse percepts underneath.
+- **AB.** 25.4: the gates' revision, row by row.
+- **AC.** 25.5 (part A) to be run as drafted: read-only, about minutes a body.
+- **AD.** A call of his example's kind (someone is there → a greeting; another → avoidance):
+  her world has "someone is here" when the window is open, but no act answers it and nothing
+  follows from it. Adding that changes her world before birth; for copies, or not yet.
+- **AE.** Part B after A, on copies of Xofie's embryo body, plain and with the fourth organ.
