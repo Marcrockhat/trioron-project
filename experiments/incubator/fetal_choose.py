@@ -1,0 +1,216 @@
+"""Stage 2b in a world that calls: she chooses (plan §27).  THROWAWAY COPIES ONLY.
+
+Rocky s075, to the draft of §27 (CA-CE): "Yes. Try it."
+Given, one inherited rule: she prefers to feel less (fullness + emptiness, alike).  Hers: her
+body-sense classes and a LEDGER of consequence beside the organ: for the class she was in and
+the act that followed (still included), the change in what she felt over the next H moments,
+averaged over the times she lived that pair.  The phasecyte is untouched (rule 25).
+  urge        a kick still arises by itself one moment in six (2a)
+  holds back  an urge whose pair troubles her more than staying still (by MARGIN) is not done
+  starts      with no urge, the possible act whose pair eases her most, if it beats still by MARGIN
+  unknown     a pair lived under MIN times says nothing: she does what 2a did
+The ledger is rebuilt at the start of every day from ALL the moments she has lived (2a and
+2b), read through her classes as they then are (class numbers move when classes fold), and
+is fixed through that day.
+
+    live    VEE_HOME=<copy, stage file fetal_b>: DAYS further days choosing; log HOME/choose_log.pt
+    minds   VEE_HOME=<a 2a body, only read>: the same world, days, urges and ledger with no body
+            learning, driven by: her classes frozen as at the end of 2a, the same shuffled over
+            the lived moments, a k-means of 20, ONE class; and the habits of world_check.py
+    read    VEE_HOME=<a body after live, or a 2a body that went on kicking>: her last LAST days
+
+Every command also gives UNSEEN days in a fresh world, learning off, ledger fixed.
+Env: DAYS=30 LAST=10 UNSEEN=20 DAY_BUDGET=900
+"""
+from __future__ import annotations
+import copy, os, sys, time
+import numpy as np
+import torch
+sys.path.insert(0, os.getcwd())
+sys.path.insert(0, os.path.dirname(__file__))
+import vee_body as vb
+import fetal as F
+import world_check as wc
+from germline_checks import kmeans
+from world import ACTIONS, PER_DAY, World
+
+E = lambda k, d: type(d)(os.environ.get(k, d))
+DAYS, LAST, UNSEEN, DAY_BUDGET = E("DAYS", 30), E("LAST", 10), E("UNSEEN", 20), E("DAY_BUDGET", 900.0)
+H, MIN, MARGIN = 8, 3, 0.01                 # moments the ledger looks ahead; lived times before a pair counts; the margin over still
+NA, RAM = len(ACTIONS), 69
+HD, LG = ACTIONS.index("hold"), ACTIONS.index("let go")
+LOG = f"{vb.HOME}/choose_log.pt"
+assert "/copies/" in os.path.abspath(vb.HOME), "choosing is tried on throwaway copies only (plan 27)"
+felt_of = lambda X: (X[:, F.FEEL_FULL] + X[:, F.FEEL_EMPTY]) / 3.0
+
+
+def ledger(cls: torch.Tensor, act: torch.Tensor, felt: torch.Tensor, n: int):
+    """[n classes, acts] mean change in what she felt over H moments after (class of moment i, act of moment i+1); and the counts."""
+    N = len(felt) - H
+    idx = cls[:N] * NA + act[1:N + 1]
+    cnt = torch.bincount(idx, minlength=n * NA).float()
+    tot = torch.zeros(n * NA).index_add_(0, idx, felt[H:] - felt[:N])
+    return (tot / cnt.clamp(min=1)).view(n, NA), cnt.view(n, NA)
+
+
+def choose(T, cnt, c: int, urge: int, ok: list[int]) -> tuple[int, int]:
+    """(the act, what decided it: 0 as 2a, 1 held back, 2 started)."""
+    if cnt[c, 0] < MIN: return urge, 0
+    if urge:
+        return (0, 1) if cnt[c, urge] >= MIN and T[c, urge] > T[c, 0] + MARGIN else (urge, 0)
+    known = [a for a in ok if cnt[c, a] >= MIN]
+    if known:
+        a = min(known, key=lambda a: float(T[c, a]))
+        if T[c, a] < T[c, 0] - MARGIN: return a, 2
+    return 0, 0
+
+
+def day_of(world, g, k, ambient, noise, x, act_of):
+    """One day; ``act_of(x before, urge, possible acts, world) -> (act, why)``.  Inputs [96, 148], acts, urges, why."""
+    X, A, U, W = [], [], [], []
+    for _ in range(PER_DAY):
+        ok = [a for a in range(1, NA) if world.can(a)]
+        urge = int(k.choice(ok)) if k.random() < F.P_KICK else 0
+        a, why = act_of(x, urge, ok, world)
+        if a and not world.can(a): a = 0
+        raw, _ = world.step(a)
+        i = int(g.integers(len(ambient))) if ambient is not None and g.random() < F.P_TEXT else -1
+        x = vb.moment(ambient[i] if i >= 0 else None, raw, action=a)
+        if noise is not None: x[F.NOISE_CH] = float(noise.standard_normal())
+        x[F.FEEL_FULL], x[F.FEEL_EMPTY] = 3.0 * world.fullness, 3.0 * world.empty
+        X.append(x); A.append(a); U.append(urge); W.append(why)
+    return torch.stack(X), torch.tensor(A), torch.tensor(U), torch.tensor(W)
+
+
+def by_ledger(T, cnt, one):
+    return lambda x, urge, ok, w: choose(T, cnt, int(one(x[None])), urge, ok)
+
+
+def by_habit(fn, g):
+    return lambda x, urge, ok, w: (fn(w, (float(x[RAM]) + 1) / 2, g), 0)
+
+
+def unseen(seed: int, corridor: float, act_of) -> tuple[torch.Tensor, torch.Tensor]:
+    """UNSEEN days in a fresh world of her kind; nothing learns.  Inputs and acts."""
+    w, k = World(9100 + seed, corridor=corridor, calls=True), np.random.default_rng(9700 + seed)
+    nz = np.random.default_rng(9800 + seed) if F.NOISE_CH >= 0 else None
+    x, Xs, As = vb.moment(None, w.step(0)[0], action=0), [], []
+    for _ in range(UNSEEN):
+        X, A, _, _ = day_of(w, None, k, None, nz, x, act_of)
+        x = X[-1]; Xs.append(X); As.append(A)
+    return torch.cat(Xs), torch.cat(As)
+
+
+def row(label: str, X: torch.Tensor, A: torch.Tensor, Xu: torch.Tensor, Au: torch.Tensor, why: torch.Tensor | None = None) -> None:
+    sh = lambda A: f"{(A == HD).float().mean():.2f} / {(A == LG).float().mean():.2f} / {((A != HD) & (A != LG) & (A != 0)).float().mean():.2f}"
+    f = lambda X: f"{felt_of(X).mean():.3f} ({X[:, F.FEEL_FULL].mean() / 3:.3f} + {X[:, F.FEEL_EMPTY].mean() / 3:.3f})"
+    extra = "" if why is None else f" | held back {(why == 1).float().mean():.3f}, started {(why == 2).float().mean():.3f} of moments"
+    print(f"  {label:34} last {LAST} lived days {f(X)}  acts {sh(A)} | {UNSEEN} unseen days {f(Xu)}  acts {sh(Au)}{extra}", flush=True)
+
+
+class Hers:
+    """Her body-sense classes, read through the body as it stands (learning or frozen)."""
+    def __init__(self, body): self.body, self.m = body, body.soma.mixed
+    def see(self, X): return self.body.seen("soma", self.body.part("soma", X))
+    def all(self, X): return self.m.classify(self.see(X))[0].clamp(min=0), len(self.m.classes)
+    def one(self, x): return self.m.classify(self.see(x))[0].clamp(min=0)
+
+
+def live(ambient):
+    vb.require_stage("fetal_b")
+    body = vb.Body.load(); ex = body.extra
+    F.own_channel(body); assert F.CALLS, "her world does not call"
+    base = torch.load(F.LOG, weights_only=False)
+    X0, A0 = torch.cat(base["X"]), torch.cat(base["action"])
+    log = torch.load(LOG, weights_only=False) if os.path.exists(LOG) else {"X": [], "action": [], "urge": [], "why": [], "classes": [], "secs": []}
+    ex.setdefault("choose_day", 0)
+    hers = Hers(body)
+    while ex["choose_day"] < DAYS:
+        t0 = time.time()
+        X, A = torch.cat([X0] + log["X"]), torch.cat([A0] + log["action"])
+        cls, n = hers.all(X)
+        T, cnt = ledger(cls, A, felt_of(X), n)
+        Xd, Ad, Ud, Wd = day_of(ex["world"], ex["rng"], ex["kicks"], ambient, ex.get("noise") if F.NOISE_CH >= 0 else None, X[-1], by_ledger(T, cnt, hers.one))
+        for i in range(0, PER_DAY, vb.WINDOW):
+            body.live(Xd[i:i + vb.WINDOW])
+        ex["day"] += 1; ex["fetal_day"] += 1; ex["choose_day"] += 1
+        for key, v in (("X", Xd), ("action", Ad), ("urge", Ud), ("why", Wd)): log[key].append(v)
+        log["classes"].append(dict(body.classes)); log["secs"].append(time.time() - t0)
+        body.save(); torch.save(log, LOG + ".tmp"); os.replace(LOG + ".tmp", LOG)
+        print(f"  choosing day {ex['choose_day']:3}: felt {felt_of(Xd).mean():.3f}, acts {int((Ad != 0).sum())} (held back {int((Wd == 1).sum())}, started {int((Wd == 2).sum())}), "
+              f"pairs known {(cnt >= MIN).float().mean():.2f}, classes {body.classes}, {log['secs'][-1]:.1f} s", flush=True)
+        if log["secs"][-1] > DAY_BUDGET:
+            raise SystemExit(f"ALARM: choosing day {ex['choose_day']} took {log['secs'][-1]:.1f} s, over the budget; stopped, state kept")
+    print("the days are lived; for Rocky to read, no stage is promoted by code", flush=True)
+
+
+def read(ambient):
+    body = vb.Body.load(); ex = body.extra
+    F.own_channel(body)
+    base = torch.load(F.LOG, weights_only=False)
+    name = os.path.basename(os.path.normpath(vb.HOME))
+    if not os.path.exists(LOG):                                         # a 2a body that went on kicking: the control body
+        X, A = torch.cat(base["X"][-LAST:]), torch.cat(base["action"][-LAST:])
+        print(f"# {name}: seed {body.seed}, {ex['fetal_day']} fetal days, never chose (the control body); classes {body.classes}")
+        Xu, Au = unseen(body.seed, ex["world"].corridor, by_habit(wc.kicker, np.random.default_rng(body.seed)))
+        return row("control body (2a kicker)", X, A, Xu, Au)
+    log = torch.load(LOG, weights_only=False)
+    X, A = torch.cat(base["X"] + log["X"]), torch.cat(base["action"] + log["action"])
+    hers = Hers(body)
+    cls, n = hers.all(X)
+    T, cnt = ledger(cls, A, felt_of(X), n)
+    print(f"# {name}: seed {body.seed}, {ex['fetal_day']} fetal days, the last {ex['choose_day']} choosing; classes {body.classes}, "
+          f"body sense in use over her choosing days {cls[len(X) - len(log['X']) * PER_DAY:].unique().numel()}; pairs known {(cnt >= MIN).float().mean():.2f}; "
+          f"classes at the first / last choosing day {log['classes'][0]['soma']} / {log['classes'][-1]['soma']}; seconds a day {sum(log['secs']) / len(log['secs']):.1f}")
+    Xu, Au = unseen(body.seed, ex["world"].corridor, by_ledger(T, cnt, hers.one))
+    row("she chooses (her body, living)", torch.cat(log["X"][-LAST:]), torch.cat(log["action"][-LAST:]), Xu, Au, torch.cat(log["why"][-LAST:]))
+    U, W = torch.cat(log["urge"][-LAST:]), torch.cat(log["why"][-LAST:])
+    calm = felt_of(torch.cat(log["X"][-LAST:])) < 0.02
+    prev = torch.cat([torch.tensor([False]), calm[:-1]])
+    m = (U != 0) & prev
+    print(f"  urges when she felt nothing: {int(m.sum())}, carried out {(W[m] != 1).float().mean() if m.any() else float('nan'):.2f}; "
+          f"acts a day {(torch.cat(log['action'][-LAST:]) != 0).sum().item() / LAST:.1f}")
+
+
+def minds(ambient):
+    vb.require_stage("fetal")
+    body = vb.Body.load(); ex = body.extra                              # only read: never lived, never saved
+    F.own_channel(body); assert F.CALLS, "her world does not call"
+    base = torch.load(F.LOG, weights_only=False)
+    X0, A0 = torch.cat(base["X"]), torch.cat(base["action"])
+    hers = Hers(body)
+    cls0, n = hers.all(X0)
+    C = kmeans(hers.see(X0), 20, body.seed)
+    km = lambda X: torch.cdist(hers.see(X), C).argmin(1)
+    zero = lambda X: torch.zeros(len(X), dtype=torch.long)
+    name = os.path.basename(os.path.normpath(vb.HOME))
+    print(f"# {name}: seed {body.seed}, read at fetal day {ex['fetal_day']}; the same {DAYS} days from her world as it stood, no body learning; "
+          f"ledger {H} moments ahead, a pair counts after {MIN}, margin {MARGIN}")
+    for label, many, k, shuffle in (("her classes, frozen at the end of 2a", lambda X: hers.all(X)[0], n, False),
+                                    ("the same, shuffled over lived moments", lambda X: hers.all(X)[0], n, True),
+                                    ("k-means of 20", km, 20, False), ("one class for everything", zero, 1, False)):
+        w, g, kk, nz = (copy.deepcopy(ex.get(q)) for q in ("world", "rng", "kicks", "noise"))
+        gen = torch.Generator().manual_seed(body.seed)
+        Xs, As, Ws, cls = [X0], [A0], [], many(X0)
+        for _ in range(DAYS):
+            X, A = torch.cat(Xs), torch.cat(As)
+            T, cnt = ledger(cls[torch.randperm(len(cls), generator=gen)] if shuffle else cls, A, felt_of(X), k)
+            Xd, Ad, _, Wd = day_of(w, g, kk, ambient, nz if F.NOISE_CH >= 0 else None, X[-1], by_ledger(T, cnt, many))
+            Xs.append(Xd); As.append(Ad); Ws.append(Wd); cls = torch.cat([cls, many(Xd)])
+        X, A = torch.cat(Xs), torch.cat(As)
+        T, cnt = ledger(cls[torch.randperm(len(cls), generator=gen)] if shuffle else cls, A, felt_of(X), k)
+        Xu, Au = unseen(body.seed, ex["world"].corridor, by_ledger(T, cnt, many))
+        row(label, torch.cat(Xs[-LAST:]), torch.cat(As[-LAST:]), Xu, Au, torch.cat(Ws[-LAST:]))
+    for h, fn in wc.HABITS:
+        if h not in ("still", "holds 4", "kicker (2a)", "reads the state"): continue
+        w, g, kk, nz = (copy.deepcopy(ex.get(q)) for q in ("world", "rng", "kicks", "noise"))
+        hg, x, Xs, As = np.random.default_rng(body.seed), X0[-1], [], []
+        for _ in range(DAYS):
+            Xd, Ad, _, _ = day_of(w, g, kk, ambient, nz if F.NOISE_CH >= 0 else None, x, by_habit(fn, hg))
+            x = Xd[-1]; Xs.append(Xd); As.append(Ad)
+        Xu, Au = unseen(body.seed, ex["world"].corridor, by_habit(fn, np.random.default_rng(body.seed)))
+        row(f"habit: {h}", torch.cat(Xs[-LAST:]), torch.cat(As[-LAST:]), Xu, Au)
+
+
+if __name__ == "__main__":
+    {"live": live, "read": read, "minds": minds}[sys.argv[1]](vb.language_sense()(vb.wiki_states()))

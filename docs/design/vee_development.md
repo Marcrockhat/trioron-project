@@ -2847,3 +2847,60 @@ said singly.
 - **CC.** The ledger looks 8 moments ahead; a pair counts after 3 lived times; margin .01.
 - **CD.** The trial of 27.4 (four seeds, 30 days, throwaways), to be built and run.
 - **CE.** The rows of 27.5 and their marks.
+
+### 27.8 The trial, run and read (s075; Rocky to CA–CE: "Yes. Try it."; throwaway copies only; four seeds, one raising each)
+Built as 27.2–27.4: `experiments/incubator/fetal_choose.py` (`live`, `minds`, `read`); chain
+`copies/choose_trial_s075.sh`. One difference from 27.2: the ledger is rebuilt at the start
+of every DAY from all her lived moments, read through her classes as they then are, and is
+fixed through the day (class numbers move when classes fold), not updated every moment.
+Bodies: `call_s{0..3}_choose` (copies of the fourth-organ bodies at fetal day 70, 30 days
+choosing), `call_s{0..3}_kick` (the same copies, 30 more days kicking: the control body),
+`call_s0_plainchoose`. The bodiless minds start from her world as it stood at day 70 (copied
+in memory; the source bodies' files unchanged, checksum on seed 0). Logs
+`choose_s{n}_{live,kick,read}_s075.log`, `choose_s0_plain{live,read}_s075.log`.
+
+Felt a moment (fullness + emptiness): her last 10 lived days / 20 unseen days with learning
+off.
+
+| who chooses | seed 0 | seed 1 | seed 2 | seed 3 | mean |
+|---|---|---|---|---|---|
+| **she chooses (her body, living)** | .492 / .417 | .609 / .530 | .450 / .538 | .342 / .351 | **.473 / .459** |
+| control body (went on kicking) | .630 / .545 | .614 / .437 | .639 / .598 | .476 / .567 | .590 / .537 |
+| one class for everything | 1.083 / 1.011 | .932 / .829 | 1.085 / .995 | 1.040 / 1.012 | 1.035 / .962 |
+| her 2a classes, frozen | .427 / .532 | .580 / .682 | .631 / .559 | .255 / .408 | .473 / .545 |
+| her 2a classes, shuffled | .730 / .591 | .660 / .425 | .620 / .450 | .529 / .535 | .635 / .500 |
+| k-means of 20 | .556 / .439 | .479 / .496 | .561 / .619 | .355 / .439 | .488 / .498 |
+| habit: holds 4 | .412 / .410 | .493 / .329 | .485 / .370 | .292 / .406 | .421 / .379 |
+| scripted reading of the state | .226 / .214 | .220 / .155 | .284 / .152 | .128 / .203 | .215 / .181 |
+
+| row of 27.5 | read | against the proposed mark |
+|---|---|---|
+| she answers | under the control body in her lived days on 4 seeds of 4 (seed 1 by .005: a tie); on unseen days on 3 of 4 | **nearly: 3 clear, 1 tie** |
+| a class directs it | under the one-class chooser on 4 of 4, both readings | **met** |
+| against a habit | under holds 4 on 1 seed of 4 (lived: seed 2; unseen: seed 3); far from the scripted reader | reported: not reached |
+| hers or anyone's | lived days: under her shuffled classes 4 of 4, under the k-means of 20 on 2 of 4; unseen: under shuffled 2 of 4, under k-means 3 of 4 | reported: not shown hers |
+| still when nothing calls | 48–79 acts a day against about 16; work / mark / wipe in .23–.51 of her moments against .10–.14 | **NOT met: she thrashes** |
+| does not freeze | urges when she felt nothing: 3–42 a body, carried out .36–.86 | reported (few events) |
+| nothing lost | body-sense classes 111–120 → 121–129 (control bodies 122–127); same state in one class .59 / .44 / .48 / .24 (before: .62 / .43 / .47 / .23) | reported: nothing lost |
+| cost | 10.9–11.9 s a day | reported |
+
+- **Chloe's forecast of 27.4 was wrong:** the one-class chooser does not learn "always hold".
+  It stays still and feels 1.0: taking a thing up pays later (emptiness that would have
+  risen), which one class cannot see within 8 moments. So "under one class" is an easy
+  mark; holds 4 is the bar that matters, and she does not reach it.
+- **Chloe's forecast of 27.3 was wrong too:** the plain-division body (seed 0, 664 → 957
+  classes, pairs known .11) did not stay a kicker: .479 / .517, about the fourth organ's.
+  With few pairs known she starts fewer acts (.17 of moments against .62) and feels the same.
+- **What moves the number is mostly acting at all.** Her shuffled classes and a k-means of
+  20 also beat the kicker; every chooser holds and lets go three to six times as often as
+  a kicker. Her own classes are ahead of both on the means, inside the spread of four seeds.
+- **The thrashing is the ledger's noise against a margin of .01** (Chloe's value, CC): she
+  starts work, mark and wipe, which ease nothing, because some class's mean for them
+  happens to lie .01 under still. Not tuned in this run.
+- Limits: one raising a seed; 10 lived days and 20 unseen days are short against emptiness's
+  96 moments; lived days differ between rows through her own acts.
+- **Chloe's reading:** choosing works as a mechanism and costs her nothing, and a
+  distinction is needed (one class fails). But this trial does not show that HER classes
+  direct better than any 20 classes, and she is not still when nothing calls. Next, on
+  his word: the margin tied to how sure a pair is (its spread over the times lived), and a
+  ledger that reaches as far as emptiness does; then the same trial again.

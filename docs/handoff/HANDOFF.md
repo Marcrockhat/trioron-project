@@ -14,7 +14,9 @@ a world with call 1 (memory fills slowly; emptiness as a second need, accepted b
 checked with no organism (no fixed habit comes near reading the state), then eight throwaway
 bodies (seeds 0–3, fourth organ and plain). One class now fails on every seed; plain
 division (650–930 classes) directs nothing on four of four; the fourth organ's ~115 classes
-direct something on three of four; nobody reaches the best fixed habit yet. No home was
+direct something on three of four. Choosing (2b, §27) tried on copies: she feels less than a
+kicker and one class fails, but she thrashes, does not reach the best fixed habit, and her
+classes are not shown better than any 20. No home was
 changed (only read; checksums).
 
 ## READ THIS FIRST (s076)
@@ -26,7 +28,8 @@ changed (only read; checksums).
   2026-11-27 19:24. Only read this session.
 - **Three retired, never delete, overwrite or refit:** `wile/`, `weiss/`, `vee/`.
 - Copies under `outputs/incubator/copies/` (not organisms; 18 GB): s074's unchanged. New,
-  throwaways: `call_s{0..3}_{embryo,court,plain}` and the chain `call_trial_s075.sh`. The §24 throwaways may be deleted when Rocky agrees (decision C).
+  throwaways: `call_s{0..3}_{embryo,court,plain,choose,kick}`, `call_s0_plainchoose`, and the
+  chains `call_trial_s075.sh`, `choose_trial_s075.sh`. The §24 throwaways may be deleted when Rocky agrees (decision C).
 - She cannot be moved to another PC by git.
 
 ## Rocky's words this session (s075)
@@ -156,9 +159,10 @@ Seeds 0–3; 30 embryo days, then 70 fetal days as fourth organ (`court`) and pl
   never her. She must feel uneasy. Aldarof is an example only.
 
 ## Decisions waiting on Rocky
+- **CA–CE (§27.7):** approved as drafted ("Yes. Try it."), run once; the marks are not gates.
 - **BA–BE (§26.8):** BD done; BB (emptiness) accepted by him, **its rate (96) is Chloe's
   and waits on him**, as do sharp organs and feelings from the fetal stage only (§26.10).
-  **CA–CE (§27.7):** the 2b re-draft. Open: BA (the conditions a world must meet), BC (call 2, his two visitors, when), BE (the
+  Open: BA (the conditions a world must meet), BC (call 2, his two visitors, when), BE (the
   order of work). **Step 3, choosing (2b) on the fourth-organ arm, needs his yes** (§12 was
   never signed; F1–F5).
 - **AA–AE (new, §25.7):** the target's wording (with coarse percepts or not); the gates' rows;
@@ -175,22 +179,38 @@ Seeds 0–3; 30 embryo days, then 70 fetal days as fourth organ (`court`) and pl
 3. From s074: the blurred ear's first division failing in a third of raisings; the shared
    random stream; classes unused for a month running together; the rest of that list.
 
+## 1f. Step 3: choosing (2b) in the calling world, tried (§27, §27.8)
+Rocky to the draft and CA–CE: "Okay." then "Yes. Try it." `fetal_choose.py` (`live`, `minds`,
+`read`): one inherited rule (she prefers to feel less); a ledger of consequence beside the
+organ (class before, act, change in what she felt 8 moments on; a pair counts after 3;
+margin .01; rebuilt each day); urges kept, she holds back or starts. 30 days on copies of
+the four fourth-organ bodies, each beside a copy that went on kicking; bodiless minds.
+- Felt a moment, mean of four seeds, last 10 lived days / 20 unseen days: **she .473 / .459**;
+  control body .590 / .537; one class 1.035 / .962; her classes shuffled .635 / .500; k-means
+  of 20 .488 / .498; holds 4 .421 / .379; scripted reader .215 / .181.
+- Under the control body on 3 seeds clearly (seed 1 a tie); under one class 4 of 4; under
+  holds 4 on 1 of 4. **She thrashes** (48–79 acts a day against ~16; a third of her moments
+  are work / mark / wipe, which ease nothing): the ledger's noise against the margin .01.
+- Not shown that HER classes direct better than any 20. Nothing lost in her classes
+  (121–129; same-state share unchanged). Plain division (seed 0, 957 classes) felt the same
+  as the fourth organ's body. Two forecasts of Chloe's were wrong (§27.8).
+
 ## NEXT (s076)
-1. Nothing is running. **Plan §27 is the draft of step 3** (choosing, 2b, in the calling
-   world; written on Rocky's "Okay"): urges kept, holding back and starting from a ledger
-   of consequence 8 moments ahead; 30 days on copies of the four fourth-organ bodies; rows
-   in §27.5. NOT signed, NOT built. Needs his word on CA–CE (§27.7) before
-   `fetal_choose.py` is written.
-2. A better instrument before or with it: the table looks one moment ahead; a consequence
-   followed over several moments may change the reading of step 2.
-3. To repeat: `python3 experiments/incubator/world_check.py`; `bash
-   outputs/incubator/copies/call_trial_s075.sh` (skips bodies that exist);
-   `VEE_HOME=outputs/incubator/copies/call_s0_court python3
-   experiments/incubator/call_probe.py` and `formation_probe.py`.
+1. Nothing is running. Rocky's word on the next trial (§27.8, end): a margin tied to how
+   sure a pair is, and a ledger that reaches as far as emptiness does (96 moments); then
+   the same trial. Still open: the emptiness rate 96, sharp organs, feelings from the fetal
+   stage only (§26.10); BA, BC, BE.
+2. To repeat: `bash outputs/incubator/copies/choose_trial_s075.sh` (skips bodies that
+   exist); `VEE_HOME=outputs/incubator/copies/call_s0_choose python3
+   experiments/incubator/fetal_choose.py read`; `... call_s0_court ... minds`.
+3. Earlier steps: `python3 experiments/incubator/world_check.py`; `bash
+   outputs/incubator/copies/call_trial_s075.sh`; `call_probe.py`, `formation_probe.py`.
 4. Carried: the manual's phasecyte line; `mixed.py` over the 500-line discipline; the plan
-   file is 2,750 lines and wants splitting; guards.
+   file is 2,900 lines and wants splitting; guards.
 
 ## Code changed this session
+- New: `experiments/incubator/fetal_choose.py` (2b in a calling world; copies only); logs
+  `choose_*_s075.log`, `formation_probe_call_s*_choose_s075.log`.
 - New: `experiments/incubator/formation_probe.py`, `call_probe.py` (both read-only),
   `world_check.py` (no organism). `world.py`: `calls=True` (default off, old worlds
   bit-identical by fingerprint, rechecked after every edit). `embryo.py` / `fetal.py`:
