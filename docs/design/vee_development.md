@@ -2904,3 +2904,53 @@ off.
   direct better than any 20 classes, and she is not still when nothing calls. Next, on
   his word: the margin tied to how sure a pair is (its spread over the times lived), and a
   ledger that reaches as far as emptiness does; then the same trial again.
+
+### 27.9 The trial again: a margin tied to certainty, a ledger that reaches 96 moments (s075; Rocky: "Okay lets try it."; throwaway copies only; four seeds, one raising each)
+Two changes in `fetal_choose.py`, both Chloe's values: (1) an act is preferred to staying
+still only when the ledger's difference exceeds **2 standard errors** of that difference
+(`Z=2`, `MARGIN=0`); (2) the ledger holds what she felt **on average over the next 96
+moments** less what she felt then (`H=96 MEAN=1`). The first trial's settings (`H=8 Z=0
+MARGIN=0.01 MEAN=0`) still give 27.8's seed-0 rows to the digit. Bodies `call_s{0..3}_choose2`
+(copies of the same fourth-organ bodies at day 70); control bodies as 27.8. Chain
+`copies/choose2_trial_s075.sh`; logs `choose2_s{n}_{live,read}_s075.log`,
+`choose2_s{n}_minds_h{8,24,96}_s075.log`.
+
+Felt a moment, last 10 lived days / 20 unseen days:
+
+| who chooses | seed 0 | seed 1 | seed 2 | seed 3 | mean |
+|---|---|---|---|---|---|
+| **she chooses (living), second trial** | .491 / .471 | .497 / .354 | .631 / .500 | .297 / .395 | **.479 / .430** |
+| she chooses, first trial (27.8) | .492 / .417 | .609 / .530 | .450 / .538 | .342 / .351 | .473 / .459 |
+| control body (went on kicking) | .630 / .545 | .614 / .437 | .639 / .598 | .476 / .567 | .590 / .537 |
+| her 2a classes, frozen | .485 / .489 | .569 / .393 | .623 / .493 | .312 / .448 | .497 / .456 |
+| her 2a classes, shuffled | .598 / .550 | .563 / .525 | .701 / .516 | .371 / .452 | .558 / .511 |
+| k-means of 20 | .576 / .457 | .569 / .517 | .664 / .507 | .288 / .437 | .524 / .480 |
+| one class for everything | .630 / .537 | .614 / .494 | .535 / .513 | .476 / .578 | .564 / .531 |
+| habit: holds 4 | .412 / .410 | .493 / .329 | .485 / .370 | .292 / .406 | .421 / .379 |
+| scripted reading of the state | .226 / .214 | .220 / .155 | .284 / .152 | .128 / .203 | .215 / .181 |
+
+- **Still when nothing calls: now met on three seeds.** 18.6–19.6 acts a day on seeds 0–2
+  (a kicker: about 16), 36.6 on seed 3; work / mark / wipe .13–.14 of moments (.24 on
+  seed 3) against the control's .10–.14. Urges when she felt nothing are carried out
+  .89–1.00: she does not freeze.
+- **She answers:** under the control body on 4 seeds of 4 in both readings (seed 2's lived
+  days by .008: a tie).
+- **But she chooses very little:** she starts an act in .02–.06 of moments (.21 on seed 3)
+  and holds back .00–.02. The margin that stopped the noise stopped most of the choosing.
+- **A class directs it:** under the one-class chooser on 4 of 4 unseen, 3 of 4 lived. With
+  the long reach one class is no longer at 1.0 but near the kicker (.56 / .53): the gap to
+  it is now .08–.10, not .5.
+- **Hers or anyone's:** under her shuffled classes 4 of 4 in both readings; under the
+  k-means of 20 on 3 of 4 in both. Ahead on the means by .03–.08: still inside the spread
+  of four seeds, but in the same direction in both trials and both readings.
+- **Against a habit:** under holds 4 on seed 3 only (unseen). Not reached; the scripted
+  reader is at less than half of what she feels.
+- Reach of the ledger, bodiless, her frozen classes (mean of four seeds, lived / unseen):
+  8 moments .732 / .645; 24 moments .552 / .544; 96 moments .497 / .456. Longer is better.
+- Classes 111–120 → 124–129, as the control bodies. 10.6–11.3 s a day.
+- **Chloe's reading:** the two changes cured the thrashing and kept the gain, and did not
+  raise it. She now feels about a fifth less than a kicker by acting hardly more often.
+  What holds her back is no longer noise but evidence: with 5 acts, a kick one moment in
+  six and about 50 working classes, few pairs are ever sure at 2 standard errors. The
+  scripted reader shows how much the world still offers (.18–.22). Not tried: more days;
+  urges aimed at pairs she is unsure of; a ledger keyed on fewer, coarser classes (AA).

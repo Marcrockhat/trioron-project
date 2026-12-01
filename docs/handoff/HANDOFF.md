@@ -29,7 +29,7 @@ changed (only read; checksums).
 - **Three retired, never delete, overwrite or refit:** `wile/`, `weiss/`, `vee/`.
 - Copies under `outputs/incubator/copies/` (not organisms; 18 GB): s074's unchanged. New,
   throwaways: `call_s{0..3}_{embryo,court,plain,choose,kick}`, `call_s0_plainchoose`, and the
-  chains `call_trial_s075.sh`, `choose_trial_s075.sh`. The §24 throwaways may be deleted when Rocky agrees (decision C).
+  chains `call_trial_s075.sh`, `choose_trial_s075.sh`, `choose2_trial_s075.sh`; bodies `call_s{0..3}_choose2`. The §24 throwaways may be deleted when Rocky agrees (decision C).
 - She cannot be moved to another PC by git.
 
 ## Rocky's words this session (s075)
@@ -195,11 +195,22 @@ the four fourth-organ bodies, each beside a copy that went on kicking; bodiless 
   (121–129; same-state share unchanged). Plain division (seed 0, 957 classes) felt the same
   as the fourth organ's body. Two forecasts of Chloe's were wrong (§27.8).
 
+## 1g. Choosing again: margin by certainty, ledger of 96 moments (§27.9)
+Rocky: "Okay lets try it." `fetal_choose.py` defaults now `H=96 MEAN=1 Z=2 MARGIN=0` (the
+first trial: `H=8 MEAN=0 Z=0 MARGIN=0.01`, still reproduces). Bodies `call_s{0..3}_choose2`.
+- Mean of four seeds, lived / unseen: **she .479 / .430** (first trial .473 / .459); control
+  body .590 / .537; her classes frozen .497 / .456, shuffled .558 / .511; k-means of 20
+  .524 / .480; one class .564 / .531; holds 4 .421 / .379; scripted reader .215 / .181.
+- **Thrashing cured** (19 acts a day on three seeds, 37 on seed 3; kicker ~16); under the
+  control body 4 of 4. **But she chooses very little** (starts in .02–.06 of moments): few
+  pairs are sure at 2 standard errors. Ahead of shuffled and k-means on the means in both
+  trials, inside the seed spread. Holds 4 not reached.
+
 ## NEXT (s076)
-1. Nothing is running. Rocky's word on the next trial (§27.8, end): a margin tied to how
-   sure a pair is, and a ledger that reaches as far as emptiness does (96 moments); then
-   the same trial. Still open: the emptiness rate 96, sharp organs, feelings from the fetal
-   stage only (§26.10); BA, BC, BE.
+1. Nothing is running. For Rocky: what to try so that she chooses more on evidence — more
+   days; urges aimed at pairs she is unsure of; or a ledger keyed on fewer, coarser classes
+   (AA). None is designed or approved. Still open: the emptiness rate 96, sharp organs,
+   feelings from the fetal stage only (§26.10); BA, BC, BE.
 2. To repeat: `bash outputs/incubator/copies/choose_trial_s075.sh` (skips bodies that
    exist); `VEE_HOME=outputs/incubator/copies/call_s0_choose python3
    experiments/incubator/fetal_choose.py read`; `... call_s0_court ... minds`.
@@ -210,7 +221,7 @@ the four fourth-organ bodies, each beside a copy that went on kicking; bodiless 
 
 ## Code changed this session
 - New: `experiments/incubator/fetal_choose.py` (2b in a calling world; copies only); logs
-  `choose_*_s075.log`, `formation_probe_call_s*_choose_s075.log`.
+  `choose_*_s075.log`, `choose2_*_s075.log`, `formation_probe_call_s*_choose_s075.log`.
 - New: `experiments/incubator/formation_probe.py`, `call_probe.py` (both read-only),
   `world_check.py` (no organism). `world.py`: `calls=True` (default off, old worlds
   bit-identical by fingerprint, rechecked after every edit). `embryo.py` / `fetal.py`:

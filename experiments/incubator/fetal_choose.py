@@ -20,7 +20,7 @@ is fixed through that day.
     read    VEE_HOME=<a body after live, or a 2a body that went on kicking>: her last LAST days
 
 Every command also gives UNSEEN days in a fresh world, learning off, ledger fixed.
-Env: DAYS=30 LAST=10 UNSEEN=20 DAY_BUDGET=900
+Env: DAYS=30 LAST=10 UNSEEN=20 DAY_BUDGET=900 H=96 Z=2 MARGIN=0 MEAN=1
 """
 from __future__ import annotations
 import copy, os, sys, time
@@ -36,7 +36,10 @@ from world import ACTIONS, PER_DAY, World
 
 E = lambda k, d: type(d)(os.environ.get(k, d))
 DAYS, LAST, UNSEEN, DAY_BUDGET = E("DAYS", 30), E("LAST", 10), E("UNSEEN", 20), E("DAY_BUDGET", 900.0)
-H, MIN, MARGIN = 8, 3, 0.01                 # moments the ledger looks ahead; lived times before a pair counts; the margin over still
+# the ledger: moments it looks ahead; lived times before a pair counts; the margin over still = MARGIN + Z standard errors of
+# the difference between the two pairs; MEAN=1 what she felt on average over the H moments, 0 = only at the H-th
+# (plan 27.8's first trial: H=8 Z=0 MARGIN=0.01 MEAN=0; the second, 27.9: the defaults)
+H, MIN, MARGIN, Z, MEAN = E("H", 96), 3, E("MARGIN", 0.0), E("Z", 2.0), E("MEAN", 1)
 NA, RAM = len(ACTIONS), 69
 HD, LG = ACTIONS.index("hold"), ACTIONS.index("let go")
 LOG = f"{vb.HOME}/choose_log.pt"
@@ -45,24 +48,27 @@ felt_of = lambda X: (X[:, F.FEEL_FULL] + X[:, F.FEEL_EMPTY]) / 3.0
 
 
 def ledger(cls: torch.Tensor, act: torch.Tensor, felt: torch.Tensor, n: int):
-    """[n classes, acts] mean change in what she felt over H moments after (class of moment i, act of moment i+1); and the counts."""
+    """[n classes, acts] mean change in what she felt over H moments after (class of moment i, act of moment i+1); the counts;
+    and the standard error of each mean."""
     N = len(felt) - H
     idx = cls[:N] * NA + act[1:N + 1]
     cnt = torch.bincount(idx, minlength=n * NA).float()
-    tot = torch.zeros(n * NA).index_add_(0, idx, felt[H:] - felt[:N])
-    return (tot / cnt.clamp(min=1)).view(n, NA), cnt.view(n, NA)
+    cs = torch.cat([torch.zeros(1), felt.cumsum(0)])
+    d = ((cs[H + 1:] - cs[1:N + 1]) / H if MEAN else felt[H:]) - felt[:N]
+    mean = torch.zeros(n * NA).index_add_(0, idx, d) / cnt.clamp(min=1)
+    var = (torch.zeros(n * NA).index_add_(0, idx, d * d) / cnt.clamp(min=1) - mean ** 2).clamp(min=0) * cnt / (cnt - 1).clamp(min=1)
+    return mean.view(n, NA), cnt.view(n, NA), (var / cnt.clamp(min=1)).sqrt().view(n, NA)
 
 
-def choose(T, cnt, c: int, urge: int, ok: list[int]) -> tuple[int, int]:
-    """(the act, what decided it: 0 as 2a, 1 held back, 2 started)."""
+def choose(L, c: int, urge: int, ok: list[int]) -> tuple[int, int]:
+    """(the act, what decided it: 0 as 2a, 1 held back, 2 started).  ``L`` = the ledger's (means, counts, standard errors)."""
+    T, cnt, se = L
     if cnt[c, 0] < MIN: return urge, 0
+    need = lambda a: MARGIN + Z * float((se[c, a] ** 2 + se[c, 0] ** 2).sqrt())
     if urge:
-        return (0, 1) if cnt[c, urge] >= MIN and T[c, urge] > T[c, 0] + MARGIN else (urge, 0)
-    known = [a for a in ok if cnt[c, a] >= MIN]
-    if known:
-        a = min(known, key=lambda a: float(T[c, a]))
-        if T[c, a] < T[c, 0] - MARGIN: return a, 2
-    return 0, 0
+        return (0, 1) if cnt[c, urge] >= MIN and T[c, urge] > T[c, 0] + need(urge) else (urge, 0)
+    known = [a for a in ok if cnt[c, a] >= MIN and T[c, a] < T[c, 0] - need(a)]
+    return (min(known, key=lambda a: float(T[c, a])), 2) if known else (0, 0)
 
 
 def day_of(world, g, k, ambient, noise, x, act_of):
@@ -82,8 +88,8 @@ def day_of(world, g, k, ambient, noise, x, act_of):
     return torch.stack(X), torch.tensor(A), torch.tensor(U), torch.tensor(W)
 
 
-def by_ledger(T, cnt, one):
-    return lambda x, urge, ok, w: choose(T, cnt, int(one(x[None])), urge, ok)
+def by_ledger(L, one):
+    return lambda x, urge, ok, w: choose(L, int(one(x[None])), urge, ok)
 
 
 def by_habit(fn, g):
@@ -129,8 +135,8 @@ def live(ambient):
         t0 = time.time()
         X, A = torch.cat([X0] + log["X"]), torch.cat([A0] + log["action"])
         cls, n = hers.all(X)
-        T, cnt = ledger(cls, A, felt_of(X), n)
-        Xd, Ad, Ud, Wd = day_of(ex["world"], ex["rng"], ex["kicks"], ambient, ex.get("noise") if F.NOISE_CH >= 0 else None, X[-1], by_ledger(T, cnt, hers.one))
+        L = ledger(cls, A, felt_of(X), n); cnt = L[1]
+        Xd, Ad, Ud, Wd = day_of(ex["world"], ex["rng"], ex["kicks"], ambient, ex.get("noise") if F.NOISE_CH >= 0 else None, X[-1], by_ledger(L, hers.one))
         for i in range(0, PER_DAY, vb.WINDOW):
             body.live(Xd[i:i + vb.WINDOW])
         ex["day"] += 1; ex["fetal_day"] += 1; ex["choose_day"] += 1
@@ -158,11 +164,11 @@ def read(ambient):
     X, A = torch.cat(base["X"] + log["X"]), torch.cat(base["action"] + log["action"])
     hers = Hers(body)
     cls, n = hers.all(X)
-    T, cnt = ledger(cls, A, felt_of(X), n)
+    L = ledger(cls, A, felt_of(X), n); cnt = L[1]
     print(f"# {name}: seed {body.seed}, {ex['fetal_day']} fetal days, the last {ex['choose_day']} choosing; classes {body.classes}, "
           f"body sense in use over her choosing days {cls[len(X) - len(log['X']) * PER_DAY:].unique().numel()}; pairs known {(cnt >= MIN).float().mean():.2f}; "
           f"classes at the first / last choosing day {log['classes'][0]['soma']} / {log['classes'][-1]['soma']}; seconds a day {sum(log['secs']) / len(log['secs']):.1f}")
-    Xu, Au = unseen(body.seed, ex["world"].corridor, by_ledger(T, cnt, hers.one))
+    Xu, Au = unseen(body.seed, ex["world"].corridor, by_ledger(L, hers.one))
     row("she chooses (her body, living)", torch.cat(log["X"][-LAST:]), torch.cat(log["action"][-LAST:]), Xu, Au, torch.cat(log["why"][-LAST:]))
     U, W = torch.cat(log["urge"][-LAST:]), torch.cat(log["why"][-LAST:])
     calm = felt_of(torch.cat(log["X"][-LAST:])) < 0.02
@@ -185,7 +191,7 @@ def minds(ambient):
     zero = lambda X: torch.zeros(len(X), dtype=torch.long)
     name = os.path.basename(os.path.normpath(vb.HOME))
     print(f"# {name}: seed {body.seed}, read at fetal day {ex['fetal_day']}; the same {DAYS} days from her world as it stood, no body learning; "
-          f"ledger {H} moments ahead, a pair counts after {MIN}, margin {MARGIN}")
+          f"ledger {H} moments ahead ({'mean over them' if MEAN else 'the last one'}), a pair counts after {MIN}, margin {MARGIN} + {Z} standard errors")
     for label, many, k, shuffle in (("her classes, frozen at the end of 2a", lambda X: hers.all(X)[0], n, False),
                                     ("the same, shuffled over lived moments", lambda X: hers.all(X)[0], n, True),
                                     ("k-means of 20", km, 20, False), ("one class for everything", zero, 1, False)):
@@ -194,12 +200,12 @@ def minds(ambient):
         Xs, As, Ws, cls = [X0], [A0], [], many(X0)
         for _ in range(DAYS):
             X, A = torch.cat(Xs), torch.cat(As)
-            T, cnt = ledger(cls[torch.randperm(len(cls), generator=gen)] if shuffle else cls, A, felt_of(X), k)
-            Xd, Ad, _, Wd = day_of(w, g, kk, ambient, nz if F.NOISE_CH >= 0 else None, X[-1], by_ledger(T, cnt, many))
+            L = ledger(cls[torch.randperm(len(cls), generator=gen)] if shuffle else cls, A, felt_of(X), k)
+            Xd, Ad, _, Wd = day_of(w, g, kk, ambient, nz if F.NOISE_CH >= 0 else None, X[-1], by_ledger(L, many))
             Xs.append(Xd); As.append(Ad); Ws.append(Wd); cls = torch.cat([cls, many(Xd)])
         X, A = torch.cat(Xs), torch.cat(As)
-        T, cnt = ledger(cls[torch.randperm(len(cls), generator=gen)] if shuffle else cls, A, felt_of(X), k)
-        Xu, Au = unseen(body.seed, ex["world"].corridor, by_ledger(T, cnt, many))
+        L = ledger(cls[torch.randperm(len(cls), generator=gen)] if shuffle else cls, A, felt_of(X), k)
+        Xu, Au = unseen(body.seed, ex["world"].corridor, by_ledger(L, many))
         row(label, torch.cat(Xs[-LAST:]), torch.cat(As[-LAST:]), Xu, Au, torch.cat(Ws[-LAST:]))
     for h, fn in wc.HABITS:
         if h not in ("still", "holds 4", "kicker (2a)", "reads the state"): continue

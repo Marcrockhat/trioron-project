@@ -1,0 +1,9 @@
+# call_s2_court: seed 2, read at fetal day 70; the same 30 days from her world as it stood, no body learning; ledger 24 moments ahead (mean over them), a pair counts after 3, margin 0.0 + 2.0 standard errors
+  her classes, frozen at the end of 2a last 10 lived days 0.539 (0.363 + 0.176)  acts 0.05 / 0.05 / 0.10 | 20 unseen days 0.500 (0.198 + 0.302)  acts 0.05 / 0.05 / 0.11 | held back 0.015, started 0.049 of moments
+  the same, shuffled over lived moments last 10 lived days 0.606 (0.363 + 0.242)  acts 0.03 / 0.03 / 0.11 | 20 unseen days 0.514 (0.185 + 0.328)  acts 0.05 / 0.04 / 0.12 | held back 0.006, started 0.016 of moments
+  k-means of 20                      last 10 lived days 0.771 (0.133 + 0.638)  acts 0.04 / 0.05 / 0.12 | 20 unseen days 0.662 (0.097 + 0.565)  acts 0.04 / 0.04 / 0.10 | held back 0.003, started 0.045 of moments
+  one class for everything           last 10 lived days 0.827 (0.154 + 0.672)  acts 0.04 / 0.04 / 0.11 | 20 unseen days 0.871 (0.051 + 0.820)  acts 0.05 / 0.05 / 0.12 | held back 0.000, started 0.031 of moments
+  habit: still                       last 10 lived days 0.697 (0.447 + 0.250)  acts 0.00 / 0.00 / 0.00 | 20 unseen days 0.995 (0.044 + 0.951)  acts 0.00 / 0.00 / 0.00
+  habit: holds 4                     last 10 lived days 0.485 (0.485 + 0.000)  acts 0.00 / 0.00 / 0.00 | 20 unseen days 0.370 (0.370 + 0.000)  acts 0.00 / 0.00 / 0.00
+  habit: kicker (2a)                 last 10 lived days 0.584 (0.359 + 0.225)  acts 0.03 / 0.03 / 0.11 | 20 unseen days 0.598 (0.141 + 0.457)  acts 0.03 / 0.03 / 0.12
+  habit: reads the state             last 10 lived days 0.284 (0.106 + 0.178)  acts 0.04 / 0.05 / 0.00 | 20 unseen days 0.152 (0.066 + 0.086)  acts 0.06 / 0.05 / 0.00
