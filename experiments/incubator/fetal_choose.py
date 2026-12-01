@@ -18,6 +18,7 @@ is fixed through that day.
     minds   VEE_HOME=<a 2a body, only read>: the same world, days, urges and ledger with no body
             learning, driven by: her classes frozen as at the end of 2a, the same shuffled over
             the lived moments, a k-means of 20, ONE class; and the habits of world_check.py
+    needs   as minds, but the classes are GIVEN from the two numbers the scripted reader reads (plan 29)
     read    VEE_HOME=<a body after live, or a 2a body that went on kicking>: her last LAST days
 
 Every command also gives UNSEEN days in a fresh world, learning off, ledger fixed.
@@ -34,7 +35,7 @@ import vee_body as vb
 import fetal as F
 import world_check as wc
 from germline_checks import kmeans
-from world import ACTIONS, PER_DAY, World
+from world import ACTIONS, HOLD_CALLS, PER_DAY, World
 
 E = lambda k, d: type(d)(os.environ.get(k, d))
 DAYS, LAST, UNSEEN, DAY_BUDGET = E("DAYS", 30), E("LAST", 10), E("UNSEEN", 20), E("DAY_BUDGET", 900.0)
@@ -46,6 +47,7 @@ WORTH, ZP, MINP = E("WORTH", ""), 3.0, 5    # plan 28: "" = divisions as before;
 # sense is carried out only when its two children are followed by different things (ZP standard errors, MINP lived times each)
 AIM = E("AIM", 0)                           # 1 = urges aimed at the pair she has lived least (plan 27.10)
 NA, RAM = len(ACTIONS), 69
+NEEDS = len(sys.argv) > 1 and sys.argv[1] == "needs"
 HD, LG = ACTIONS.index("hold"), ACTIONS.index("let go")
 LOG = f"{vb.HOME}/choose_log.pt"
 assert "/copies/" in os.path.abspath(vb.HOME), "choosing is tried on throwaway copies only (plan 27)"
@@ -247,9 +249,22 @@ def minds(ambient):
     name = os.path.basename(os.path.normpath(vb.HOME))
     print(f"# {name}: seed {body.seed}, read at fetal day {ex['fetal_day']}; the same {DAYS} days from her world as it stood, no body learning; "
           f"ledger {H} moments ahead ({'mean over them' if MEAN else 'the last one'}), a pair counts after {MIN}, margin {MARGIN} + {Z} standard errors; urges {'aimed at the least lived pair' if AIM else 'any possible act'}")
-    for label, many, k, shuffle in (("her classes, frozen at the end of 2a", lambda X: hers.all(X)[0], n, False),
-                                    ("the same, shuffled over lived moments", lambda X: hers.all(X)[0], n, True),
-                                    ("k-means of 20", km, 20, False), ("one class for everything", zero, 1, False)):
+    rows = (("her classes, frozen at the end of 2a", lambda X: hers.all(X)[0], n, False),
+            ("the same, shuffled over lived moments", lambda X: hers.all(X)[0], n, True),
+            ("k-means of 20", km, 20, False), ("one class for everything", zero, 1, False))
+    if NEEDS:                                                           # plan 29: are the classes the limit?  Classes GIVEN from
+        held = lambda X: ((X[:, 106] + 1) * 2).round().long().clamp(0, 4)     # the two numbers the scripted reader reads, both in
+        part = lambda X: (X[:, RAM] + 1) / 2 - HOLD_CALLS * held(X)           # her body sense: things held, memory less her own
+        cut = lambda v, k, lo=0.2, hi=0.9: ((v - lo) / (hi - lo) * k).long().clamp(0, k - 1)
+        rows = (("held x memory less hers, cut at .5", lambda X: held(X) * 2 + (part(X) > 0.5).long(), 10, False),
+                ("held x memory less hers, 5 bins", lambda X: held(X) * 5 + cut(part(X), 5), 25, False),
+                ("held x memory as read, 5 bins", lambda X: held(X) * 5 + cut((X[:, RAM] + 1) / 2, 5, 0.2, 1.0), 25, False),
+                ("memory less hers only, cut at .5", lambda X: (part(X) > 0.5).long(), 2, False),
+                ("held only", held, 5, False),
+                ("memory as read only, cut at .6", lambda X: ((X[:, RAM] + 1) / 2 > 0.6).long(), 2, False),
+                ("memory as read only, 5 bins", lambda X: cut((X[:, RAM] + 1) / 2, 5, 0.2, 1.0), 5, False),
+                ("memory less hers only, 5 bins", lambda X: cut(part(X), 5), 5, False))
+    for label, many, k, shuffle in rows:
         w, g, kk, nz = (copy.deepcopy(ex.get(q)) for q in ("world", "rng", "kicks", "noise"))
         gen = torch.Generator().manual_seed(body.seed)
         Xs, As, Ws, cls = [X0], [A0], [], many(X0)
@@ -263,7 +278,7 @@ def minds(ambient):
         Xu, Au = unseen(body.seed, ex["world"].corridor, by_ledger(L, many))
         row(label, torch.cat(Xs[-LAST:]), torch.cat(As[-LAST:]), Xu, Au, torch.cat(Ws[-LAST:]))
     for h, fn in wc.HABITS:
-        if h not in ("still", "holds 4", "kicker (2a)", "reads the state"): continue
+        if h not in (("reads the state",) if NEEDS else ("still", "holds 4", "kicker (2a)", "reads the state")): continue
         w, g, kk, nz = (copy.deepcopy(ex.get(q)) for q in ("world", "rng", "kicks", "noise"))
         hg, x, Xs, As = np.random.default_rng(body.seed), X0[-1], [], []
         for _ in range(DAYS):
@@ -274,4 +289,4 @@ def minds(ambient):
 
 
 if __name__ == "__main__":
-    {"live": live, "read": read, "minds": minds}[sys.argv[1]](vb.language_sense()(vb.wiki_states()))
+    {"live": live, "read": read, "minds": minds, "needs": minds}[sys.argv[1]](vb.language_sense()(vb.wiki_states()))

@@ -3076,3 +3076,50 @@ Beside them, from 27.10: k-means of 20 .420 / .401; holds 4 .421 / .379; scripte
   their own acts, so the worlds diverge after day 70; Numa was replaced, not added to.
 - Tests after the change to `trioron/organs/fourth.py`: 172 pass, the four known v2
   failures, as s072.
+
+## 29. Are the classes the limit? (s075; read-only, no body lives or learns)
+Rocky, to three ways offered after 28.4: "a is worth building do c first." (a) = candidate
+divisions proposed from the ledger; (c) = ask first whether classes are the limit at all.
+
+### 29.1 What was done
+`fetal_choose.py needs` (as `minds`: the 2a bodies `call_s{0..3}_court` only read, their
+world copied, the same 30 days, urges, ledger and choosing as 27.10). The classes are not
+hers: they are GIVEN, from the two numbers the scripted reader reads, both in her body
+sense: things held (col 106) and memory used (col 69). "Memory less hers" = memory used
+less .10 for each thing held, which is what the reader computes. Logs `needs_s{n}_s075.log`.
+
+### 29.2 Read (felt per moment, last 10 lived days / 20 unseen days; four seeds, mean)
+| classes given to the ledger | n | lived | unseen | starts, share of moments |
+|---|---|---|---|---|
+| memory less hers, cut at .5 (the reader's cut) | 2 | **.292** | **.235** | .02–.11 |
+| memory less hers, 5 bins | 5 | .368 | .348 | .01–.10 |
+| memory as read (one column), cut at .6 | 2 | .421 | .378 | .00–.03 |
+| memory as read (one column), 5 bins | 5 | .419 | .439 | .01–.02 |
+| held only | 5 | .634 | .578 | .00–.14 |
+| held x memory less hers, cut at .5 | 10 | .617 | .480 | .02–.06 |
+| held x memory less hers, 5 bins | 25 | .560 | .518 | .02–.05 |
+| held x memory as read, 5 bins | 25 | .558 | .562 | .00–.05 |
+| *her classes, living (27.10)* | ~125 | .426 | .392 | |
+| *k-means of 20 (27.10)* | 20 | .420 | .401 | |
+| *scripted reader* | | .214 | .181 | |
+
+Per seed, the first row: .244/.230, .490/.326, .297/.168, .137/.217; the reader:
+.226/.214, .220/.155, .284/.152, .128/.203.
+
+- **The classes are the limit.** With two classes cut where the answer changes, the same
+  ledger, urges and choosing bring her most of the way to the reader (.235 against .181
+  unseen; hers .392). Nothing else was changed.
+- **The cut that matters is not on one column.** Memory as read, cut on its own column,
+  gives .421 / .378: the level of holds 4 and of her own classes. The reader's quantity
+  runs across two columns (memory, and what she holds). Every candidate division the
+  phasecyte proposes is a cut on one column: it cannot propose this one.
+- **More classes hurt, even right ones.** Five bins of the right quantity: .348. Crossed
+  with held, which the reader also uses: .48–.56, worse than her own 125. Each division
+  thins the ledger; at 2 standard errors she then starts acts in .02–.06 of moments and
+  falls back to urges. What directs is few classes, cut in the right place.
+- So for (a): proposing candidates from the ledger is not enough if they remain one-column
+  cuts and are added to 125 classes. Two things are needed that the present design lacks:
+  a division across more than one column, and FEW classes for the ledger to read.
+- Limits: one read per seed; the given classes use the world's own weight (.10 a thing
+  held), which she would have to find; seed 1's lived days are poor (.490) though its
+  unseen days are not; the ledger and choosing are Chloe's values (27.9, 27.10).

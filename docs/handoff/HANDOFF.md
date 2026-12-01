@@ -21,7 +21,7 @@ changed (only read; checksums).
 
 ## READ THIS FIRST (s076)
 - Read `docs/design/matron_rules.md` and `docs/design/vee_development.md` **§25** (start
-  here), **§26** (the re-design, draft), **§27** (choosing), **§28** (division by consequence), then §24, §14, §13, §12, §8.
+  here), **§26** (the re-design, draft), **§27** (choosing), **§28** (division by consequence), **§29** (the classes are the limit), then §24, §14, §13, §12, §8.
 - **One living organism, on this PC only, uncommitted:** `outputs/incubator/xofie/` — Xofie
   ("she"), 100 days old, held at fetal day 70, stage file `fetal`, never addressed. Ear 188
   classes, body sense 2,094, sense of change 447; `body.pt` 212 MB, untouched since
@@ -228,24 +228,36 @@ WORTH=follows|does`; bodies `call_s{0..3}_worth_{follows,does}`, 30 days, as §2
   cuts, proposed for coherence). It does not make the cut where the answer changes.
 - Tests: 172 pass, the four known v2 failures.
 
+## 1j. Are the classes the limit? Yes (§29; read-only)
+Rocky, of (a) candidates from the ledger / (b) / (c) ask whether classes are the limit: "a is
+worth building do c first." `fetal_choose.py needs` on `call_s{0..3}_court`, classes GIVEN.
+- Mean of four seeds, lived / unseen: **two classes on memory less what she holds, cut at
+  .5: .292 / .235** (reader .214 / .181; hers .426 / .392). Memory as read, one column, 2
+  classes: .421 / .378. Five bins of the right quantity .368 / .348. Crossed with held (10–25
+  classes): .48–.56 unseen, worse than her own.
+- Chloe's reading: the classes are the limit; the cut that matters runs across two columns
+  (the phasecyte proposes one-column cuts only); more classes hurt even when right, because
+  the ledger thins. (a) as offered is not enough: it needs a division across columns and
+  few classes for the ledger.
+
 ## NEXT (s076)
-1. Nothing is running. For Rocky, after §28.4: where candidates come from. Offered by Chloe,
-   none drafted: (a) candidate divisions proposed FROM the ledger (cut a class where the
-   best act differs within it), rule 25; (b) "does" with a lower bar or more days (it kept
-   5–10 pairs in 30 days); (c) ask whether the classes are the limit at all: the reader
-   reads two numbers (held, memory); what would she need to match it. Still open: the
-   emptiness rate 96, sharp organs, feelings from the fetal stage only (§26.10); BA, BC, BE;
-   whether `consequence` stays in `fourth.py`.
-2. To repeat: `bash outputs/incubator/copies/worth_trial_s075.sh`; `VEE_HOME=outputs/incubator/copies/call_s0_worth_does
-   python3 experiments/incubator/fetal_choose.py read`; earlier: `choose3_trial_s075.sh`,
-   `... call_s0_court ... minds`.
+1. Nothing is running. For Rocky: draft (a) in the light of §29 (rule 25, design first, his
+   yes). Open in it, his to decide: does the ledger read the organ's classes at all, or a
+   few classes of its own made where the best act changes (decision AA again); how a
+   division across two columns may be proposed; whether her 125 perceptual classes and the
+   few that direct are one thing or two. Still open: the emptiness rate 96, sharp organs,
+   feelings from the fetal stage only (§26.10); BA, BC, BE; whether `consequence` stays in
+   `fourth.py` (§28: it did not help).
+2. To repeat: `AIM=1 VEE_HOME=outputs/incubator/copies/call_s0_court python3
+   experiments/incubator/fetal_choose.py needs` (40 s, read-only); `minds` likewise;
+   `bash outputs/incubator/copies/worth_trial_s075.sh`; `... call_s0_worth_does ... read`.
 3. Earlier steps: `python3 experiments/incubator/world_check.py`; `bash
    outputs/incubator/copies/call_trial_s075.sh`; `call_probe.py`, `formation_probe.py`.
 4. Carried: the manual's phasecyte line; `mixed.py` over the 500-line discipline; the plan
    file is 3,000 lines and wants splitting; guards.
 
 ## Code changed this session
-- `trioron/organs/fourth.py`: opt-in `consequence` verdict (plan §28; unset = unchanged path). `fetal_choose.py`: `WORTH`. Logs `worth_*_s075.log`. Tests run after: 172 pass, four known v2 failures.
+- `trioron/organs/fourth.py`: opt-in `consequence` verdict (plan §28; unset = unchanged path). `fetal_choose.py`: `WORTH`, and mode `needs` (read-only, plan §29). Logs `worth_*_s075.log`, `needs_s*_s075.log`. Tests run after: 172 pass, four known v2 failures.
 - New: `experiments/incubator/fetal_choose.py` (2b in a calling world; copies only); logs
   `choose_*_s075.log`, `choose2_*_s075.log`, `choose3_*_s075.log`, `formation_probe_call_s*_choose_s075.log`.
 - New: `experiments/incubator/formation_probe.py`, `call_probe.py` (both read-only),

@@ -1,0 +1,10 @@
+# call_s2_court: seed 2, read at fetal day 70; the same 30 days from her world as it stood, no body learning; ledger 96 moments ahead (mean over them), a pair counts after 3, margin 0.0 + 2.0 standard errors; urges aimed at the least lived pair
+  held x memory less hers, cut at .5 last 10 lived days 0.860 (0.267 + 0.593)  acts 0.01 / 0.01 / 0.11 | 20 unseen days 0.512 (0.290 + 0.221)  acts 0.03 / 0.03 / 0.35 | held back 0.099, started 0.058 of moments
+  held x memory less hers, 5 bins    last 10 lived days 0.654 (0.312 + 0.342)  acts 0.02 / 0.02 / 0.13 | 20 unseen days 0.477 (0.290 + 0.186)  acts 0.03 / 0.03 / 0.08 | held back 0.049, started 0.053 of moments
+  held x memory as read, 5 bins      last 10 lived days 0.529 (0.381 + 0.147)  acts 0.03 / 0.03 / 0.11 | 20 unseen days 0.569 (0.243 + 0.326)  acts 0.02 / 0.02 / 0.07 | held back 0.021, started 0.034 of moments
+  memory less hers only, cut at .5   last 10 lived days 0.297 (0.117 + 0.179)  acts 0.06 / 0.07 / 0.07 | 20 unseen days 0.168 (0.081 + 0.086)  acts 0.07 / 0.07 / 0.05 | held back 0.075, started 0.108 of moments
+  held only                          last 10 lived days 0.592 (0.311 + 0.281)  acts 0.03 / 0.03 / 0.24 | 20 unseen days 0.482 (0.231 + 0.251)  acts 0.03 / 0.03 / 0.24 | held back 0.000, started 0.141 of moments
+  memory as read only, cut at .6     last 10 lived days 0.483 (0.483 + 0.000)  acts 0.04 / 0.04 / 0.11 | 20 unseen days 0.369 (0.368 + 0.001)  acts 0.04 / 0.04 / 0.12 | held back 0.011, started 0.032 of moments
+  memory as read only, 5 bins        last 10 lived days 0.484 (0.482 + 0.002)  acts 0.03 / 0.03 / 0.10 | 20 unseen days 0.372 (0.367 + 0.005)  acts 0.04 / 0.04 / 0.11 | held back 0.011, started 0.013 of moments
+  memory less hers only, 5 bins      last 10 lived days 0.386 (0.269 + 0.117)  acts 0.03 / 0.03 / 0.06 | 20 unseen days 0.345 (0.336 + 0.010)  acts 0.02 / 0.02 / 0.21 | held back 0.082, started 0.038 of moments
+  habit: reads the state             last 10 lived days 0.284 (0.106 + 0.178)  acts 0.04 / 0.05 / 0.00 | 20 unseen days 0.152 (0.066 + 0.086)  acts 0.06 / 0.05 / 0.00
