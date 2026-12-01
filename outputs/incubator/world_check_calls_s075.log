@@ -1,0 +1,11 @@
+# world check: calls 1, corridor 0.6, 100 days, seeds 0-3; no organism; felt a moment (mean over seeds, lowest..highest seed for the sum)
+  habit              fullness  emptiness   sum (range)          moments with fullness > .25
+  still              0.062     0.995       1.057 (1.046..1.064)   0.09
+  holds 1            0.189     0.746       0.935 (0.900..0.957)   0.25
+  holds 2            0.310     0.498       0.808 (0.750..0.845)   0.34
+  holds 3            0.368     0.249       0.617 (0.550..0.661)   0.38
+  holds 4            0.403     0.000       0.403 (0.333..0.447)   0.41
+  kicker (2a)        0.262     0.380       0.643 (0.605..0.663)   0.29
+  reads the state    0.082     0.201       0.283 (0.222..0.325)   0.11
+
+  best fixed habit: holds 4 (0.403); reading the state: 0.283 = 0.70 of it. A fixed habit is NOT enough: the world calls. (the mark, under .75 of the best habit, is Chloe's)

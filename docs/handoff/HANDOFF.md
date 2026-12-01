@@ -84,6 +84,19 @@ Can you check it again?" (read as his yes to part A).
   WORLD is wrong for this target: it holds no call whose right answer needs a distinction.
   The old gate chose plain division over the fourth organ on rows nothing pays for.
 
+## 1d. The re-design, step 1 built and run (§26.9; no organism)
+Rocky: "Yes we need a re-design." "Yes, build and run step 1. It should be fast with less
+classes." `world.py` `calls=True` (memory fills over 8 moments; a thing held weighs .10;
+emptiness as a second need) and `world_check.py`. Without calls the world is bit-identical
+(fingerprint), so no home's world changed.
+- Felt a moment, 100 days, corridor .6, seeds 0–3. **Homes' world: doing nothing is the best
+  habit (.075); reading the state .097.** World with call 1: best fixed habit (holds 4) .403,
+  the 2a kicker .643, reading the state **.283 = .70 of the best habit**. The world calls; the
+  margin is modest.
+- It rests on Chloe's two values: emptiness rising over 24 / 48 / 96 moments gives .89 / .70
+  / .52; a thing weighing .15 breaks it (the RAM reading saturates).
+- Emptiness as the second need (BB) was not ruled on; it is in as drafted.
+
 ## 1c. Drafted, NOT signed, nothing built (§25.4, §25.6)
 - Revised gate rows (count settles; same state in the same class; held = in use; a 2b row:
   different calls, different acts; fine readability reported only), on four seeds.
@@ -132,10 +145,12 @@ Can you check it again?" (read as his yes to part A).
    random stream; classes unused for a month running together; the rest of that list.
 
 ## NEXT (s076)
-1. Rocky's answers to BA–BE (plan §26.8), then AA–AB. Nothing is running.
-2. If BD is yes: `world.py` `CALLS=1` (throwaways only) and `world_check.py` (no organism):
-   unease a day under always-still / always-hold / always-let-go / the 2a kicker / the
-   scripted right answer, four seeds. A fixed habit must lose, or the world is changed.
+1. Rocky's word on BB (emptiness; and its rate: 48 or 96 moments) and on step 2. Nothing is
+   running. `python3 experiments/incubator/world_check.py` repeats step 1 (CALLS=0 for the
+   homes' world).
+2. Step 2 needs, before any body: `embryo.py` / `fetal.py` to raise a throwaway in a world
+   with calls and to carry fullness and emptiness on channels 141 / 142 (copies only, as
+   `UNEASE`); `call_probe.py` to read the calls of §26.2 with the one-class control.
 3. Then throwaway bodies in it (four seeds, plain and fourth organ), read with
    `call_probe.py`; the one-class control must FAIL there.
 3. To repeat this session's reading: `VEE_HOME=outputs/incubator/<home or copies/x> python3
@@ -144,8 +159,9 @@ Can you check it again?" (read as his yes to part A).
    discipline; the plan file is 2,560 lines and wants splitting; guards.
 
 ## Code changed this session
-- New: `experiments/incubator/formation_probe.py`, `call_probe.py` (both read-only). Plan §25.
-  Logs `formation_probe_*_s075.log`, `call_probe_*_s075.log` committed. The empty-class read (§25.3) was an ad hoc script,
+- New: `experiments/incubator/formation_probe.py`, `call_probe.py` (both read-only),
+  `world_check.py` (no organism). `world.py`: `calls=True` (default off, old worlds bit-identical). Plan §25–26.
+  Logs `formation_probe_*_s075.log`, `call_probe_*_s075.log`, `world_check_*_s075.log` committed. The empty-class read (§25.3) was an ad hoc script,
   not kept. Tests were NOT run (nothing under `trioron/` or `tests/` changed).
 
 ## Standing rules (carried)

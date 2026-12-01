@@ -2662,3 +2662,35 @@ pays for.
 - **BC.** Call 2 after call 1, or first, or not before birth.
 - **BD.** Step 1 to be built and run (world code and a check with no organism).
 - **BE.** The order of 26.7.
+
+### 26.9 Step 1, built and run (s075; Rocky: "Yes, build and run step 1. It should be fast with less classes."; no organism, nothing lived)
+Built: `world.py` `World(seed, corridor, calls=True)` (memory fills and drains over 8
+moments; a thing held weighs .10; `fullness` as §18.5; `empty` moves toward the free share
+of her hands, over 48 moments rising and 4 falling) and `world_check.py`. A world without
+calls gives the same numbers as before the change, bit for bit (3,000 moments with kicks,
+corridor 0 and .6, checked by fingerprint), so no home's world is altered. Emptiness as the
+second need (BB) was not ruled on by him; it is in this step as drafted.
+Logs `world_check_{homes,calls}_s075.log`: 100 days, corridor .6, seeds 0–3, what she would
+feel a moment (fullness + emptiness, each 0..1).
+
+| habit | the homes' world | the world with call 1 (fullness + emptiness) |
+|---|---|---|
+| still (= always let go) | **.075** | 1.057 (.062 + .995) |
+| holds 1 / 2 / 3 | .141 / .223 / .299 | .935 / .808 / .617 |
+| holds 4 | .352 | **.403** (.403 + .000) |
+| the 2a kicker | .214 | .643 |
+| reads the state (roomy: takes up; filling or full: lets go) | .097 | **.283** (.082 + .201) |
+| reading the state against the best fixed habit | 1.30: no test | .70 (seeds .222–.325 against .333–.447) |
+
+- **The homes' world, measured on the world alone: doing nothing is the best habit**, and
+  reading the state is worse than it. This is 25.8 again without any organism: nothing in
+  that world could have asked a class to direct an act.
+- **The world with call 1 calls:** no fixed habit comes within .75 of the scripted answer
+  that reads the state (the mark is Chloe's). The margin is modest: 30 % less felt.
+- **How strong the call is depends on Chloe's two values** (not tuned; read once each):
+  emptiness rising over 24 / 48 / 96 moments gives .89 / .70 / .52 of the best habit. A
+  thing weighing .15 breaks it (1.00): four things then fill the RAM reading to its top and
+  hide the world's part of it, from the scripted reader and from her alike.
+- Not yet in a body: `fetal.py` does not carry fullness and emptiness to channels 141 / 142
+  for a world with calls (step 2). Tests not run (nothing under `trioron/` or `tests/`
+  changed; no test reads `world.py`).
