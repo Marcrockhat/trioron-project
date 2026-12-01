@@ -21,7 +21,7 @@ changed (only read; checksums).
 
 ## READ THIS FIRST (s076)
 - Read `docs/design/matron_rules.md` and `docs/design/vee_development.md` **§25** (start
-  here), **§26** (the re-design, draft), **§27** (choosing), **§28** (division by consequence), **§29** (the classes are the limit), then §24, §14, §13, §12, §8.
+  here), **§26** (the re-design, draft), **§27** (choosing), **§28** (division by consequence), **§29** (the classes are the limit), **§30** (one kind of class, draft), then §24, §14, §13, §12, §8.
 - **One living organism, on this PC only, uncommitted:** `outputs/incubator/xofie/` — Xofie
   ("she"), 100 days old, held at fetal day 70, stage file `fetal`, never addressed. Ear 188
   classes, body sense 2,094, sense of change 447; `body.pt` 212 MB, untouched since
@@ -240,14 +240,19 @@ worth building do c first." `fetal_choose.py needs` on `call_s{0..3}_court`, cla
   the ledger thins. (a) as offered is not enough: it needs a division across columns and
   few classes for the ledger.
 
+## 1k. One kind of class: DRAFT §30, not signed, nothing built
+Rocky: "It should be one, Chloe." (her perceptual classes and the classes that direct).
+Found: the composer arm (a cell across two columns) is on in her body and grew 0 cells in 70
+days; its linear form has equal weights, and equal weights cannot carry the reader's cut
+(`EQUAL=1 ... needs`: .419 / .388). Draft: DA divide where the response changes; DB a
+two-column cell proposed the same way, with a weight from a fixed list; DC kin classes that
+direct the same response fold; DD bars 3 / 2 standard errors. Body sense only, opt-in.
+
 ## NEXT (s076)
-1. Nothing is running. For Rocky: draft (a) in the light of §29 (rule 25, design first, his
-   yes). Open in it, his to decide: does the ledger read the organ's classes at all, or a
-   few classes of its own made where the best act changes (decision AA again); how a
-   division across two columns may be proposed; whether her 125 perceptual classes and the
-   few that direct are one thing or two. Still open: the emptiness rate 96, sharp organs,
-   feelings from the fetal stage only (§26.10); BA, BC, BE; whether `consequence` stays in
-   `fourth.py` (§28: it did not help).
+1. Nothing is running. For Rocky: §30.5 — DA–DD yes / no / changed (DC especially: it folds
+   classes that direct nothing), and whether body-sense divisions made by DA skip the fourth
+   organ. Rule 25: nothing of §30 is built until he says so. Still open: the emptiness rate
+   96, sharp organs, feelings from the fetal stage only (§26.10); BA, BC, BE.
 2. To repeat: `AIM=1 VEE_HOME=outputs/incubator/copies/call_s0_court python3
    experiments/incubator/fetal_choose.py needs` (40 s, read-only); `minds` likewise;
    `bash outputs/incubator/copies/worth_trial_s075.sh`; `... call_s0_worth_does ... read`.

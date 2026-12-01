@@ -1,0 +1,7 @@
+# call_s1_court: seed 1, read at fetal day 70; the same 30 days from her world as it stood, no body learning; ledger 96 moments ahead (mean over them), a pair counts after 3, margin 0.0 + 2.0 standard errors; urges aimed at the least lived pair
+  memory - held as read, cut at -0.5 last 10 lived days 0.903 (0.104 + 0.799)  acts 0.04 / 0.04 / 0.11 | 20 unseen days 0.842 (0.072 + 0.770)  acts 0.04 / 0.04 / 0.11 | held back 0.000, started 0.000 of moments
+  memory - held as read, cut at +0.0 last 10 lived days 0.893 (0.087 + 0.806)  acts 0.04 / 0.04 / 0.12 | 20 unseen days 0.831 (0.058 + 0.773)  acts 0.04 / 0.04 / 0.11 | held back 0.000, started 0.000 of moments
+  memory - held as read, cut at +0.5 last 10 lived days 0.490 (0.487 + 0.003)  acts 0.04 / 0.04 / 0.12 | 20 unseen days 0.379 (0.278 + 0.100)  acts 0.04 / 0.03 / 0.10 | held back 0.000, started 0.000 of moments
+  memory - held as read, cut at +1.0 last 10 lived days 0.493 (0.493 + 0.000)  acts 0.00 / 0.00 / 0.00 | 20 unseen days 0.335 (0.328 + 0.006)  acts 0.00 / 0.00 / 0.00 | held back 0.195, started 0.000 of moments
+  memory - held as read, 5 bins      last 10 lived days 0.796 (0.097 + 0.699)  acts 0.03 / 0.03 / 0.08 | 20 unseen days 0.672 (0.048 + 0.623)  acts 0.04 / 0.04 / 0.11 | held back 0.055, started 0.005 of moments
+  habit: reads the state             last 10 lived days 0.220 (0.089 + 0.131)  acts 0.06 / 0.06 / 0.00 | 20 unseen days 0.155 (0.064 + 0.090)  acts 0.05 / 0.05 / 0.00

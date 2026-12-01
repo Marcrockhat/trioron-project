@@ -3123,3 +3123,71 @@ Per seed, the first row: .244/.230, .490/.326, .297/.168, .137/.217; the reader:
 - Limits: one read per seed; the given classes use the world's own weight (.10 a thing
   held), which she would have to find; seed 1's lived days are poor (.490) though its
   unseen days are not; the ledger and choosing are Chloe's values (27.9, 27.10).
+
+## 30. One kind of class: her organ's classes made where the response changes (s075; DRAFT, not signed, nothing built)
+Rocky, asked whether her perceptual classes and the classes that direct a response are one
+thing or two: **"It should be one, Chloe."** So no second set of classes beside the organ.
+The body sense's own classes must become few and cut where the answer changes. This
+changes the learner: rule 25, his yes before anything is built.
+
+### 30.1 What the phasecyte already has (read in the code and in `call_s0_court`)
+- **A cell across two columns** (the composer arm, `trioron/pcll/composer.py`): on in every
+  organ of her body. In 70 days her body sense grew NONE (0 cells; 81 receptor columns).
+  It is tried when a class is incoherent, and judged by coherence.
+- Its linear form is a sum or a difference of two columns with EQUAL weights. Checked,
+  read-only (`EQUAL=1 ... needs`, logs `needs_equal_s{n}_s075.log`): two classes cut on
+  memory minus held as she reads them give at best .419 / .388, no better than one column.
+  The reader's quantity weighs them about 2.5 to 1. **Equal weights cannot carry it.**
+- **Division**: the least coherent column of a class, cut by 2-means. Judged by coherence.
+- **Folding**: a class unused long enough folds into its nearest kin. Merging of like
+  classes exists (`_merges`) and is off in her body.
+- So the three things needed exist as places in the learner. What is missing is that none
+  of them is asked what the class is FOR, and that the two-column cell has no free weight.
+
+### 30.2 Proposed: three changes, body sense only, each opt-in (unset = today's path)
+The measure in all three is 28.2's "does": for a cut of the moments lived in a class into
+two sides, the difference between the sides in the advantage of some act over staying
+still, in standard errors. It needs acts, so none of this works before she kicks (2a).
+- **DA. A division is proposed where the response changes.** For a class, instead of its
+  least coherent column cut by 2-means: the column and the cut with the largest "does".
+  Each side still needs 25 members. Carried out only above the bar (DD).
+- **DB. A cell across two columns is proposed the same way, with a weight.** For a class
+  where no single column clears the bar: pairs of columns, combined at a few fixed weights
+  (proposed: 1:1, 2:1, 3:1, 1:2, 1:3, sum and difference), the best "does" over column pair,
+  weight and cut. The winner is spawned as a real cell as now (a new column the organ
+  reads); the division then cuts on it. Columns tried: those the class's acts differ on
+  most singly, at most 8, so at most 28 pairs.
+- **DC. Kin classes that direct the same response fold into one.** Two classes under a near
+  shared ancestor, each lived at least 5 times in every act they share, no act's advantage
+  differing by 2 standard errors: one class (`_fold_stale`'s fold, its history kept). This
+  is what makes the classes few.
+- **DD. The bar:** 3 standard errors to divide (as 28.2), 2 to stay apart (DC). The gap is
+  the hysteresis: a pair just divided is not folded the next day.
+- **Coherence is not thrown away:** DA–DC replace the coherence judge only where she has
+  lived acts. An organ with no acts (ear, sense of change; body sense before 2a) is as now.
+- Not changed: the ledger and choosing (27.10), the world, the other organs, every body
+  raised before.
+
+### 30.3 What I do not know, said before it is built
+- Whether folding (DC) undoes what the body sense is otherwise for. Her 111 classes at day
+  70 were made by coherence; most direct nothing (29.2) and would fold. If Rocky wants her
+  to keep distinctions that direct no response yet, DC is wrong as drafted.
+- Whether "does" finds the cut from a kicker's days. 28.4: at the gate it passed 5–10 of
+  ~150 candidates a day, but those candidates were not made for it.
+- A fixed list of weights is a search, not learning. The reader's 2.5:1 lies between 2:1
+  and 3:1; whether near is near enough is not known.
+- Search cost: 81 columns x cuts per class per day is small; DB's 28 pairs x 10 weights x
+  cuts is larger but once a day.
+- 28.4's lesson stands: a rule that divides more freely (follows) made her worse.
+
+### 30.4 The trial proposed
+Throwaway copies of the four day-70 bodies, 30 days, as 27.10. Arms: DA alone; DA + DC;
+DA + DB + DC. Rows beside them: 27.10 (Numa rule) .426 / .392; two given classes (29.2)
+.292 / .235 as the mark to reach; the reader .214 / .181. Read also: classes held and in
+use, cells grown and on which columns, folds. One body per seed and arm, stated as such.
+
+### 30.5 For Rocky
+- **DA–DD**: yes, no, or changed. In particular DC (folding what directs nothing).
+- Whether `consequence` in the fourth organ (§28) is removed: under this draft the gate is
+  the proposal itself, and the fourth organ would hold these pairs under the Numa rule or
+  not at all. Proposed: body sense divisions made by DA skip the fourth organ's trial.

@@ -264,6 +264,10 @@ def minds(ambient):
                 ("memory as read only, cut at .6", lambda X: ((X[:, RAM] + 1) / 2 > 0.6).long(), 2, False),
                 ("memory as read only, 5 bins", lambda X: cut((X[:, RAM] + 1) / 2, 5, 0.2, 1.0), 5, False),
                 ("memory less hers only, 5 bins", lambda X: cut(part(X), 5), 5, False))
+        if os.environ.get("EQUAL"):                                     # plan 30.2: can a column of EQUAL weights carry it?  (the composer's
+            dif = lambda X: X[:, RAM] - X[:, 106]                       # linear cell is a sum or a difference of two columns, as she reads them)
+            rows = tuple((f"memory - held as read, cut at {t:+.1f}", (lambda t: lambda X: (dif(X) > t).long())(t), 2, False) for t in (-0.5, 0.0, 0.5, 1.0)) \
+                + (("memory - held as read, 5 bins", lambda X: cut(dif(X), 5, -2.0, 2.0), 5, False),)
     for label, many, k, shuffle in rows:
         w, g, kk, nz = (copy.deepcopy(ex.get(q)) for q in ("world", "rng", "kicks", "noise"))
         gen = torch.Generator().manual_seed(body.seed)
