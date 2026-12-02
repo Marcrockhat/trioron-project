@@ -1,0 +1,13 @@
+# call_s1_resp3_canon: seed 1, 100 fetal days, the last 30 choosing; classes {'ear': 15, 'soma': 9, 'kin': 17}, body sense in use over her choosing days 9; pairs known 1.00; classes at the first / last choosing day 2 / 9; seconds a day 6.8
+  she chooses (her body, living)     last 10 lived days 0.803 (0.271 + 0.532)  acts 0.04 / 0.04 / 0.08 | 20 unseen days 0.377 (0.315 + 0.062)  acts 0.02 / 0.02 / 0.06 | held back 0.051, started 0.007 of moments
+  response rule: {'cuts': 8, 'divided': 0, 'cells': 6}; cells across two columns (column, column, weights): [(5, 39, (1.0, -0.33)), (39, 75, (0.33, 1.0)), (6, 39, (0.5, 1.0)), (24, 75, (1.0, 0.5)), (10, 75, (0.5, -1.0)), (5, 10, (1.0, -0.33))]; classes by moments of her last 10 days: [210, 188, 147, 142, 95, 76, 57, 45, 0]
+    cut at sitting 201: node 0 (118 leaves), column 81 = columns 5, 39 weights (1.0, -0.33), cut 574, score 3.7 over bar 3.6
+    cut at sitting 203: node 235 (1 leaves), column 82 = columns 39, 75 weights (0.33, 1.0), cut 726, score 4.0 over bar 3.6
+    cut at sitting 205: node 238 (1 leaves), column 83 = columns 6, 39 weights (0.5, 1.0), cut 518, score 3.3 over bar 2.9
+    cut at sitting 207: node 239 (1 leaves), column 84 = columns 24, 75 weights (1.0, 0.5), cut 708, score 4.4 over bar 2.9
+    cut at sitting 207: node 237 (1 leaves), column 85 = columns 10, 75 weights (0.5, -1.0), cut 415, score 3.2 over bar 3.0
+    cut at sitting 209: node 242 (1 leaves), column 86 = columns 5, 10 weights (1.0, -0.33), cut 558, score 3.8 over bar 2.7
+    cut at sitting 215: node 245 (1 leaves), column 82, cut 732, score 2.5 over bar 1.9
+    cut at sitting 217: node 247 (1 leaves), column 84, cut 704, score 2.3 over bar 1.8
+    membership (column, moments of her last 10 days under the cut, share in a class on their own side): [(81, 960, 0.684), (82, 772, 0.468), (83, 651, 0.894), (84, 651, 0.528), (85, 121, 0.628), (86, 441, 0.848), (82, 294, 0.422), (84, 152, 0.355)]
+  urges when she felt nothing: 17, carried out 1.00; acts a day 14.5

@@ -3465,3 +3465,32 @@ Rocky, s077, to Chloe's proposal of §32.8 ((a) as the repair, (b) checked read-
 two cuts. lived: root cut (39, 74; 1, −.33; 5.8 over 4.2), membership .41 for the first
 cut, .61, .82 for later ones. Three days say little: §32.8's broken cell also showed .95
 on day 3.
+
+**The trial (Q only, four seeds, 30 days, one body per seed and repair; logs
+`resp3_s{n}_{canon,lived}_{live,read}_s077.log`). What she feels, lower is better:**
+
+| | lived / unseen, mean of 4 | unseen per seed | lived per seed | classes | cuts |
+|---|---|---|---|---|---|
+| Numa rule (§27.10) | .426 / .392 | .395 .331 .389 .451 | | 123–128 | |
+| Q as first tried (§32.8) | .409 / .471 | .404 .787 .366 .326 | | 17, 7, 7, 9 | 16, 6, 6, 8 |
+| **Q, canon (a)** | **.478 / .362** | .406 .377 .373 .290 | .415 .803 .482 .210 | 9, 9, 10, 8 | 8, 8, 9, 7 |
+| **Q, lived (b)** | **.462 / .378** | .385 .355 .369 .402 | .408 .669 .481 .290 | 12, 7, 9, 10 | 11, 6, 8, 9 |
+| two given classes (the mark) | .292 / .235 | | | 2 | |
+
+- **Neither repair reaches the mark.** On unseen days both are a little under the Numa
+  rule in the mean (.362, .378 against .392) with 7–12 classes instead of 125, but canon
+  is better than Numa on two seeds of four and its mean rests on seed 3 (.290 against
+  .451). On lived days both are worse in the mean, from seed 1 (.803, .669). One body per
+  seed: the two repairs cannot be told apart, nor either from the Numa rule.
+- **Membership on its own side of the first cut, last 10 days:** canon .90, .68, .50, .17;
+  lived .10, .54, .51, 1.00. With the cell's column right, the first cut is held on about
+  half the bodies and lost (near .5) on the other half. A share far BELOW one half (.17,
+  .10) means her two classes do separate the sides, with the sides exchanged since the
+  cut; how they come to be exchanged is not diagnosed.
+- **So the cell's column was a real defect and not the whole cause.** What remains is
+  reading (3) of §32.8: a class is the nearest template over all 82–87 columns, and a cut
+  made on one column is held only where her other columns go with it.
+- All six cells were spent again on every body but one (canon, seed 3: five); the
+  narrow-cut problem was not addressed here.
+- Seed 3 under canon lived at .210, under the mark (.292) and level with the reader (.214).
+  One body.
