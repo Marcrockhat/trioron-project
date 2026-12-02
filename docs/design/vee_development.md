@@ -3426,3 +3426,42 @@ Chain `copies/resp2_trial_s076.sh`; bodies `call_s{0..3}_resp2_{q,p}`; logs
   stricter bar, or cuts must stop being proposed below a floor; and the six cells should
   not be spent on near-copies of one quantity. (3) Only then, whether membership (nearest
   template over all columns) holds a cut made on one.
+
+### 32.9 The cell's column made the quantity searched: two repairs, tried (s077; throwaway copies only)
+Rocky, s077, to Chloe's proposal of §32.8 ((a) as the repair, (b) checked read-only first):
+"Okay try that."
+
+**The read-only check first (no body saved; scratch script, not kept).**
+- On `call_s0_resp2_q` (six cells): each cell's lived column equals `spec.pockets` of her
+  receptors' pockets in each moment's OWN frame, to 0.00 pockets. So what a cell lives is
+  the same composition over per-moment pockets; her canonical and per-moment pockets
+  differ by 98–173 of 1,000 on average.
+- On the four day-70 bodies, the root search with pairs scored as a cell would live them
+  (single columns unchanged):
+
+  | seed | as first tried (canonical): best over bar | as a cell lives it: best over bar | the canonical winner as lived; same side of its cut |
+  |---|---|---|---|
+  | 0 | 5.92 over 3.71 (39, 74; 1, −.5) | 5.78 over 4.21 (39, 74; 1, −.33) | 5.54; .70 |
+  | 1 | 3.70 over 3.58 (5, 39; 1, −.33) | 3.69 over 3.50 (5, 24; 1, −1) | 3.26; .73 |
+  | 2 | 5.25 over 2.99 (5, 39; 1, −.5) | 4.66 over 3.20 (6, 39; 1, .33) | 4.32; .79 |
+  | 3 | 4.46 over 3.36 (5, 24; .33, −1) | 4.11 over 2.97 (5, 39; 1, −1) | 2.87; .74 |
+
+  The cut is found above its bar on every seed either way; a little lower as lived, and on
+  three seeds on another pair. (b) is possible.
+
+**Built, both opt-in (`Response(cell=...)`, `fetal_choose.py RCELL=canon|lived`; unset = as §32.8):**
+- **canon (a):** `MixedStreamController._composed`: with a response rule of `cell="canon"`
+  on the organ, `observe` and `pockets_of` read every composed column as the composition
+  over her canonical pockets; the tissue stays and is not read. This changes the learner
+  (rule 25, his yes above). It applies to every cell of that organ, not only this rule's.
+- **lived (b):** `mark` is handed her per-moment pockets and scores a pair as its cell
+  would live it; the two new classes' buffers get the cell's column as lived. No change to
+  the learner's stream. Known gap: classes OUTSIDE a cut node still get the new cell's
+  column back-filled from canonical pockets (`_register`); after a root cut there are none.
+- Suite: 175 pass, the four known v2 failures.
+
+**Seen before the trial (seed 0, 3 days, scratch copies deleted):** canon: root cut as
+§32.8 (39, 74; 1, −.5; 5.9 over 3.7), membership on its own side .88, .89 for the first
+two cuts. lived: root cut (39, 74; 1, −.33; 5.8 over 4.2), membership .41 for the first
+cut, .61, .82 for later ones. Three days say little: §32.8's broken cell also showed .95
+on day 3.

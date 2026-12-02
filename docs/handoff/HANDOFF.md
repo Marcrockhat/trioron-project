@@ -16,6 +16,16 @@ search and the new classes' buffers used (per-sample frames against canonical po
 for the first cut only .51–.83 of her moments are on the same side by both. So the trial
 tested the rule with a cell that does not carry the cut. No home was touched.
 
+## INTERIM NOTE (s077, 2026-12-03; this handoff is rewritten in full when the trial is read)
+- Rocky answered the first decision below: "Okay try that." The read-only check of (b)
+  passed on four seeds; both repairs are built opt-in (`RCELL=canon|lived`, commit
+  `4b4666b`, plan §32.9). **A chain is running:** `outputs/incubator/copies/
+  resp3_trial_s077.sh` (Q, four seeds, canon then lived, 30 days; bodies
+  `call_s{n}_resp3_{canon,lived}`; logs `resp3_s{n}_{canon,lived}_{live,read}_s077.log`,
+  `resp3_trial_chain_s077.log` ends `CHAIN DONE`). If it was killed, rerun the script: it
+  resumes each body from its own day. Do not edit `experiments/incubator/`,
+  `trioron/pcll/`, `trioron/organs/` while it runs. The result is NOT read yet.
+
 ## READ THIS FIRST (s077)
 - Read `docs/design/matron_rules.md` and `docs/design/vee_development.md` **§32** (the rule,
   signed), **32.7** (what was built; six things built where the draft was silent), **32.8**
