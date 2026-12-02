@@ -3239,3 +3239,46 @@ Rocky to 30.5: **"1. Yes. 2. Yes skip the fourth organ trial."**
   cut is found.
 - Not shown: that one kind of class is wrong. Shown: this measure, these bars, 70 kicker
   days plus 30.
+
+## 31. Can the cut be found from a kicker's days? (s075; read-only, no body saved)
+Rocky, to (c) fewer cuts with (b) a sharper measure, as read-only checks first: "Okay try that."
+`experiments/incubator/cut_probe.py` on `call_s{0..3}_court`; logs `cut_probe_s{n}_s075.log`.
+Her 70 kicker days as one class (6,720 moments; each act lived 180–290 times).
+
+### 31.1 What was tried
+- **(c) Fewer cuts:** only the columns of her body sense that her own acts change (the next
+  moment differs after an act from after staying still, by 5 standard errors). That is 14–15
+  of 81 on every seed: memory (69), load (72, 74: work), her own memory (90), the six
+  columns of what she just did (100–105), held (106), marks (107), her feelings (141, 142).
+- **(b) Sharper:** hold against let go (the two acts against each other) instead of each
+  act against still; and a look ahead of 8 or 24 moments instead of 96.
+- **The bar is not chosen.** Her columns are shifted in time against her acts and what
+  followed, 20 times; the bar is the best score any such search reached. Score of a cut as
+  in 30.6: the least over her even and odd days, both pointing the same way.
+
+### 31.2 Read (score / bar; four seeds)
+| search | seed 0 | seed 1 | seed 2 | seed 3 |
+|---|---|---|---|---|
+| as built in §30: look ahead 96, act against still, all 81 columns | 2.6 / 3.5 | 2.4 / 2.8 | 2.5 / 3.6 | 2.4 / 2.6 |
+| look ahead 8, hold against let go, her columns singly | 4.8 / 3.3 | 3.1 / 3.1 | 3.9 / 2.2 | 2.9 / 2.6 |
+| the same, pairs of her columns | **5.9 / 3.7** | **3.7 / 3.4** | **5.3 / 2.9** | **4.5 / 3.3** |
+| — the pair that wins | held, fullness | memory, held | memory, held | memory, own memory |
+| — memory with held, its best weight | 5.6 | 3.7 | 5.3 | 4.4 |
+| the reader's own cut, same measure | 5.7 | 3.6 | 5.2 | 4.7 |
+
+- **As built in §30 the search finds nothing on any seed** (under its own null bar). That is
+  why §30 failed.
+- **Looking 8 moments ahead, hold against let go, among pairs of the columns her acts
+  change, the cut is found on all four seeds**, above the bar; narrowly on seed 1. On three
+  seeds the winning pair is memory with what she holds (column 90, her own memory, rises
+  with each thing held: the same quantity). On seed 0 it is held with fullness, and memory
+  with held is a close second (5.6), well above the bar.
+- The weight found is memory 1 to held −.33 or −.5: memory LESS what she holds. The
+  reader's quantity, found from her own days.
+- A look ahead of 24 is between; 96 fails with either measure. Single columns clear the
+  bar on two or three seeds only.
+- Limits: 20 shifts make a bar of about 1 in 20; six searches were read per seed and the
+  best is reported, though the same one wins on all four; seed 1 is narrow; "hold against
+  let go" was GIVEN by Chloe — she would have to find which acts oppose (the probe's own
+  table shows it: hold and let go are the two acts that move column 106 opposite ways);
+  everything is taken as one class, which is not how her organ holds its 112.

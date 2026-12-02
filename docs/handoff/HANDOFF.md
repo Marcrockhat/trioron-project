@@ -21,7 +21,7 @@ changed (only read; checksums).
 
 ## READ THIS FIRST (s076)
 - Read `docs/design/matron_rules.md` and `docs/design/vee_development.md` **§25** (start
-  here), **§26** (the re-design, draft), **§27** (choosing), **§28** (division by consequence), **§29** (the classes are the limit), **§30** (one kind of class: built, tried, failed; read 30.6–30.7), then §24, §14, §13, §12, §8.
+  here), **§26** (the re-design, draft), **§27** (choosing), **§28** (division by consequence), **§29** (the classes are the limit), **§30** (one kind of class: built, tried, failed; read 30.6–30.7), **§31** (the cut can be found), then §24, §14, §13, §12, §8.
 - **One living organism, on this PC only, uncommitted:** `outputs/incubator/xofie/` — Xofie
   ("she"), 100 days old, held at fetal day 70, stage file `fetal`, never addressed. Ear 188
   classes, body sense 2,094, sense of change 447; `body.pt` 212 MB, untouched since
@@ -255,16 +255,23 @@ from the draft are listed in §30.6 (his to reverse). Bodies `call_s{0..3}_resp_
   days with this measure is not possible at an honest bar.
 - Tests: 172 pass, the four known v2 failures.
 
+## 1l. Can the cut be found from a kicker's days? Yes, with a shorter look and fewer cuts (§31; read-only)
+Rocky: "Okay try that." `experiments/incubator/cut_probe.py` on `call_s{0..3}_court`.
+- As built in §30 (96 ahead, act against still, all columns) the search is under its own
+  null bar on every seed. Looking 8 moments ahead, hold against let go, among PAIRS of the
+  14–15 columns her acts change: found above the bar on all four seeds (5.9/3.7, 3.7/3.4,
+  5.3/2.9, 4.5/3.3); on three the pair is memory with what she holds, weight 1 to −.33/−.5,
+  on seed 0 a close second. The bar is the best of 20 time-shifted searches, not chosen.
+- Given by Chloe, not found by her: that hold and let go oppose. One class, not her 112.
+
 ## NEXT (s076)
-1. Nothing is running. For Rocky, after §30.7: how she gets enough evidence to find where
-   the response changes. Offered by Chloe, none drafted: (a) more lived acts before judging
-   (more urges than 1 in 6, or many more days); (b) a sharper measure (hold and let go as
-   one opposed pair; a shorter look ahead for the search than for the ledger); (c) fewer
-   cuts tried (only columns her acts change, or that change before her feelings do), so a
-   lower bar is honest; (d) do not fold what is not known to differ (keeps her 112 classes,
-   and then DA has no evidence: needs (a)). Also his: whether `response.py` and
-   `consequence` in `fourth.py` stay in the tree. Still open: the emptiness rate 96, sharp
-   organs, feelings from the fetal stage only (§26.10); BA, BC, BE.
+1. Nothing is running. For Rocky: re-draft §30's rule on §31 (rule 25, his yes): the search
+   looks 8 ahead; only columns her acts change; acts that move one column opposite ways are
+   set against each other (found, not given); the bar from time-shifted searches; the cell
+   is grown for the ORGAN from all her moments, not per class. Open in it: how her 112
+   classes come to use the new column (DC's folding failed, §30.6); the ledger still looks
+   96 ahead. Also his: whether `response.py` and `consequence` in `fourth.py` stay. Still
+   open: the emptiness rate 96, sharp organs, feelings from the fetal stage only; BA, BC, BE.
 2. To repeat: `AIM=1 VEE_HOME=outputs/incubator/copies/call_s0_court python3
    experiments/incubator/fetal_choose.py needs` (40 s, read-only); `minds` likewise;
    `bash outputs/incubator/copies/worth_trial_s075.sh`; `... call_s0_worth_does ... read`.
@@ -274,6 +281,7 @@ from the draft are listed in §30.6 (his to reverse). Bodies `call_s{0..3}_resp_
    file is 3,000 lines and wants splitting; guards.
 
 ## Code changed this session
+- New `experiments/incubator/cut_probe.py` (read-only; ~10 min for four seeds); logs `cut_probe_s*_s075.log`.
 - New `trioron/organs/response.py`; `trioron/pcll/mixed.py`: `self.response`, `_respond` (opt-in; unset = unchanged path; mixed.py now ~1,610 lines, further over the discipline); `fetal_choose.py`: `RESP`, `needs` `EQUAL=1`. Logs `resp_*_s075.log`. No test was written for response.py.
 - `trioron/organs/fourth.py`: opt-in `consequence` verdict (plan §28; unset = unchanged path). `fetal_choose.py`: `WORTH`, and mode `needs` (read-only, plan §29). Logs `worth_*_s075.log`, `needs_s*_s075.log`. Tests run after: 172 pass, four known v2 failures.
 - New: `experiments/incubator/fetal_choose.py` (2b in a calling world; copies only); logs
