@@ -3378,3 +3378,51 @@ search). Tests after: 175 pass (172 and the three new), the four known v2 failur
      her old tree (P makes no node for a "side").
   6. The ledger she chooses by is made at the start of a day; on the day a cut is carried
      out it still counts by the classes of the morning. One confused day per cut.
+
+### 32.8 The trial, run and read (s076; throwaway copies only; four seeds, one body per seed and arm)
+Chain `copies/resp2_trial_s076.sh`; bodies `call_s{0..3}_resp2_{q,p}`; logs
+`resp2_s{n}_{q,p}_{live,read}_s076.log`. As §27.10 otherwise (aimed urges, ledger of 96).
+
+| | lived / unseen, mean of 4 | per seed, unseen | body-sense classes at day 100 | cuts / cells |
+|---|---|---|---|---|
+| Numa rule (27.10) | .426 / .392 | .395 .331 .389 .451 | 123–128 | |
+| **Q** | **.409 / .471** | .404 .787 .366 .326 | 17, 7, 7, 9 | 16, 6, 6, 8 / 6 each |
+| **P** | **.483 / .448** | .470 .337 .511 .474 | 1381, 220, 785, 661 | 21, 2, 18, 19 / 6, 2, 6, 6 |
+| two given classes (29.2) | .292 / .235 | | 2 | |
+| the reader | .214 / .181 | | | |
+
+- **Neither arm reaches the mark, and neither is clearly better than the Numa rule.** Q is
+  level with it on lived days and worse on unseen days (seed 1 at .787: she is nearly still).
+  P is worse on both, as §29 forecast; its classes run to hundreds and the ledger knows
+  .07–.24 of its pairs.
+- **The first cut is found on day 1 on every seed**, on a pair: memory with held on seed 0
+  (39, 74; 1 to −.5), columns 5 with 39 on seeds 1 and 2, 5 with 24 on seed 3 (scores 5.9,
+  3.7, 5.3, 4.5 over bars 3.7, 3.6, 3.0, 3.4: §31's numbers).
+- **Cuts went on being found, most of them narrow.** All six cells were spent by day 7 on
+  every Q body, on different pairs each time; later cuts passed at 1.8 over 1.8, 2.2 over
+  2.1. The bar kept per node did not stop it: under Q every cut makes two NEW nodes, each
+  with a fresh bar from 20 shifts.
+- **Membership does not follow the cut.** Share of her last 10 days' moments in a class on
+  their own side of the first cut: .62, .45, .29, .21 (chance is .5; it was .95 on day 3 of
+  the smoke test).
+- **Why, found read-only after the trial (the first thing to settle):** a grown cell's
+  column as she LIVES it is not the quantity the cut was found on. The search and the
+  buffers of the two new classes use the cell's value computed from her canonical pockets
+  (`ComposerSpec.pockets`, the back-fill); the stream's column comes from the cell in the
+  forward path, which reads each moment in its own per-sample frame (65 of her body
+  sense's 81 receptors are continuous). Over her 30 choosing days, the two differ by 22–204
+  pockets of 1,000 on average per cell; their correlation is .00–.97; **for the first cut
+  only .67, .51, .55, .83 of her moments are on the same side by both.** `_register`'s
+  note that the composition is "a pure function" of the buffered pockets does not hold in
+  her body. Her body sense had grown no cell in 70 days (§30.1), so this was never seen.
+- **So this trial is not a verdict on §32.** It tested the rule with a cell that does not
+  carry the cut. What stands: the search finds the cut from her own days on four seeds, and
+  finds which acts oppose. What is not known: whether Q's two classes hold the cut and
+  direct her when the cell's column is the right one.
+- Chloe's reading, hers: three things are open, in this order. (1) The cell's lived column
+  must be the quantity searched: either the composed column is computed from canonical
+  pockets in the stream too, or the search is made on the forward-path values. The first
+  changes the learner (rule 25). (2) Narrow cuts after the first: each new node needs a
+  stricter bar, or cuts must stop being proposed below a floor; and the six cells should
+  not be spent on near-copies of one quantity. (3) Only then, whether membership (nearest
+  template over all columns) holds a cut made on one.

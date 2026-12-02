@@ -1,0 +1,24 @@
+# call_s3_resp2_p: seed 3, 100 fetal days, the last 30 choosing; classes {'ear': 13, 'soma': 661, 'kin': 21}, body sense in use over her choosing days 228; pairs known 0.12; classes at the first / last choosing day 176 / 661; seconds a day 51.3
+  she chooses (her body, living)     last 10 lived days 0.356 (0.231 + 0.125)  acts 0.05 / 0.05 / 0.17 | 20 unseen days 0.474 (0.208 + 0.266)  acts 0.04 / 0.04 / 0.15 | held back 0.003, started 0.102 of moments
+  response rule: {'cuts': 19, 'divided': 541, 'cells': 6}; cells across two columns (column, column, weights): [(5, 24, (0.33, -1.0)), (6, 39, (1.0, 0.5)), (6, 24, (0.33, 1.0)), (35, 39, (1.0, 1.0)), (5, 39, (1.0, -0.33)), (6, 39, (1.0, 0.33))]; classes by moments of her last 10 days: [49, 36, 35, 28, 28, 28, 27, 26, 23, 21, 20, 20]
+    cut at sitting 201: node 0 (120 leaves), column 81 = columns 5, 24 weights (0.33, -1.0), cut 486, score 4.5 over bar 3.4
+    cut at sitting 203: node 1 (150 leaves), column 82 = columns 6, 39 weights (1.0, 0.5), cut 395, score 3.0 over bar 2.9
+    cut at sitting 203: node 2 (26 leaves), column 83 = columns 6, 24 weights (0.33, 1.0), cut 515, score 3.7 over bar 3.1
+    cut at sitting 221: node 6 (152 leaves), column 84 = columns 35, 39 weights (1.0, 1.0), cut 382, score 3.6 over bar 3.0
+    cut at sitting 221: node 19 (39 leaves), column 85 = columns 5, 39 weights (1.0, -0.33), cut 513, score 3.7 over bar 3.1
+    cut at sitting 223: node 3 (212 leaves), column 84, cut 375, score 3.7 over bar 3.5
+    cut at sitting 223: node 35 (43 leaves), column 86 = columns 6, 39 weights (1.0, 0.33), cut 436, score 3.7 over bar 2.8
+    cut at sitting 225: node 8 (215 leaves), column 84, cut 375, score 3.7 over bar 3.0
+    cut at sitting 225: node 75 (63 leaves), column 5, cut 603, score 2.9 over bar 2.2
+    cut at sitting 227: node 11 (81 leaves), column 84, cut 188, score 2.4 over bar 2.1
+    cut at sitting 227: node 96 (76 leaves), column 5, cut 603, score 2.7 over bar 2.3
+    cut at sitting 229: node 50 (80 leaves), column 84, cut 188, score 2.5 over bar 2.4
+    cut at sitting 231: node 73 (84 leaves), column 84, cut 188, score 2.3 over bar 2.2
+    cut at sitting 233: node 80 (92 leaves), column 84, cut 188, score 2.5 over bar 2.2
+    cut at sitting 235: node 106 (108 leaves), column 5, cut 516, score 2.4 over bar 2.1
+    cut at sitting 237: node 32 (146 leaves), column 84, cut 375, score 2.9 over bar 2.5
+    cut at sitting 237: node 195 (49 leaves), column 24, cut 595, score 2.7 over bar 2.1
+    cut at sitting 239: node 128 (179 leaves), column 84, cut 376, score 3.2 over bar 2.3
+    cut at sitting 243: node 205 (64 leaves), column 84, cut 375, score 2.2 over bar 2.1
+    membership (column, moments of her last 10 days under the cut, share in a class on their own side): []
+  urges when she felt nothing: 40, carried out 0.93; acts a day 25.8

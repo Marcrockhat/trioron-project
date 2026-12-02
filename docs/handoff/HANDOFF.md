@@ -2,37 +2,37 @@
 
 **Session date:** 2026-12-02
 **Session number:** 076
-**Session title:** The response rule of plan §32 built (search at nodes of her class tree; Q and P); smoke-tested; the four-seed trial is RUNNING as this is written
+**Session title:** The response rule of plan §32 built and tried on four seeds (Q and P): neither reaches the mark; found why the trial is not a verdict: a grown cell's lived column is not the quantity the cut was found on
 
-**Summary.** §32 was signed in s075 and not built. This session built it: the search of
-§31 made hers inside `trioron/organs/response.py`, Q and P carried out by
-`MixedStreamController._respond`, `fetal_choose.py RESP=q|p`, a test of the search. On the
-day-70 bodies the rule's own search reproduces §31 (seed 0: 5.9 over a bar of 3.7, memory
-with held at 1 to −.5). A 3-day smoke test of both arms ran clean; under Q 95 % of her
-moments fell in a class on their own side of the first cut. The trial of §32.4 (four seeds,
-Q then P, 30 days, copies of `call_s{0..3}_court`) was started and is **not read yet**.
-No home was touched; only copies lived.
+**Summary.** §32 was signed in s075 and not built. This session built it (the search of
+§31 inside `trioron/organs/response.py`; Q and P in `MixedStreamController._respond`;
+`fetal_choose.py RESP=q|p`; a test) and ran §32.4's trial: copies of the four day-70
+bodies, 30 days, Q and P. Lived / unseen, mean of four seeds: **Q .409 / .471, P .483 /
+.448**; Numa rule .426 / .392; the mark (two given classes) .292 / .235. The first cut is
+found on day 1 on every seed, but membership does not follow it (.21–.62 of moments on
+their own side at the end). A read-only check after the trial found the cause to settle
+first: the cell grown for a cut gives, in the stream, a different value from the one the
+search and the new classes' buffers used (per-sample frames against canonical pockets);
+for the first cut only .51–.83 of her moments are on the same side by both. So the trial
+tested the rule with a cell that does not carry the cut. No home was touched.
 
 ## READ THIS FIRST (s077)
 - Read `docs/design/matron_rules.md` and `docs/design/vee_development.md` **§32** (the rule,
-  signed; **32.7** what was built and the six things built where the draft was silent),
-  then §31, §30.6–30.7, §29, §27.10, §26, §25.
-- **A chain may still be running or may have been killed:** `outputs/incubator/copies/
-  resp2_trial_s076.sh`, log `outputs/incubator/resp2_trial_chain_s076.log` (ends `CHAIN
-  DONE`). Per body: `resp2_s{n}_{q,p}_live_s076.log` (30 choosing days) and
-  `..._read_s076.log`. Bodies `copies/call_s{0..3}_resp2_{q,p}`. The chain resumes where it
-  stopped if started again (each body keeps its day). Check `pgrep -af fetal_choose` first;
-  one heavy process at a time.
+  signed), **32.7** (what was built; six things built where the draft was silent), **32.8**
+  (the trial and why it is not a verdict), then §31, §30.6–30.7, §29, §27.10, §26, §25.
+- **Nothing is running.** The chain ended `CHAIN DONE`.
 - **One living organism, on this PC only, uncommitted:** `outputs/incubator/xofie/` — Xofie
   ("she"), 100 days old, held at fetal day 70, stage file `fetal`, never addressed.
   `body.pt` 212 MB, untouched since 2026-11-27 19:24. Not read this session.
 - **Three retired, never delete, overwrite or refit:** `wile/`, `weiss/`, `vee/`.
-- Copies under `outputs/incubator/copies/` are throwaways, not organisms (about 20 GB).
-  She cannot be moved to another PC by git.
+- Copies under `outputs/incubator/copies/` are throwaways, not organisms (about 22 GB).
+  New: `call_s{0..3}_resp2_{q,p}`, chain `resp2_trial_s076.sh`. She cannot be moved to
+  another PC by git.
 
 ## Rocky's words this session (s076)
-- "Chloe, lets continue our work." Nothing else yet: the build followed his s075 signature
-  ("All for your suggestion." to RA–RE and Q with P as an arm).
+- "Chloe, lets continue our work." Nothing else: the build and the trial followed his s075
+  signature ("All for your suggestion." to RA–RE and Q with P as an arm). He has not yet
+  read §32.7 or §32.8.
 
 ## 1. What was built (plan §32.7)
 - `trioron/organs/response.py`: `moved` (RA, RB: the columns her acts change; which acts
@@ -52,7 +52,7 @@ No home was touched; only copies lived.
   single column, at most 6 cells; under P the search goes on at the cut node's children in
   her old tree; the ledger is one day behind on the day of a cut.
 
-## 2. What was seen before the trial (one body, seed 0, 3 days; scratch copies, deleted)
+## 2. Seen before the trial (one body, seed 0, 3 days; scratch copies, deleted)
 - RA finds by itself: hold opposes let go, mark opposes wipe; work is scored against still.
 - Day 1, both arms: root cut on columns 39, 74 (memory, held), weights 1 to −.5.
 - Q: body sense 111 classes → 2 → 4 → 6 in three days; membership on its own side .95,
@@ -61,13 +61,33 @@ No home was touched; only copies lived.
   same cut again and grew a second cell of the same quantity.
 - These were with the bar NOT yet kept per node; the trial runs with it kept.
 
-## 3. The marks the trial is read against (mean of four seeds, lived / unseen)
-Two given classes (§29) **.292 / .235**; Numa rule (§27.10) .426 / .392; the reader
-.214 / .181; one class .822 / .772; §30's arms .435–.748 / .405–.764.
-Read also (§32.4): the day of the first cut and its columns; classes; the share of moments
-on their side of each cut; cells grown. One body per seed and arm.
+## 3. The trial (plan §32.8; one body per seed and arm; logs `resp2_s{n}_{q,p}_{live,read}_s076.log`)
+- Lived / unseen, mean of four seeds: **Q .409 / .471** (unseen per seed .404 .787 .366
+  .326; classes 17, 7, 7, 9); **P .483 / .448** (.470 .337 .511 .474; classes 1381, 220,
+  785, 661). Numa rule .426 / .392; two given classes .292 / .235; reader .214 / .181.
+- First cut on day 1 on every seed, on a pair (scores 5.9, 3.7, 5.3, 4.5 over bars 3.7,
+  3.6, 3.0, 3.4); memory with held on seed 0, columns 5 with 39 on seeds 1 and 2, 5 with
+  24 on seed 3.
+- Cuts went on, most narrow (1.8 over 1.8); all six cells spent by day 7 on every Q body.
+  The bar kept per node does not stop it: every Q cut makes two new nodes with fresh bars.
+- Membership on its own side of the first cut, last 10 days: .62, .45, .29, .21.
+- **The cause to settle first (read-only, after the trial):** `ComposerSpec.pockets` on her
+  canonical pockets (used by the search, by `_register`'s back-fill and by the two new
+  classes' buffers) and the cell's own column in the stream (forward path, per-sample
+  frames; 65 of 81 body-sense receptors are continuous) differ by 22–204 pockets of 1,000
+  on average, correlation .00–.97; same side of the first cut for .67, .51, .55, .83 of
+  her moments. Her body sense had never grown a cell before, so it was never seen.
+- Not a verdict on §32. Stands: the search finds the cut and the opposed acts from her own
+  days on four seeds. Not known: whether Q's classes hold a cut when the cell is right.
 
 ## Decisions waiting on Rocky
+- **First (rule 25):** how the cell's lived column is made the quantity searched: (a) the
+  composed column computed from canonical pockets in the stream too (changes the learner,
+  `mixed.py observe` / `pockets_of`), or (b) the search made on the forward-path values
+  (no change to the learner; the cut is then on what she lives). Chloe proposes (a) as the
+  honest repair and would check (b) read-only first, since it costs nothing.
+- Then: a stricter bar for nodes made by a cut, and no cell for a near-copy of a quantity
+  she already has.
 - The six things of §32.7 (above), his to reverse.
 - Whether `consequence` in `fourth.py` (§28) stays.
 - BA–BE (§26.8): the emptiness rate 96, sharp organs, feelings from the fetal stage only
@@ -77,19 +97,20 @@ on their side of each cut; cells grown. One body per seed and arm.
   throwaways. Z, W, X, V, T, Q, R, S, F1–F5: as in the s074 handoff (`ac34bfb`).
 
 ## Open / not diagnosed
-1. Whether a composed cell's column in the forward path equals the back-filled one for her
-   body sense (per-sample frames): not checked; the membership shares above suggest it holds.
-2. Whether empty classes shape learning; why Weiss stopped; why the fold (§11.12) did not
+1. Whether the same gap between forward path and back-fill exists in the ear and the sense
+   of change (their coherence cells, if any were grown): not checked.
+2. Why membership fell below one half on seeds 2 and 3 (.29, .21) and not merely to it.
+3. Whether empty classes shape learning; why Weiss stopped; why the fold (§11.12) did not
    earn a place; from s074: the blurred ear's first division failing in a third of raisings.
 
 ## NEXT (s077)
-1. If the chain finished: read the eight `resp2_*_read_s076.log` and the live logs against
-   §3's marks; write §32.8 in the plan; bring it to Rocky as it is.
-   If it was killed: `bash outputs/incubator/copies/resp2_trial_s076.sh >>
-   outputs/incubator/resp2_trial_chain_s076.log 2>&1` resumes it.
+1. Rocky's answer on (a) or (b) above. The read-only check of (b): search on
+   `m.pockets_of(...)` columns of an existing `resp2_q` body's cells, and compare the cut.
 2. To repeat a read: `AIM=1 VEE_HOME=outputs/incubator/copies/call_s0_resp2_q python3
    experiments/incubator/fetal_choose.py read`. The search alone, read-only:
    `VEE_HOME=outputs/incubator/copies/call_s0_court python3 experiments/incubator/cut_probe.py`.
+   The check of the cell's column was a scratch script, not kept: compare
+   `q[:, F + k]` with `m.specs[k].pockets(q[:, :F])` for `q = m.pockets_of(...)`.
 3. Carried: the manual's phasecyte line; `mixed.py` (~1,650 lines) over the 500-line
    discipline; the plan file is 3,400 lines and wants splitting; guards.
 
