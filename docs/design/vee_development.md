@@ -3282,3 +3282,64 @@ Her 70 kicker days as one class (6,720 moments; each act lived 180–290 times).
   let go" was GIVEN by Chloe — she would have to find which acts oppose (the probe's own
   table shows it: hold and let go are the two acts that move column 106 opposite ways);
   everything is taken as one class, which is not how her organ holds its 112.
+
+## 32. The response rule, re-drafted on §31 (s075; DRAFT, not signed, nothing built)
+Rocky, to re-drafting §30's rule on what §31 found: "Okay. Go ahead." Rule 25: his yes
+before anything is built. Body sense only, opt-in, throwaway copies only. It replaces DA–DD
+of §30 inside `trioron/organs/response.py`; `_respond` in the learner changes little.
+
+### 32.1 The search (what §31 showed works, made hers)
+- **RA. Which acts oppose is found, not given.** Two acts oppose when they move one column
+  of her body sense opposite ways (each against staying still, 5 standard errors). In her
+  world that finds hold / let go (things held) and mark / wipe (marks). A cut is scored by
+  the difference between two opposed acts on each of its sides. An act with no opposite is
+  scored against still, as before.
+- **RB. Only the columns her acts change are cut** (the same 5 standard errors), singly and
+  in pairs at the weights of §30 (1:1, 2:1, 1:2, 3:1, 1:3, sum and difference).
+- **RC. The search looks 8 moments ahead.** The ledger she chooses by keeps 96.
+- **RD. The bar is not a number of mine.** Each search is repeated 20 times with her
+  columns shifted in time against her acts; a cut is accepted only above the best of those.
+  Score as §30.6 (even days and odd days, the same way round).
+- **RE. A winning pair becomes a real cell** (the composer's linear cell with its weight),
+  as §30; the cut is then on that cell's column.
+
+### 32.2 Where it searches, and what a found cut does to her classes — the open part
+Her classes are the leaves of one tree (every division since her first class). At the
+leaves the evidence is too thin (§30.6: 112 classes, 0–1 divisions). At the root it is
+enough (§31: all her moments). So the search is made at a NODE of her tree, over every
+moment under it, the largest nodes first, the root first of all. Then one of:
+- **Q. The node's leaves become the two sides of the cut.** Everything under the node is
+  replaced by two classes; the search goes on inside each, with its own moments, and cuts
+  again only above its own bar. Her body sense then holds exactly as many classes as
+  responses shown to differ: two after the first cut. This is §29's row (.292 / .235). **Its
+  cost: the 112 classes coherence made are gone from her body sense** (§29: they direct no
+  better than any 20). The ear and the sense of change are untouched.
+- **P. Each leaf under the node that straddles the cut is divided at it.** Nothing is lost;
+  the classes roughly double. §29 says this should fail (the cut crossed with held, 10
+  classes: .480, worse than her own 125), because the ledger thins.
+- Proposed: **Q**, as what "one kind of class" means; P run beside it as an arm, so the
+  choice is read and not argued.
+- No other folding: §30's DC ("what is not known to differ folds") is dropped. A cut once
+  made is not undone.
+
+### 32.3 Not changed, and not known
+- Not changed: how a moment finds its class (the nearest template, all columns). Measured
+  in §30.7: after a one-column cut 80–90% of moments fall on their side. Under Q the two
+  classes are large and mixed in every other column; whether membership follows the cut
+  well enough is the first thing the trial reads. If it does not, that is the next change,
+  and it is one to the learner's membership (rule 25 again).
+- Not known: whether a second cut is ever found inside a side; whether seed 1 (3.7 against
+  a bar of 3.4) finds its first; whether a look of 8, chosen as the best of three on these
+  same four seeds, holds on days not yet lived.
+- Before she kicks there are no acts and no search: her classes form by coherence as now.
+
+### 32.4 The trial proposed
+Copies of the four day-70 bodies, 30 days, as 27.10; arms Q and P. Beside them: Numa rule
+.426 / .392; two given classes .292 / .235 (the mark); reader .214 / .181. Read also: the
+day the first cut is found and on which columns; classes; the share of moments on their
+side of each cut; cells grown. One body per seed and arm.
+
+### 32.5 For Rocky
+- RA–RE: yes, no, or changed.
+- **Q or P** (or both as arms, as proposed). Q removes her body sense's present classes on
+  the copies it is tried on.

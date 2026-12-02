@@ -21,7 +21,7 @@ changed (only read; checksums).
 
 ## READ THIS FIRST (s076)
 - Read `docs/design/matron_rules.md` and `docs/design/vee_development.md` **§25** (start
-  here), **§26** (the re-design, draft), **§27** (choosing), **§28** (division by consequence), **§29** (the classes are the limit), **§30** (one kind of class: built, tried, failed; read 30.6–30.7), **§31** (the cut can be found), then §24, §14, §13, §12, §8.
+  here), **§26** (the re-design, draft), **§27** (choosing), **§28** (division by consequence), **§29** (the classes are the limit), **§30** (one kind of class: built, tried, failed; read 30.6–30.7), **§31** (the cut can be found), **§32** (the rule re-drafted, not signed), then §24, §14, §13, §12, §8.
 - **One living organism, on this PC only, uncommitted:** `outputs/incubator/xofie/` — Xofie
   ("she"), 100 days old, held at fetal day 70, stage file `fetal`, never addressed. Ear 188
   classes, body sense 2,094, sense of change 447; `body.pt` 212 MB, untouched since
@@ -264,14 +264,20 @@ Rocky: "Okay try that." `experiments/incubator/cut_probe.py` on `call_s{0..3}_co
   on seed 0 a close second. The bar is the best of 20 time-shifted searches, not chosen.
 - Given by Chloe, not found by her: that hold and let go oppose. One class, not her 112.
 
+## 1m. The response rule re-drafted on §31: DRAFT §32, not signed, nothing built
+Rocky: "Okay. Go ahead." RA opposed acts found (move one column opposite ways); RB only
+columns her acts change; RC search looks 8 ahead (ledger keeps 96); RD bar from 20
+time-shifted searches; RE a winning pair becomes a cell. Search at a NODE of her class tree,
+root first. A found cut then: Q the node's leaves become its two sides (her 112 coherence
+classes go), or P each leaf that straddles it is divided. Proposed Q, with P as an arm.
+
 ## NEXT (s076)
-1. Nothing is running. For Rocky: re-draft §30's rule on §31 (rule 25, his yes): the search
-   looks 8 ahead; only columns her acts change; acts that move one column opposite ways are
-   set against each other (found, not given); the bar from time-shifted searches; the cell
-   is grown for the ORGAN from all her moments, not per class. Open in it: how her 112
-   classes come to use the new column (DC's folding failed, §30.6); the ledger still looks
-   96 ahead. Also his: whether `response.py` and `consequence` in `fourth.py` stay. Still
-   open: the emptiness rate 96, sharp organs, feelings from the fetal stage only; BA, BC, BE.
+1. Nothing is running. For Rocky: §32.5 — RA–RE yes / no / changed; Q or P (or both as
+   arms). Rule 25: nothing of §32 is built until he says so. On his yes: rewrite
+   `trioron/organs/response.py` (the §30 rule in it failed and is replaced), adapt
+   `_respond`, chain as `resp_trial_s075.sh`. Also his: whether `consequence` in `fourth.py`
+   stays. Still open: the emptiness rate 96, sharp organs, feelings from the fetal stage
+   only; BA, BC, BE.
 2. To repeat: `AIM=1 VEE_HOME=outputs/incubator/copies/call_s0_court python3
    experiments/incubator/fetal_choose.py needs` (40 s, read-only); `minds` likewise;
    `bash outputs/incubator/copies/worth_trial_s075.sh`; `... call_s0_worth_does ... read`.
