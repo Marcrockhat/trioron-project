@@ -97,9 +97,13 @@ def moved(c: torch.Tensor, act: torch.Tensor, n_acts: int):
 
 
 class Response:
-    def __init__(self, mode: str = "q") -> None:
-        assert mode in ("q", "p")
+    def __init__(self, mode: str = "q", cell: str = "") -> None:
+        assert mode in ("q", "p") and cell in ("", "canon", "lived")
         self.active, self.mode, self.seed = True, mode, 0
+        # a grown cell reads its two receptors in each moment's OWN frame, the search (as first built, "") in her canonical
+        # frame: not the same quantity (plan §32.8).  "canon": the learner reads the cell's column from canonical pockets
+        # too.  "lived": the search scores a pair as its cell would live it (``mark`` is handed ``raw``).
+        self.cell = cell
         self.cut_nodes: set = set()    # nodes of her class tree already cut by this rule
         self.bars: dict = {}           # node -> the best score any time-shifted search at it has reached, over all days
         self.cuts: list = []           # every cut carried out (the learner writes it): node, column, cut, cell, kids, score, bar
@@ -109,10 +113,14 @@ class Response:
     def clear(self) -> None:
         self.proposals: list = []      # dict(node, col | None, spec | None, cut in pockets, score, bar, sides=(pockets below, above))
 
-    def mark(self, m, q: torch.Tensor, cls: torch.Tensor, act: torch.Tensor, gain: torch.Tensor, half: torch.Tensor, n_acts: int) -> None:
+    def mark(self, m, q: torch.Tensor, cls: torch.Tensor, act: torch.Tensor, gain: torch.Tensor, half: torch.Tensor, n_acts: int, raw=None) -> None:
         """``q`` [N, columns] her pockets at each lived moment, ``cls`` its class (index into ``m.classes``), ``act`` the act
-        that followed, ``gain`` what followed that act, ``half`` 0 / 1 = an even / odd day of hers."""
+        that followed, ``gain`` what followed that act, ``half`` 0 / 1 = an even / odd day of hers; ``raw`` [N, receptors]
+        her receptors' pockets in each moment's own frame (needed when cell = "lived")."""
         self.clear()
+        lived = self.cell == "lived"
+        assert not lived or raw is not None
+        co = (raw / N_QUANTA - 0.5).float() if lived else None
         F = len(m.receptor_ids)
         c, gain = (q / N_QUANTA - 0.5).float(), gain.float()
         cols, self.pairs = moved(c, act, n_acts)
@@ -142,7 +150,8 @@ class Response:
             searched += 1
             R = torch.isin(cls, torch.tensor(sorted(fs))).nonzero().flatten()
             v, a, g, h = c[R], act[R], gain[R], half[R]
-            V = torch.cat([v[:, cols]] + ([torch.stack([s.value(v[:, s.i], v[:, s.j]) for s in specs], 1)] if specs else []), 1)
+            u = co[R] if lived else v                      # what a pair's cell would read
+            V = torch.cat([v[:, cols]] + ([torch.stack([s.value(u[:, s.i], u[:, s.j]) for s in specs], 1)] if specs else []), 1)
             score, cut = search(V, a, g, h, self.pairs)
             b = int(score.argmax()); s, bar = float(score[b]), self.bars.get(cand[fs], 0.0)
             for _ in range(NULL if s > bar else 0):        # RD; stopped at the first shifted search that reaches her score
@@ -158,6 +167,8 @@ class Response:
             self.proposals.append({"node": cand[fs], "col": None if spec is not None else cols[b], "spec": spec,
                                    "cut": float(N_QUANTA * (cut[b] - lo) / (hi - lo)), "score": s, "bar": bar,
                                    "sides": (q[R[~side][-BUF:]].clone(), q[R[side][-BUF:]].clone())})
+            if lived and spec is not None:                 # the new cell's column of the two sides, as she will live it
+                self.proposals[-1]["lived"] = tuple(spec.pockets(raw[R[w][-BUF:]].float()) for w in (~side, side))
             taken |= fs
 
     def follows(self, m, q: torch.Tensor, cls: torch.Tensor) -> list:

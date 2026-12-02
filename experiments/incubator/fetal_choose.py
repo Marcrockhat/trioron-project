@@ -48,6 +48,8 @@ WORTH, ZP, MINP = E("WORTH", ""), 3.0, 5    # plan 28: "" = divisions as before;
 RESP = E("RESP", "")                        # plan 32: her body sense's classes are cut where the response changes; "q" the leaves under
 # the node cut become its two sides, "p" each leaf that straddles the cut is divided (plan 30's a|ac|abc: git 65517f5)
 assert RESP in ("", "q", "p")
+RCELL = E("RCELL", "")                      # plan 32.9: "canon" a grown cell's column is read from her canonical pockets; "lived" the search
+assert RCELL in ("", "canon", "lived")      # scores a pair as its cell would live it; "" as first tried (32.8)
 AIM = E("AIM", 0)                           # 1 = urges aimed at the pair she has lived least (plan 27.10)
 NA, RAM = len(ACTIONS), 69
 NEEDS = len(sys.argv) > 1 and sys.argv[1] == "needs"
@@ -177,13 +179,14 @@ def respond(body, X, A, felt) -> str:
     from trioron.pcll import N_QUANTA
     import math
     m = body.soma.mixed
-    if getattr(m, "response", None) is None: m.response = Response(mode=RESP)
+    if getattr(m, "response", None) is None: m.response = Response(mode=RESP, cell=RCELL)
     q = m.pockets_of(body.seen("soma", body.part("soma", X)))
+    own = m.substrate.scheduler._last_receptor_q.clone()
     cls = m._margins(torch.exp(1j * 2 * math.pi * q / N_QUANTA))[0]
     N = len(felt) - LOOK
     cs = torch.cat([torch.zeros(1), felt.cumsum(0)])
     r = m.response
-    r.mark(m, q[:N], cls[:N], A[1:N + 1], (cs[LOOK + 1:] - cs[1:N + 1]) / LOOK - felt[:N], (torch.arange(N) // PER_DAY) % 2, NA)
+    r.mark(m, q[:N], cls[:N], A[1:N + 1], (cs[LOOK + 1:] - cs[1:N + 1]) / LOOK - felt[:N], (torch.arange(N) // PER_DAY) % 2, NA, raw=own[:N])
     pr = lambda p: f"node {p['node']} " + (f"column {p['col']}" if p["spec"] is None else f"columns {p['spec'].i}, {p['spec'].j} weights {tuple(round(w, 2) for w in p['spec'].w)}") \
         + f" cut {p['cut']:.0f} score {p['score']:.1f} over bar {p['bar']:.1f} sides {len(p['sides'][0])} / {len(p['sides'][1])}"
     return (f", her acts change {len(r.cols)} columns, act pairs {[(ACTIONS[a], ACTIONS[b]) for a, b in r.pairs]}, searched (node, moments, score, bar) {r.tried}, "

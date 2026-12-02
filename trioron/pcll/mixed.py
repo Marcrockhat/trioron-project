@@ -282,9 +282,7 @@ class MixedStreamController:
         deposit(self.substrate.arena, self.receptor_ids, q)
         qc = None
         if self.composer_cells:
-            act = sched._last_activations[:, self.composer_cells]
-            qc = torch.stack([self.specs[k].quantize(act[:, k])
-                              for k in range(len(self.specs))], dim=1)
+            qc = self._composed(sched, q, sched._last_receptor_frame)
             deposit(self.substrate.arena,
                     torch.tensor(self.composer_cells), qc)
         frame = sched._last_receptor_frame
@@ -297,6 +295,20 @@ class MixedStreamController:
             self._flo = min(self._flo, float(frame[0].min()))
             self._fhi = max(self._fhi, float(frame[1].max()))
         return y
+
+    def _composed(self, sched, q: torch.Tensor, frame) -> torch.Tensor:
+        """The composed columns of one batch. As built [D14]: each cell's
+        forward-path activation through its static frame — the cell reads
+        its two receptors in each moment's OWN frame. Opt-in (plan §32.9,
+        Rocky s077; a response rule with cell = "canon"): the same
+        composition over the CANONICAL pockets, the quantity every search
+        and back-fill uses (the tissue stays; its column is read here)."""
+        if getattr(getattr(self, "response", None), "cell", "") == "canon":
+            qr = self._canonical(q, frame)
+            return torch.stack([s.pockets(qr) for s in self.specs], dim=1)
+        act = sched._last_activations[:, self.composer_cells]
+        return torch.stack([self.specs[k].quantize(act[:, k])
+                            for k in range(len(self.specs))], dim=1)
 
     def _canonical(self, q: torch.Tensor, frame) -> torch.Tensor:
         """Translate per-sample contrast pockets into the canonical frame
@@ -1310,10 +1322,11 @@ class MixedStreamController:
             kids = None
             if response.mode == "q":
                 sides = []
-                for q in p["sides"]:               # widen to today's columns
-                    q = torch.cat([q] + [s.pockets(q[:, :F]).unsqueeze(1)
-                                         for s in self.specs[q.shape[1] - F:]],
-                                  dim=1)
+                for x, q in enumerate(p["sides"]):   # widen to today's columns
+                    q = torch.cat([q] + [
+                        (p["lived"][x] if s == spec and p.get("lived")
+                         else s.pockets(q[:, :F])).unsqueeze(1)
+                        for s in self.specs[q.shape[1] - F:]], dim=1)
                     sides.append(torch.exp(1j * 2 * math.pi * q / N_QUANTA)
                                  .to(self.bufs[under[0]].dtype))
                 if min(len(z) for z in sides) < MIN_CHILD:
@@ -1648,7 +1661,6 @@ class MixedStreamController:
                              sched._last_receptor_frame)
         if not self.composer_cells:
             return qr
-        act = sched._last_activations[:, self.composer_cells]
-        qc = torch.stack([self.specs[k].quantize(act[:, k])
-                          for k in range(len(self.specs))], dim=1)
+        qc = self._composed(sched, sched._last_receptor_q,
+                            sched._last_receptor_frame)
         return torch.cat([qr, qc], dim=1)
