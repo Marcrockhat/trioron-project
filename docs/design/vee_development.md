@@ -3343,3 +3343,13 @@ side of each cut; cells grown. One body per seed and arm.
 - RA–RE: yes, no, or changed.
 - **Q or P** (or both as arms, as proposed). Q removes her body sense's present classes on
   the copies it is tried on.
+
+### 32.6 Signed (s075)
+Rocky to 32.5: **"All for your suggestion."** So: RA–RE yes; Q, with P run beside it as an
+arm. Not yet built: the session was closed here at his question whether a new one was
+needed. To build in s076, in this order: rewrite `trioron/organs/response.py` (the §30
+rule in it is replaced; `cut_probe.py` holds the working search: `contrast`, `scores`, the
+time-shift bar), adapt `MixedStreamController._respond` (Q: the leaves under a node are
+replaced by two classes whose buffers are her newest 400 moments on each side; P: each
+straddling leaf divided), `fetal_choose.py RESP=q|p`, a smoke test on a scratch copy, the
+tests, then the chain on four seeds.

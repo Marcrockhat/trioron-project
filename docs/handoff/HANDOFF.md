@@ -21,7 +21,7 @@ changed (only read; checksums).
 
 ## READ THIS FIRST (s076)
 - Read `docs/design/matron_rules.md` and `docs/design/vee_development.md` **§25** (start
-  here), **§26** (the re-design, draft), **§27** (choosing), **§28** (division by consequence), **§29** (the classes are the limit), **§30** (one kind of class: built, tried, failed; read 30.6–30.7), **§31** (the cut can be found), **§32** (the rule re-drafted, not signed), then §24, §14, §13, §12, §8.
+  here), **§26** (the re-design, draft), **§27** (choosing), **§28** (division by consequence), **§29** (the classes are the limit), **§30** (one kind of class: built, tried, failed; read 30.6–30.7), **§31** (the cut can be found), **§32** (the rule re-drafted, SIGNED, to build), then §24, §14, §13, §12, §8.
 - **One living organism, on this PC only, uncommitted:** `outputs/incubator/xofie/` — Xofie
   ("she"), 100 days old, held at fetal day 70, stage file `fetal`, never addressed. Ear 188
   classes, body sense 2,094, sense of change 447; `body.pt` 212 MB, untouched since
@@ -264,7 +264,7 @@ Rocky: "Okay try that." `experiments/incubator/cut_probe.py` on `call_s{0..3}_co
   on seed 0 a close second. The bar is the best of 20 time-shifted searches, not chosen.
 - Given by Chloe, not found by her: that hold and let go oppose. One class, not her 112.
 
-## 1m. The response rule re-drafted on §31: DRAFT §32, not signed, nothing built
+## 1m. The response rule re-drafted on §31: §32, signed ("All for your suggestion."), nothing built
 Rocky: "Okay. Go ahead." RA opposed acts found (move one column opposite ways); RB only
 columns her acts change; RC search looks 8 ahead (ledger keeps 96); RD bar from 20
 time-shifted searches; RE a winning pair becomes a cell. Search at a NODE of her class tree,
@@ -272,12 +272,16 @@ root first. A found cut then: Q the node's leaves become its two sides (her 112 
 classes go), or P each leaf that straddles it is divided. Proposed Q, with P as an arm.
 
 ## NEXT (s076)
-1. Nothing is running. For Rocky: §32.5 — RA–RE yes / no / changed; Q or P (or both as
-   arms). Rule 25: nothing of §32 is built until he says so. On his yes: rewrite
-   `trioron/organs/response.py` (the §30 rule in it failed and is replaced), adapt
-   `_respond`, chain as `resp_trial_s075.sh`. Also his: whether `consequence` in `fourth.py`
-   stays. Still open: the emptiness rate 96, sharp organs, feelings from the fetal stage
-   only; BA, BC, BE.
+1. Nothing is running. **§32 is SIGNED and not built.** Rocky to RA–RE and Q with P as an
+   arm: "All for your suggestion." Build it first, in the order of §32.6: rewrite
+   `trioron/organs/response.py` (the search is working code in `cut_probe.py`), adapt
+   `_respond` in `trioron/pcll/mixed.py` (Q and P), `fetal_choose.py RESP=q|p`, smoke test
+   on a scratch copy, the test suite (baseline 172 pass, four known v2 failures), then four
+   seeds x two arms, 30 days, copies of `call_s{0..3}_court` (model: `copies/resp_trial_s075.sh`).
+   Read first whether membership follows the cut (§32.3). The mark: two given classes
+   .292 / .235; Numa rule .426 / .392; reader .214 / .181.
+   Still his: whether `consequence` in `fourth.py` stays. Still open: the emptiness rate
+   96, sharp organs, feelings from the fetal stage only; BA, BC, BE.
 2. To repeat: `AIM=1 VEE_HOME=outputs/incubator/copies/call_s0_court python3
    experiments/incubator/fetal_choose.py needs` (40 s, read-only); `minds` likewise;
    `bash outputs/incubator/copies/worth_trial_s075.sh`; `... call_s0_worth_does ... read`.
