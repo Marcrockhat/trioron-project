@@ -119,9 +119,13 @@ class MixedStreamController:
         #   court    a division is tried elsewhere first: candidates are
         #            handed over and only what is returned is carried out
         #            (organs/fourth.py)
+        #   response divisions, cells and folds proposed from what her acts
+        #            are followed by; while on, the coherence judges and the
+        #            court rest (organs/response.py)
         self.sitting = None
         self.numa = None
         self.court = None
+        self.response = None
         self.receptor_ids = substrate.scheduler._plan.receptor_ids
         if self.receptor_ids.numel() == 0:
             raise ValueError("substrate has no RECEPTOR cells")
@@ -392,7 +396,10 @@ class MixedStreamController:
             names = [c.name for c in self.classes]
             sitting.receive(names, member)
             judged = set(sitting.choose(names, self.periods))
-        if not self.freeze:
+        response = getattr(self, "response", None)
+        resp = (response is not None and not self.freeze
+                and getattr(response, "active", False))
+        if not self.freeze and not resp:
             for k, b in enumerate(self.bufs):
                 if judged is not None and k not in judged:
                     continue                       # left for the next sleep
@@ -406,7 +413,8 @@ class MixedStreamController:
                     candidates.append((k, verdict))
 
         spawns = (self._trials(dict(candidates), judged)
-                  if self.composer and not self.freeze else [])
+                  if self.composer and not self.freeze and not resp
+                  else [])
 
         status = (EMPTY if empty
                   else FRUSTRATED if (candidates or spawns) else RESOLVED)
@@ -422,7 +430,7 @@ class MixedStreamController:
             won = {s[0] for s in spawns}           # composer beat division
             candidates = [(k, v) for k, v in candidates if k not in won]
             records = []
-            if court is not None and not self.freeze:
+            if court is not None and not self.freeze and not resp:
                 # tried elsewhere: the candidates are handed over; what
                 # comes back (settled earlier) is carried out now
                 parents = [c.name for c in self.classes]
@@ -431,7 +439,7 @@ class MixedStreamController:
             if candidates:
                 tried = [self.classes[k].name for k, _ in sorted(candidates)]
                 n_div, records = self._execute(arena, candidates)
-                if court is not None and not self.freeze:
+                if court is not None and not self.freeze and not resp:
                     for parent, (a_, b_, _, _) in zip(tried, records):
                         court.carried_out(parent, a_, b_)
                 if numa is not None:               # born on credit
@@ -442,6 +450,8 @@ class MixedStreamController:
             n_spawn = len(spawns)
             if self.stress is not None:
                 self.stress.attach_subjects(records)
+        if resp:
+            n_div += self._respond(arena, response)
         # prune AFTER execute: this boundary's division verdicts carry
         # side masks + dim indices over the pre-prune buffer width
         n_pruned = self._prune_composers()
@@ -1264,6 +1274,49 @@ class MixedStreamController:
         self.bufs = [b for k, b in enumerate(self.bufs) if k not in drop]
         self.tags = [t for k, t in enumerate(self.tags) if k not in drop]
         return out
+
+    def _respond(self, arena, response) -> int:
+        """Carry out what the response rule proposed (organs/response.py):
+        divisions at a cut on one column, cells across two columns, folds
+        of kin that direct the same response. Outside the council: no
+        vote is moved and nothing is put on a coherence trial. A fold
+        keeps the newest half-buffer of EACH class (a plain fold would
+        keep the survivor's alone). Returns divisions made."""
+        at = {c.name: k for k, c in enumerate(self.classes)}
+        cands = []
+        for name, (d, cut) in response.divisions.items():
+            k = at.get(name)
+            if k is None or d >= self.bufs[k].shape[1]:
+                continue
+            side = self._recover_q(self.bufs[k][:, d]) > cut
+            if min(int(side.sum()), int((~side).sum())) >= MIN_CHILD:
+                cands.append((k, (side, d)))
+        n_div = self._execute(arena, cands)[0] if cands else 0
+        response.done["divided"] += n_div
+        for spec, name in response.grow:
+            if spec in self.specs or \
+                    not arena.allows_growth(add_cells=1, add_edges=2):
+                continue
+            for pend in self._spawn(spec, {name}):
+                self._watch.remove(pend)           # not on a coherence trial
+            response.done["cells"] += 1
+        at = {c.name: k for k, c in enumerate(self.classes)}
+        drop = {at[a_]: at[b_] for a_, b_ in response.folds
+                if a_ in at and b_ in at}
+        if drop:
+            self._sync_tags()
+            h = BUF // 2
+            both = {self.classes[j].name: (
+                torch.cat([self.bufs[k][-h:], self.bufs[j][-h:]]),
+                torch.cat([self.tags[k][-h:], self.tags[j][-h:]]))
+                for k, j in drop.items()}
+            self._fold_pairs(drop)
+            for k, c in enumerate(self.classes):
+                if c.name in both:
+                    self.bufs[k], self.tags[k] = both[c.name]
+            response.done["folded"] += len(drop)
+        response.clear()
+        return n_div
 
     def _retire_classes(self, idxs: List[int]) -> None:
         """Drop classes consolidation emptied: astrocyte row DORMANT,

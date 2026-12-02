@@ -3191,3 +3191,51 @@ use, cells grown and on which columns, folds. One body per seed and arm, stated 
 - Whether `consequence` in the fourth organ (§28) is removed: under this draft the gate is
   the proposal itself, and the fourth organ would hold these pairs under the Numa rule or
   not at all. Proposed: body sense divisions made by DA skip the fourth organ's trial.
+
+### 30.6 Signed, built, tried (s075)
+Rocky to 30.5: **"1. Yes. 2. Yes skip the fourth organ trial."**
+- Built: `trioron/organs/response.py` (the rule: `mark` proposes divisions, a cell, folds);
+  `trioron/pcll/mixed.py` (`self.response`, `_respond`; while the rule is on an organ its
+  coherence divisions, coherence cells and the fourth organ rest; unset = today's path);
+  `fetal_choose.py RESP=a|ac|abc`. Tests after: 172 pass, the four known v2 failures.
+- **Built differently from the draft, Chloe's doing, his to reverse:** (1) the bar to divide
+  is 3 standard errors in her even days AND again the same way round in her odd days (each
+  class is tried on thousands of cuts; a plain 3 passes noise); (2) a two-column cell is
+  tried for every class and grown when its cut beats the best single column by 1 standard
+  error (as drafted it would almost never be tried); (3) a class with too little evidence
+  to differ from its nearest kin FOLDS; (4) the rule's divisions and cells are outside the
+  stress council (no vote moved, no coherence trial); (5) a fold keeps half a buffer of each.
+- Trial as 30.4: `call_s{0..3}_resp_{a,ac,abc}`, 30 days; chain `copies/resp_trial_s075.sh`;
+  logs `resp_s{n}_{arm}_{live,read}_s075.log`.
+
+| | lived / unseen, mean of 4 | per seed, unseen | classes at day 100 | divided / cells / folded |
+|---|---|---|---|---|
+| Numa rule (27.10) | .426 / .392 | .395 .331 .389 .451 | 123–128 | |
+| DA | .435 / .405 | .472 .431 .369 .347 | 112–120 | 0–1 / – / – |
+| DA + DC | **.748 / .764** | .861 .993 .766 .437 | 1–3 | 0–6 / – / 109–122 |
+| DA + DB + DC | **.683 / .639** | .416 .993 .740 .406 | 1–3 | 0–10 / 4–6 / 115–125 |
+| two given classes (29.2) | .292 / .235 | | 2 | |
+| one class (27.10) | .822 / .772 | | 1 | |
+
+- **It failed.** DA alone does nothing (0–1 divisions in 30 days: 112 classes leave each
+  too few lived acts to judge). With folding she falls to 1–3 classes in a week and does
+  not come back: she ends near the one-class row and starts almost no acts.
+- Cells were grown (4–6 a body), mostly on her feelings (columns 141, 142) with memory,
+  held or the hour. None is memory with held. Divisions made on them were folded back.
+
+### 30.7 Why (two read-only checks after the trial; no body saved)
+- **Membership is not the main cause.** After a division at a cut on one column, 80–90% of
+  a small class's moments fall to the child on their side (four seeds, day-70 bodies); in
+  the folded-down bodies .51–.97. Loose, worse for held than memory, but not chance.
+- **The evidence is.** Her 70 kicker days taken as ONE class (6,624 moments; each act lived
+  180–290 times), the measure "does" at the reader's own cut (memory less hers, at .5):
+  let go differs by 2.6–5.4 standard errors over all days, hold by 1.2–2.0; by even and odd
+  days the cut scores 2.0–2.9 on the four seeds. **Under the bar on every seed.** The best
+  single columns score 2.0–2.6, memory with held at the best listed weight 2.2–3.7. The
+  reader's cut does not stand out from the best of thousands of other cuts.
+- So: given the cut, the ledger can use it (29.2); FINDING it from what a kicker lived is
+  not possible with this measure at an honest bar. A lower bar lets noise in (28.4,
+  "follows"). And folding first, to gather evidence, throws away what she had before the
+  cut is found.
+- Not shown: that one kind of class is wrong. Shown: this measure, these bars, 70 kicker
+  days plus 30.

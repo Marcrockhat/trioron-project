@@ -1,0 +1,4 @@
+# call_s0_resp_a: seed 0, 100 fetal days, the last 30 choosing; classes {'ear': 16, 'soma': 112, 'kin': 22}, body sense in use over her choosing days 47; pairs known 0.31; classes at the first / last choosing day 111 / 112; seconds a day 9.6
+  she chooses (her body, living)     last 10 lived days 0.421 (0.404 + 0.016)  acts 0.04 / 0.04 / 0.17 | 20 unseen days 0.472 (0.364 + 0.109)  acts 0.03 / 0.03 / 0.17 | held back 0.010, started 0.093 of moments
+  response rule: {'divided': 1, 'cells': 0, 'folded': 0}; cells across two columns (column, column, weights): []; classes by moments of her last 10 days: [88, 80, 74, 70, 67, 64, 59, 53, 50, 48, 48, 47]
+  urges when she felt nothing: 52, carried out 0.88; acts a day 23.6

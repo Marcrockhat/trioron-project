@@ -45,6 +45,7 @@ DAYS, LAST, UNSEEN, DAY_BUDGET = E("DAYS", 30), E("LAST", 10), E("UNSEEN", 20), 
 H, MIN, MARGIN, Z, MEAN = E("H", 96), 3, E("MARGIN", 0.0), E("Z", 2.0), E("MEAN", 1)
 WORTH, ZP, MINP = E("WORTH", ""), 3.0, 5    # plan 28: "" = divisions as before; "follows" / "does" = a held division of her body
 # sense is carried out only when its two children are followed by different things (ZP standard errors, MINP lived times each)
+RESP = E("RESP", "")                        # plan 30: "a" divide where the response changes, "+b" cells across two columns, "+c" kin fold
 AIM = E("AIM", 0)                           # 1 = urges aimed at the pair she has lived least (plan 27.10)
 NA, RAM = len(ACTIONS), 69
 NEEDS = len(sys.argv) > 1 and sys.argv[1] == "needs"
@@ -167,6 +168,22 @@ def worth(body, X, A, felt) -> tuple[int, int]:
     return judged, pay
 
 
+def respond(body, X, A, felt) -> str:
+    """Hand her body sense's response rule every moment she has lived: its class, the act that followed, what followed (plan 30)."""
+    from trioron.organs.response import Response
+    from trioron.pcll import N_QUANTA
+    import math
+    m = body.soma.mixed
+    if getattr(m, "response", None) is None: m.response = Response(cells="b" in RESP, fold="c" in RESP)
+    q = m.pockets_of(body.seen("soma", body.part("soma", X)))
+    cls = m._margins(torch.exp(1j * 2 * math.pi * q / N_QUANTA))[0]
+    N = len(felt) - H
+    cs = torch.cat([torch.zeros(1), felt.cumsum(0)])
+    r = m.response
+    r.mark(m, q[:N], cls[:N], A[1:N + 1], (cs[H + 1:] - cs[1:N + 1]) / H - felt[:N], (torch.arange(N) // PER_DAY) % 2, NA)
+    return f", to divide {len(r.divisions)}, to grow {[(s.i, s.j, s.w) for s, _ in r.grow]}, to fold {len(r.folds)}; so far {r.done}"
+
+
 class Hers:
     """Her body-sense classes, read through the body as it stands (learning or frozen)."""
     def __init__(self, body): self.body, self.m = body, body.soma.mixed
@@ -191,6 +208,7 @@ def live(ambient):
         if WORTH:
             body.soma.mixed.court.consequence = WORTH
             note = ", pairs judged %d, pay %d" % worth(body, X, A, felt_of(X))
+        if RESP: note = respond(body, X, A, felt_of(X))
         cls, n = hers.all(X)
         L = ledger(cls, A, felt_of(X), n); cnt = L[1]
         Xd, Ad, Ud, Wd = day_of(ex["world"], ex["rng"], ex["kicks"], ambient, ex.get("noise") if F.NOISE_CH >= 0 else None, X[-1], by_ledger(L, hers.one))
@@ -227,6 +245,11 @@ def read(ambient):
           f"classes at the first / last choosing day {log['classes'][0]['soma']} / {log['classes'][-1]['soma']}; seconds a day {sum(log['secs']) / len(log['secs']):.1f}")
     Xu, Au = unseen(body.seed, ex["world"].corridor, by_ledger(L, hers.one))
     row("she chooses (her body, living)", torch.cat(log["X"][-LAST:]), torch.cat(log["action"][-LAST:]), Xu, Au, torch.cat(log["why"][-LAST:]))
+    m = hers.m
+    if getattr(m, "response", None) is not None or m.specs:
+        print(f"  response rule: {getattr(getattr(m, 'response', None), 'done', None)}; cells across two columns (column, column, weights): "
+              f"{[(s.i, s.j, tuple(round(w, 2) for w in s.w)) for s in m.specs]}; classes by moments of her last {LAST} days: "
+              f"{sorted(torch.bincount(hers.all(torch.cat(log['X'][-LAST:]))[0]).tolist(), reverse=True)[:12]}")
     U, W = torch.cat(log["urge"][-LAST:]), torch.cat(log["why"][-LAST:])
     calm = felt_of(torch.cat(log["X"][-LAST:])) < 0.02
     prev = torch.cat([torch.tensor([False]), calm[:-1]])

@@ -21,7 +21,7 @@ changed (only read; checksums).
 
 ## READ THIS FIRST (s076)
 - Read `docs/design/matron_rules.md` and `docs/design/vee_development.md` **§25** (start
-  here), **§26** (the re-design, draft), **§27** (choosing), **§28** (division by consequence), **§29** (the classes are the limit), **§30** (one kind of class, draft), then §24, §14, §13, §12, §8.
+  here), **§26** (the re-design, draft), **§27** (choosing), **§28** (division by consequence), **§29** (the classes are the limit), **§30** (one kind of class: built, tried, failed; read 30.6–30.7), then §24, §14, §13, §12, §8.
 - **One living organism, on this PC only, uncommitted:** `outputs/incubator/xofie/` — Xofie
   ("she"), 100 days old, held at fetal day 70, stage file `fetal`, never addressed. Ear 188
   classes, body sense 2,094, sense of change 447; `body.pt` 212 MB, untouched since
@@ -29,7 +29,7 @@ changed (only read; checksums).
 - **Three retired, never delete, overwrite or refit:** `wile/`, `weiss/`, `vee/`.
 - Copies under `outputs/incubator/copies/` (not organisms; 18 GB): s074's unchanged. New,
   throwaways: `call_s{0..3}_{embryo,court,plain,choose,kick}`, `call_s0_plainchoose`, and the
-  chains `call_trial_s075.sh`, `choose_trial_s075.sh`, `choose2_trial_s075.sh`, `choose3_trial_s075.sh`; bodies `call_s{0..3}_choose{2,3}`, `call_s{0..3}_worth_{follows,does}`, chain `worth_trial_s075.sh`. The §24 throwaways may be deleted when Rocky agrees (decision C).
+  chains `call_trial_s075.sh`, `choose_trial_s075.sh`, `choose2_trial_s075.sh`, `choose3_trial_s075.sh`; bodies `call_s{0..3}_choose{2,3}`, `call_s{0..3}_worth_{follows,does}`, `call_s{0..3}_resp_{a,ac,abc}`, chains `worth_trial_s075.sh`, `resp_trial_s075.sh`. The §24 throwaways may be deleted when Rocky agrees (decision C).
 - She cannot be moved to another PC by git.
 
 ## Rocky's words this session (s075)
@@ -240,19 +240,31 @@ worth building do c first." `fetal_choose.py needs` on `call_s{0..3}_court`, cla
   the ledger thins. (a) as offered is not enough: it needs a division across columns and
   few classes for the ledger.
 
-## 1k. One kind of class: DRAFT §30, not signed, nothing built
-Rocky: "It should be one, Chloe." (her perceptual classes and the classes that direct).
-Found: the composer arm (a cell across two columns) is on in her body and grew 0 cells in 70
-days; its linear form has equal weights, and equal weights cannot carry the reader's cut
-(`EQUAL=1 ... needs`: .419 / .388). Draft: DA divide where the response changes; DB a
-two-column cell proposed the same way, with a weight from a fixed list; DC kin classes that
-direct the same response fold; DD bars 3 / 2 standard errors. Body sense only, opt-in.
+## 1k. One kind of class (§30): signed, built, tried, FAILED
+Rocky: "It should be one, Chloe."; to DA–DD and skipping the fourth organ: "1. Yes. 2. Yes
+skip the fourth organ trial." Built: `trioron/organs/response.py`, `mixed.py` `_respond` /
+`self.response` (opt-in), `fetal_choose.py RESP=a|ac|abc`. Five things built differently
+from the draft are listed in §30.6 (his to reverse). Bodies `call_s{0..3}_resp_{a,ac,abc}`.
+- Mean of four seeds, lived / unseen: DA .435 / .405 (0–1 divisions); DA + DC .748 / .764;
+  DA + DB + DC .683 / .639 (classes fold to 1–3 in a week and stay). Numa rule .426 / .392;
+  two given classes .292 / .235.
+- Why (§30.7, read-only): membership follows a one-column cut loosely (.5–.97), not the
+  main cause. The evidence is: from 70 kicker days as one class, the reader's OWN cut scores
+  2.0–2.9 by even and odd days, under the bar of 3 on every seed, and no higher than the
+  best of thousands of other cuts. Given the cut she can use it; finding it from a kicker's
+  days with this measure is not possible at an honest bar.
+- Tests: 172 pass, the four known v2 failures.
 
 ## NEXT (s076)
-1. Nothing is running. For Rocky: §30.5 — DA–DD yes / no / changed (DC especially: it folds
-   classes that direct nothing), and whether body-sense divisions made by DA skip the fourth
-   organ. Rule 25: nothing of §30 is built until he says so. Still open: the emptiness rate
-   96, sharp organs, feelings from the fetal stage only (§26.10); BA, BC, BE.
+1. Nothing is running. For Rocky, after §30.7: how she gets enough evidence to find where
+   the response changes. Offered by Chloe, none drafted: (a) more lived acts before judging
+   (more urges than 1 in 6, or many more days); (b) a sharper measure (hold and let go as
+   one opposed pair; a shorter look ahead for the search than for the ledger); (c) fewer
+   cuts tried (only columns her acts change, or that change before her feelings do), so a
+   lower bar is honest; (d) do not fold what is not known to differ (keeps her 112 classes,
+   and then DA has no evidence: needs (a)). Also his: whether `response.py` and
+   `consequence` in `fourth.py` stay in the tree. Still open: the emptiness rate 96, sharp
+   organs, feelings from the fetal stage only (§26.10); BA, BC, BE.
 2. To repeat: `AIM=1 VEE_HOME=outputs/incubator/copies/call_s0_court python3
    experiments/incubator/fetal_choose.py needs` (40 s, read-only); `minds` likewise;
    `bash outputs/incubator/copies/worth_trial_s075.sh`; `... call_s0_worth_does ... read`.
@@ -262,6 +274,7 @@ direct the same response fold; DD bars 3 / 2 standard errors. Body sense only, o
    file is 3,000 lines and wants splitting; guards.
 
 ## Code changed this session
+- New `trioron/organs/response.py`; `trioron/pcll/mixed.py`: `self.response`, `_respond` (opt-in; unset = unchanged path; mixed.py now ~1,610 lines, further over the discipline); `fetal_choose.py`: `RESP`, `needs` `EQUAL=1`. Logs `resp_*_s075.log`. No test was written for response.py.
 - `trioron/organs/fourth.py`: opt-in `consequence` verdict (plan §28; unset = unchanged path). `fetal_choose.py`: `WORTH`, and mode `needs` (read-only, plan §29). Logs `worth_*_s075.log`, `needs_s*_s075.log`. Tests run after: 172 pass, four known v2 failures.
 - New: `experiments/incubator/fetal_choose.py` (2b in a calling world; copies only); logs
   `choose_*_s075.log`, `choose2_*_s075.log`, `choose3_*_s075.log`, `formation_probe_call_s*_choose_s075.log`.
