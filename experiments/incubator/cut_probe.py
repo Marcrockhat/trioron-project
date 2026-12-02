@@ -28,28 +28,8 @@ NA, HD, LG = len(ACTIONS), ACTIONS.index("hold"), ACTIONS.index("let go")
 ZC, NULL = 5.0, int(os.environ.get("NULL", 20))
 
 
-def contrast(S, act, g, rows, a, b):
-    """[m] signed: (what follows act a less what follows act b) on side 1, less the same on side 0, in standard errors."""
-    S = S.to(g.dtype)
-    A, B = rp._cells(S, (rows & (act == a)).to(g.dtype), g), rp._cells(S, (rows & (act == b)).to(g.dtype), g)
-    ok = torch.stack([c[0] for c in A + B]).min(0).values >= rp.MIN_N
-    z = ((A[0][1] - B[0][1]) - (A[1][1] - B[1][1])) / sum(c[2] for c in A + B).clamp(min=1e-12).sqrt()
-    return torch.where(ok, z, torch.zeros_like(z))
-
-
-def scores(V, act, g, half, pairs):
-    """Per column of V: best over its 7 cuts and over the act pairs of min(|z even|, |z odd|) when both point the same way."""
-    out = torch.zeros(V.shape[1])
-    for i in range(0, V.shape[1], 64):
-        v = V[:, i:i + 64]
-        T = torch.quantile(v, torch.arange(1, rp.CUTS + 1, dtype=v.dtype) / (rp.CUTS + 1), dim=0)
-        S = (v[:, None, :] > T[None]).reshape(len(v), -1)
-        best = torch.zeros(S.shape[1])
-        for a, b in pairs:
-            z0, z1 = contrast(S, act, g, half == 0, a, b), contrast(S, act, g, half == 1, a, b)
-            best = torch.maximum(best, torch.where(z0 * z1 > 0, torch.minimum(z0.abs(), z1.abs()), torch.zeros_like(z0)))
-        out[i:i + 64] = best.view(rp.CUTS, -1).max(0).values
-    return out
+contrast = rp.contrast                                   # the search itself now lives in the organ rule (plan 32)
+scores = lambda V, act, g, half, pairs: rp.search(V, act, g, half, pairs)[0]
 
 
 def main():

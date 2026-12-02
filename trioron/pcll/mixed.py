@@ -119,9 +119,9 @@ class MixedStreamController:
         #   court    a division is tried elsewhere first: candidates are
         #            handed over and only what is returned is carried out
         #            (organs/fourth.py)
-        #   response divisions, cells and folds proposed from what her acts
-        #            are followed by; while on, the coherence judges and the
-        #            court rest (organs/response.py)
+        #   response cuts proposed from what her acts are followed by,
+        #            at nodes of the class tree; while on, the coherence
+        #            judges and the court rest (organs/response.py)
         self.sitting = None
         self.numa = None
         self.court = None
@@ -1276,47 +1276,87 @@ class MixedStreamController:
         return out
 
     def _respond(self, arena, response) -> int:
-        """Carry out what the response rule proposed (organs/response.py):
-        divisions at a cut on one column, cells across two columns, folds
-        of kin that direct the same response. Outside the council: no
-        vote is moved and nothing is put on a coherence trial. A fold
-        keeps the newest half-buffer of EACH class (a plain fold would
-        keep the survivor's alone). Returns divisions made."""
-        at = {c.name: k for k, c in enumerate(self.classes)}
-        cands = []
-        for name, (d, cut) in response.divisions.items():
-            k = at.get(name)
-            if k is None or d >= self.bufs[k].shape[1]:
-                continue
-            side = self._recover_q(self.bufs[k][:, d]) > cut
-            if min(int(side.sum()), int((~side).sum())) >= MIN_CHILD:
-                cands.append((k, (side, d)))
-        n_div = self._execute(arena, cands)[0] if cands else 0
-        response.done["divided"] += n_div
-        for spec, name in response.grow:
-            if spec in self.specs or \
-                    not arena.allows_growth(add_cells=1, add_edges=2):
-                continue
-            for pend in self._spawn(spec, {name}):
-                self._watch.remove(pend)           # not on a coherence trial
-            response.done["cells"] += 1
-        at = {c.name: k for k, c in enumerate(self.classes)}
-        drop = {at[a_]: at[b_] for a_, b_ in response.folds
-                if a_ in at and b_ in at}
-        if drop:
-            self._sync_tags()
-            h = BUF // 2
-            both = {self.classes[j].name: (
-                torch.cat([self.bufs[k][-h:], self.bufs[j][-h:]]),
-                torch.cat([self.tags[k][-h:], self.tags[j][-h:]]))
-                for k, j in drop.items()}
-            self._fold_pairs(drop)
+        """Carry out what the response rule proposed (organs/response.py,
+        plan §32): each proposal is a cut on one column at a NODE of the
+        class tree; a cut across two columns first grows its cell (real
+        tissue, not on a coherence trial). Mode "q": the leaves under the
+        node are replaced by two classes, the two sides of the cut, their
+        buffers the moments the rule hands over. Mode "p": each leaf
+        under the node that straddles the cut is divided at it. Outside
+        the council: no vote is moved. Returns classes made."""
+        F, made = len(self.receptor_ids), 0
+        for p in response.proposals:
+            under = []
             for k, c in enumerate(self.classes):
-                if c.name in both:
-                    self.bufs[k], self.tags[k] = both[c.name]
-            response.done["folded"] += len(drop)
+                a = self._node.get(c.name)
+                while a is not None and a != p["node"]:
+                    a = self._parent_node.get(a)
+                if a is not None:
+                    under.append(k)
+            if not under:
+                continue
+            d, spec = p["col"], p["spec"]
+            if spec is not None:
+                if spec not in self.specs:
+                    if not arena.allows_growth(add_cells=1, add_edges=2):
+                        continue
+                    for pend in self._spawn(
+                            spec, {self.classes[k].name for k in under}):
+                        self._watch.remove(pend)   # not on a coherence trial
+                    response.done["cells"] += 1
+                d = F + self.specs.index(spec)
+            if d >= self.bufs[under[0]].shape[1]:
+                continue
+            kids = None
+            if response.mode == "q":
+                sides = []
+                for q in p["sides"]:               # widen to today's columns
+                    q = torch.cat([q] + [s.pockets(q[:, :F]).unsqueeze(1)
+                                         for s in self.specs[q.shape[1] - F:]],
+                                  dim=1)
+                    sides.append(torch.exp(1j * 2 * math.pi * q / N_QUANTA)
+                                 .to(self.bufs[under[0]].dtype))
+                if min(len(z) for z in sides) < MIN_CHILD:
+                    continue
+                like = self.classes[under[0]]
+                self._retire_classes(under)
+                kids = []
+                for z in sides:
+                    self._births += 1
+                    child = LearnedClass(f"u{self._births}",
+                                         torch.zeros_like(like.T),
+                                         torch.zeros_like(like.m),
+                                         like.active.clone())
+                    self.classes.append(child)
+                    self.bufs.append(z)
+                    self.tags.append(torch.full((len(z),), -1,
+                                                dtype=torch.long))
+                    nid, self._next_node = self._next_node, self._next_node + 1
+                    self._node[child.name] = nid
+                    self._parent_node[nid] = p["node"]
+                    self._depth[nid] = self._depth[p["node"]] + 1
+                    kids.append(nid)
+                    if self.manifold is not None:
+                        self.manifold.rebuild(child.name, like.cell_id,
+                                              self._recover_q(z))
+                made += 2
+            else:
+                cands = []
+                for k in under:
+                    side = self._recover_q(self.bufs[k][:, d]) > p["cut"]
+                    if min(int(side.sum()), int((~side).sum())) >= MIN_CHILD:
+                        cands.append((k, (side, d)))
+                n = self._execute(arena, cands)[0] if cands else 0
+                response.done["divided"] += n
+                made += n
+            response.cut_nodes.add(p["node"])
+            response.done["cuts"] += 1
+            response.cuts.append({"period": self.periods, "node": p["node"],
+                                  "col": d, "cut": p["cut"], "spec": spec,
+                                  "kids": kids, "score": p["score"],
+                                  "bar": p["bar"], "leaves": len(under)})
         response.clear()
-        return n_div
+        return made
 
     def _retire_classes(self, idxs: List[int]) -> None:
         """Drop classes consolidation emptied: astrocyte row DORMANT,

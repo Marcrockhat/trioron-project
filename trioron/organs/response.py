@@ -1,26 +1,30 @@
-"""Response — an organ's classes made where the response changes (plan §30; Rocky s075: "It should be one").
+"""Response — an organ's classes made where the response changes (plan §32; Rocky s075: "It should be one").
 
-A class is something that directs a correct response.  So an organ that has lived acts is no
-longer asked whether a division is COHERENT but what it is FOR.  The organ does not know what
-a feeling is: whoever raises her hands it, for every moment she has lived, the class it fell
-in, the act that followed, and what followed that act (``gain``, lower = better for her).
+A class is something that directs a correct response.  So an organ that has lived acts is not asked whether a division is
+COHERENT but what it is FOR.  The organ does not know what a feeling is: whoever raises her hands it, for every moment she
+has lived, the class it fell in, the act that followed, and what followed that act (``gain``, lower = better for her; the
+search looks LOOK moments ahead).  This replaces §30's rule (DA-DD), which failed; git keeps it (65517f5).
 
-The measure ("does"): cut the moments of a class into two sides; for an act other than still,
-the ADVANTAGE of that act over staying still, on each side; the difference between the sides,
-in standard errors.  A cut where it is large is a place where the response changes.
+  RA  opposed  two acts oppose when they move one column opposite ways (each against staying still, ZC standard errors).
+               A cut is scored by the difference between two opposed acts on each of its sides; an act with no opposite
+               is scored against still.
+  RB  columns  only the columns her acts change (the same ZC) are cut, singly and in pairs at WEIGHTS.
+  RD  bar      each search is repeated NULL times with her columns shifted in time against her acts and what followed;
+               a cut is accepted only above the best of those.  A node searched again on a later day keeps the best
+               of all its shifted searches as its bar (else a node tried daily passes by the luck of 20 draws).  Score of a cut: the least of the measure over her even
+               and her odd days, when both point the same way.
+  RE  cell     a winning pair becomes a real cell (the composer's linear cell, with its weight); the cut is on its column.
 
-  DA  divide   the column and cut of a class with the largest "does", if it clears ZD standard
-               errors in her even days AND again, the same way round, in her odd days
-  DB  cell     the same over two columns combined at a few fixed weights; if such a cut beats
-               the best single column's by EDGE, a real cell is grown across the two columns
-               (the composer's linear cell, with a weight) and the class waits for it a day
-  DC  fold     a class and its nearest kin whose advantages differ in no act by ZF standard
-               errors direct the same response: one class.  What is not known to differ folds.
+Where: at a NODE of her class tree, over every moment under it, the largest nodes first, the root first of all (at most
+NODES a day).  A node once cut is not searched again; the search goes on below it.  What a found cut does:
+  Q   the leaves under the node are replaced by two classes, the two sides of the cut (her newest moments on each side)
+  P   each leaf under the node that straddles the cut is divided at it
+No folding: a cut once made is not undone.
 
 ``mark`` proposes, once a day; the learner carries the proposals out at its next boundary
-(``MixedStreamController._respond``) and they are cleared.  While this rule is on an organ,
-its coherence divisions, coherence cells and the fourth organ's trial are not run.
-Every value below is Chloe's (plan §30.2, DD), none derived.
+(``MixedStreamController._respond``).  While this rule is on an organ, its coherence divisions, coherence cells and the
+fourth organ's trial are not run.  Values: ZC, LOOK, NULL, WEIGHTS from §31-32 (signed); MIN_N, CUTS, NODES, MIN_ROWS,
+MAX_CELLS are Chloe's.
 """
 from __future__ import annotations
 
@@ -28,12 +32,13 @@ import torch
 
 from trioron.pcll import N_QUANTA
 from trioron.pcll.composer import ComposerSpec
-from trioron.pcll.division import template_sim
+from trioron.pcll.division import BUF
 
-ZD, ZF, EDGE = 3.0, 2.0, 1.0      # to divide (each half of her days); to stay apart; a cell must beat a column by
+ZC, NULL, LOOK = 5.0, 20, 8       # an act changes a column; time-shifted searches that set the bar; moments the search looks ahead
 MIN_N = 5                         # lived times in a cell (side x act) before it says anything
-CUTS = 7                          # cuts tried per column: its 1/8 ... 7/8 quantiles within the class
-TOP, MAX_CELLS = 8, 6             # columns paired for a cell; cells this rule may grow in an organ
+CUTS = 7                          # cuts tried per column: its 1/8 ... 7/8 quantiles within the node
+NODES, MIN_ROWS = 3, 400          # nodes searched a day; moments a node needs to be searched
+MAX_CELLS = 6                     # cells this rule may grow in an organ
 WEIGHTS = tuple((a, s * b) for a, b in ((1.0, 1.0), (1.0, 0.5), (0.5, 1.0), (1.0, 1 / 3), (1 / 3, 1.0)) for s in (1, -1))
 
 
@@ -47,104 +52,127 @@ def _cells(S: torch.Tensor, w: torch.Tensor, g: torch.Tensor):
     return out
 
 
-def does(S: torch.Tensor, act: torch.Tensor, g: torch.Tensor, rows: torch.Tensor, n_acts: int) -> torch.Tensor:
-    """[acts - 1, m] signed: (advantage of the act over still on side 1) - (the same on side 0), in standard errors; 0 where
-    any of the four cells was lived under MIN_N times."""
+def contrast(S, act, g, rows, a: int, b: int) -> torch.Tensor:
+    """[m] signed: (what follows act a less what follows act b) on side 1, less the same on side 0, in standard errors;
+    0 where any of the four cells was lived under MIN_N times."""
     S = S.to(g.dtype)
-    still = _cells(S, (rows & (act == 0)).to(g.dtype), g)
-    out = []
-    for a in range(1, n_acts):
-        did = _cells(S, (rows & (act == a)).to(g.dtype), g)
-        ok = torch.stack([c[0] for c in still + did]).min(0).values >= MIN_N
-        diff = (did[0][1] - still[0][1]) - (did[1][1] - still[1][1])
-        se = sum(c[2] for c in still + did).clamp(min=1e-12).sqrt()
-        out.append(torch.where(ok, diff / se, torch.zeros_like(diff)))
-    return torch.stack(out)
+    A, B = _cells(S, (rows & (act == a)).to(g.dtype), g), _cells(S, (rows & (act == b)).to(g.dtype), g)
+    ok = torch.stack([c[0] for c in A + B]).min(0).values >= MIN_N
+    z = ((A[0][1] - B[0][1]) - (A[1][1] - B[1][1])) / sum(c[2] for c in A + B).clamp(min=1e-12).sqrt()
+    return torch.where(ok, z, torch.zeros_like(z))
 
 
-def best_cuts(V: torch.Tensor, act: torch.Tensor, g: torch.Tensor, half: torch.Tensor, n_acts: int):
-    """Per column of ``V`` [n, m]: its best score and the cut that gave it.  The score of a cut = the least of |does| over her
-    even and her odd days, when both point the same way (else 0), at its best act."""
+def search(V: torch.Tensor, act, g, half, pairs):
+    """Per column of ``V`` [n, m]: its best score over CUTS cuts and the act pairs, and the cut that gave it.  The score of
+    a cut = the least of |contrast| over her even and her odd days when both point the same way (else 0)."""
     score, cut = torch.zeros(V.shape[1]), torch.zeros(V.shape[1])
     for i in range(0, V.shape[1], 64):
         v = V[:, i:i + 64]
         T = torch.quantile(v, torch.arange(1, CUTS + 1, dtype=v.dtype) / (CUTS + 1), dim=0)       # [CUTS, m]
         S = (v[:, None, :] > T[None]).reshape(len(v), -1)
-        z0, z1 = does(S, act, g, half == 0, n_acts), does(S, act, g, half == 1, n_acts)
-        s = torch.where(z0 * z1 > 0, torch.minimum(z0.abs(), z1.abs()), torch.zeros_like(z0)).max(0).values.view(CUTS, -1)
-        best = s.max(0)
-        score[i:i + 64], cut[i:i + 64] = best.values, T.gather(0, best.indices[None])[0]
+        best = torch.zeros(S.shape[1])
+        for a, b in pairs:
+            z0, z1 = contrast(S, act, g, half == 0, a, b), contrast(S, act, g, half == 1, a, b)
+            best = torch.maximum(best, torch.where(z0 * z1 > 0, torch.minimum(z0.abs(), z1.abs()), torch.zeros_like(z0)))
+        top = best.view(CUTS, -1).max(0)
+        score[i:i + 64], cut[i:i + 64] = top.values, T.gather(0, top.indices[None])[0]
     return score, cut
 
 
+def moved(c: torch.Tensor, act: torch.Tensor, n_acts: int):
+    """RA, RB.  ``c`` [N, columns] her columns at each moment, ``act`` the act that followed it.  Returns the columns her
+    acts change, and the act pairs to score: every two acts that move one column opposite ways, then each act with no
+    opposite against still (0)."""
+    dc, a = c[1:] - c[:-1], act[:-1]
+    st, z = dc[a == 0], torch.zeros(n_acts, c.shape[1])
+    for k in range(1, n_acts):
+        d = dc[a == k]
+        if min(len(d), len(st)) >= MIN_N:
+            z[k] = (d.mean(0) - st.mean(0)) / (d.var(0) / len(d) + st.var(0) / len(st)).clamp(min=1e-12).sqrt()
+    cols = (z.abs() > ZC).any(0).nonzero().flatten().tolist()
+    up, down = z > ZC, z < -ZC
+    opposed = [(i, j) for i in range(1, n_acts) for j in range(i + 1, n_acts) if bool(((up[i] & down[j]) | (down[i] & up[j])).any())]
+    alone = [(i, 0) for i in range(1, n_acts) if not any(i in p for p in opposed)]
+    return cols, opposed + alone
+
+
 class Response:
-    def __init__(self, cells: bool = False, fold: bool = False) -> None:
-        self.active, self.cells, self.fold = True, cells, fold
-        self.done = {"divided": 0, "cells": 0, "folded": 0}
+    def __init__(self, mode: str = "q") -> None:
+        assert mode in ("q", "p")
+        self.active, self.mode, self.seed = True, mode, 0
+        self.cut_nodes: set = set()    # nodes of her class tree already cut by this rule
+        self.bars: dict = {}           # node -> the best score any time-shifted search at it has reached, over all days
+        self.cuts: list = []           # every cut carried out (the learner writes it): node, column, cut, cell, kids, score, bar
+        self.done = {"cuts": 0, "divided": 0, "cells": 0}
         self.clear()
 
     def clear(self) -> None:
-        self.divisions: dict = {}      # class name -> (column, cut in pockets)
-        self.grow: list = []           # (ComposerSpec, class name)
-        self.folds: list = []          # (folded name, survivor name)
+        self.proposals: list = []      # dict(node, col | None, spec | None, cut in pockets, score, bar, sides=(pockets below, above))
 
     def mark(self, m, q: torch.Tensor, cls: torch.Tensor, act: torch.Tensor, gain: torch.Tensor, half: torch.Tensor, n_acts: int) -> None:
-        """``q`` [N, columns] her pockets at each lived moment, ``cls`` its class (index into ``m.classes``), ``act`` the act that
-        followed, ``gain`` what followed that act, ``half`` 0 / 1 = an even / odd day of hers."""
+        """``q`` [N, columns] her pockets at each lived moment, ``cls`` its class (index into ``m.classes``), ``act`` the act
+        that followed, ``gain`` what followed that act, ``half`` 0 / 1 = an even / odd day of hers."""
         self.clear()
-        names, F = [c.name for c in m.classes], len(m.receptor_ids)
+        F = len(m.receptor_ids)
         c, gain = (q / N_QUANTA - 0.5).float(), gain.float()
-        waits, cell = set(), None
-        for k, name in enumerate(names):
-            R = (cls == k).nonzero().flatten()
-            if len(R) < 8 * MIN_N: continue
-            v, a, g, h = c[R], act[R], gain[R], half[R]
-            score, cut = best_cuts(v, a, g, h, n_acts)
-            col = int(score.argmax())
-            if self.cells and len(m.specs) < MAX_CELLS:
-                top = score[:F].topk(min(TOP, F)).indices.tolist()
-                specs = [ComposerSpec("linear", i, j, w) for x, i in enumerate(top) for j in top[x + 1:] for w in WEIGHTS]
-                specs = [s for s in specs if s not in m.specs]
-                s2, _ = best_cuts(torch.stack([s.value(v[:, s.i], v[:, s.j]) for s in specs], 1), a, g, h, n_acts)
-                if float(s2.max()) >= ZD and float(s2.max()) > float(score[col]) + EDGE:
-                    if cell is None or float(s2.max()) > cell[0]: cell = (float(s2.max()), specs[int(s2.argmax())], name)
-                    waits.add(name)
-                    continue
-            if float(score[col]) >= ZD:
-                self.divisions[name] = (col, float((cut[col] + 0.5) * N_QUANTA))
-        if cell is not None: self.grow.append(cell[1:])
-        if self.fold: self._folds(m, names, cls, act, gain, n_acts, set(self.divisions) | waits)
-
-    def _folds(self, m, names, cls, act, gain, n_acts, busy) -> None:
-        idx = cls * n_acts + act
-        n = torch.bincount(idx, minlength=len(names) * n_acts).float()
-        mean = torch.zeros_like(n).index_add_(0, idx, gain) / n.clamp(min=1)
-        vom = ((torch.zeros_like(n).index_add_(0, idx, gain * gain) - n * mean ** 2) / ((n - 1).clamp(min=1) * n.clamp(min=1))).clamp(min=0)
-        n, mean, vom = n.view(-1, n_acts), mean.view(-1, n_acts), vom.view(-1, n_acts)
-
-        def differ(k, j):
-            for a in range(1, n_acts):
-                if min(n[k, a], n[k, 0], n[j, a], n[j, 0]) < MIN_N: continue
-                d = (mean[k, a] - mean[k, 0]) - (mean[j, a] - mean[j, 0])
-                if abs(d) >= ZF * float((vom[k, a] + vom[k, 0] + vom[j, a] + vom[j, 0]).clamp(min=1e-12).sqrt()): return True
-            return False
-
-        chain, under = {}, {}
-        for k, name in enumerate(names):
-            nid = m._node.get(name)
-            a = m._parent_node.get(nid) if nid is not None else None
-            chain[k] = []
+        cols, self.pairs = moved(c, act, n_acts)
+        self.cols, self.tried = cols, []
+        if not cols: return
+        own = [j for j in cols if j < F]
+        specs = [ComposerSpec("linear", i, j, w) for x, i in enumerate(own) for j in own[x + 1:] for w in WEIGHTS] if len(m.specs) < MAX_CELLS else []
+        specs = [s for s in specs if s not in m.specs]
+        under = {}                                         # node -> her live classes under it
+        for k, cl in enumerate(m.classes):
+            a = m._node.get(cl.name)
             while a is not None:
-                chain[k].append(a); under.setdefault(a, set()).add(k)
-                a = m._parent_node.get(a)
-        size, taken = n.sum(1), set()
-        for k in sorted(range(len(names)), key=lambda k: float(size[k])):
-            if k in taken or names[k] in busy: continue
-            for a in chain[k]:
-                kin = [j for j in under[a] if j != k and j not in taken and names[j] not in busy and len(m.bufs[j])]
-                if not kin: continue
-                j = kin[0] if len(kin) == 1 or not len(m.bufs[k]) else max(kin, key=lambda j: template_sim(m.bufs[k], m.bufs[j]))
-                if not differ(k, j):
-                    small, big = (k, j) if size[k] <= size[j] else (j, k)
-                    self.folds.append((names[small], names[big])); taken |= {k, j}
-                break                                  # only her nearest kin is asked
+                under.setdefault(a, set()).add(k); a = m._parent_node.get(a)
+        cut_sets = {frozenset(under[a]) for a in self.cut_nodes if a in under}
+        cand = {}                                          # the same leaves under several nodes: the highest node stands for them
+        for a, ks in under.items():
+            fs = frozenset(ks)
+            if a in self.cut_nodes or fs in cut_sets: continue
+            if fs not in cand or m._depth[a] < m._depth[cand[fs]]: cand[fs] = a
+        size = torch.bincount(cls, minlength=len(m.classes))
+        rows_of = lambda fs: int(size[list(fs)].sum())
+        taken, searched = set(), 0
+        gen = torch.Generator().manual_seed(self.seed); self.seed += 1
+        for fs in sorted(cand, key=lambda fs: (-rows_of(fs), m._depth[cand[fs]])):
+            if searched >= NODES or rows_of(fs) < MIN_ROWS: break
+            if fs & taken: continue
+            searched += 1
+            R = torch.isin(cls, torch.tensor(sorted(fs))).nonzero().flatten()
+            v, a, g, h = c[R], act[R], gain[R], half[R]
+            V = torch.cat([v[:, cols]] + ([torch.stack([s.value(v[:, s.i], v[:, s.j]) for s in specs], 1)] if specs else []), 1)
+            score, cut = search(V, a, g, h, self.pairs)
+            b = int(score.argmax()); s, bar = float(score[b]), self.bars.get(cand[fs], 0.0)
+            for _ in range(NULL if s > bar else 0):        # RD; stopped at the first shifted search that reaches her score
+                k = int(torch.randint(max(1, len(R) // 10), len(R) - max(1, len(R) // 10), (1,), generator=gen))
+                bar = max(bar, float(search(V.roll(k, 0), a, g, h, self.pairs)[0].max()))
+                if bar >= s: break
+            self.bars[cand[fs]] = bar                      # a node's bar is the best shifted search of ALL its days
+            self.tried.append((cand[fs], len(R), round(s, 2), round(bar, 2)))
+            if s <= bar: continue
+            spec = specs[b - len(cols)] if b >= len(cols) else None
+            side = V[:, b] > cut[b]
+            lo, hi = spec.frame() if spec is not None else (-0.5, 0.5)
+            self.proposals.append({"node": cand[fs], "col": None if spec is not None else cols[b], "spec": spec,
+                                   "cut": float(N_QUANTA * (cut[b] - lo) / (hi - lo)), "score": s, "bar": bar,
+                                   "sides": (q[R[~side][-BUF:]].clone(), q[R[side][-BUF:]].clone())})
+            taken |= fs
+
+    def follows(self, m, q: torch.Tensor, cls: torch.Tensor) -> list:
+        """Does membership follow the cut (plan §32.3)?  For each cut carried out under Q whose two sides still stand:
+        (column, moments of ``q`` under it, the share that fall in a class on their own side of the cut)."""
+        out = []
+        for r in self.cuts:
+            if r.get("kids") is None or r["col"] >= q.shape[1]: continue
+            where = torch.full((len(m.classes),), -1)
+            for k, cl in enumerate(m.classes):
+                a = m._node.get(cl.name)
+                while a is not None:
+                    if a in r["kids"]: where[k] = r["kids"].index(a)
+                    a = m._parent_node.get(a)
+            w = where[cls]
+            if bool((w >= 0).any()):
+                out.append((r["col"], int((w >= 0).sum()), float(((q[w >= 0, r["col"]] > r["cut"]).long() == w[w >= 0]).float().mean())))
+        return out

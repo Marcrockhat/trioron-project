@@ -45,7 +45,9 @@ DAYS, LAST, UNSEEN, DAY_BUDGET = E("DAYS", 30), E("LAST", 10), E("UNSEEN", 20), 
 H, MIN, MARGIN, Z, MEAN = E("H", 96), 3, E("MARGIN", 0.0), E("Z", 2.0), E("MEAN", 1)
 WORTH, ZP, MINP = E("WORTH", ""), 3.0, 5    # plan 28: "" = divisions as before; "follows" / "does" = a held division of her body
 # sense is carried out only when its two children are followed by different things (ZP standard errors, MINP lived times each)
-RESP = E("RESP", "")                        # plan 30: "a" divide where the response changes, "+b" cells across two columns, "+c" kin fold
+RESP = E("RESP", "")                        # plan 32: her body sense's classes are cut where the response changes; "q" the leaves under
+# the node cut become its two sides, "p" each leaf that straddles the cut is divided (plan 30's a|ac|abc: git 65517f5)
+assert RESP in ("", "q", "p")
 AIM = E("AIM", 0)                           # 1 = urges aimed at the pair she has lived least (plan 27.10)
 NA, RAM = len(ACTIONS), 69
 NEEDS = len(sys.argv) > 1 and sys.argv[1] == "needs"
@@ -169,19 +171,23 @@ def worth(body, X, A, felt) -> tuple[int, int]:
 
 
 def respond(body, X, A, felt) -> str:
-    """Hand her body sense's response rule every moment she has lived: its class, the act that followed, what followed (plan 30)."""
-    from trioron.organs.response import Response
+    """Hand her body sense's response rule every moment she has lived: its class, the act that followed, and what followed
+    over the next LOOK moments (plan 32, RC: the search looks 8 ahead; the ledger she chooses by keeps H)."""
+    from trioron.organs.response import LOOK, Response
     from trioron.pcll import N_QUANTA
     import math
     m = body.soma.mixed
-    if getattr(m, "response", None) is None: m.response = Response(cells="b" in RESP, fold="c" in RESP)
+    if getattr(m, "response", None) is None: m.response = Response(mode=RESP)
     q = m.pockets_of(body.seen("soma", body.part("soma", X)))
     cls = m._margins(torch.exp(1j * 2 * math.pi * q / N_QUANTA))[0]
-    N = len(felt) - H
+    N = len(felt) - LOOK
     cs = torch.cat([torch.zeros(1), felt.cumsum(0)])
     r = m.response
-    r.mark(m, q[:N], cls[:N], A[1:N + 1], (cs[H + 1:] - cs[1:N + 1]) / H - felt[:N], (torch.arange(N) // PER_DAY) % 2, NA)
-    return f", to divide {len(r.divisions)}, to grow {[(s.i, s.j, s.w) for s, _ in r.grow]}, to fold {len(r.folds)}; so far {r.done}"
+    r.mark(m, q[:N], cls[:N], A[1:N + 1], (cs[LOOK + 1:] - cs[1:N + 1]) / LOOK - felt[:N], (torch.arange(N) // PER_DAY) % 2, NA)
+    pr = lambda p: f"node {p['node']} " + (f"column {p['col']}" if p["spec"] is None else f"columns {p['spec'].i}, {p['spec'].j} weights {tuple(round(w, 2) for w in p['spec'].w)}") \
+        + f" cut {p['cut']:.0f} score {p['score']:.1f} over bar {p['bar']:.1f} sides {len(p['sides'][0])} / {len(p['sides'][1])}"
+    return (f", her acts change {len(r.cols)} columns, act pairs {[(ACTIONS[a], ACTIONS[b]) for a, b in r.pairs]}, searched (node, moments, score, bar) {r.tried}, "
+            f"to cut [{'; '.join(pr(p) for p in r.proposals)}]; so far {r.done}")
 
 
 class Hers:
@@ -246,10 +252,19 @@ def read(ambient):
     Xu, Au = unseen(body.seed, ex["world"].corridor, by_ledger(L, hers.one))
     row("she chooses (her body, living)", torch.cat(log["X"][-LAST:]), torch.cat(log["action"][-LAST:]), Xu, Au, torch.cat(log["why"][-LAST:]))
     m = hers.m
-    if getattr(m, "response", None) is not None or m.specs:
-        print(f"  response rule: {getattr(getattr(m, 'response', None), 'done', None)}; cells across two columns (column, column, weights): "
+    r = getattr(m, "response", None)
+    if r is not None or m.specs:
+        Xl = torch.cat(log["X"][-LAST:]); cl = hers.all(Xl)[0]
+        print(f"  response rule: {getattr(r, 'done', None)}; cells across two columns (column, column, weights): "
               f"{[(s.i, s.j, tuple(round(w, 2) for w in s.w)) for s in m.specs]}; classes by moments of her last {LAST} days: "
-              f"{sorted(torch.bincount(hers.all(torch.cat(log['X'][-LAST:]))[0]).tolist(), reverse=True)[:12]}")
+              f"{sorted(torch.bincount(cl).tolist(), reverse=True)[:12]}")
+        for c in getattr(r, "cuts", []):
+            print(f"    cut at sitting {c['period']}: node {c['node']} ({c['leaves']} leaves), column {c['col']}"
+                  + (f" = columns {c['spec'].i}, {c['spec'].j} weights {tuple(round(w, 2) for w in c['spec'].w)}" if c["spec"] is not None else "")
+                  + f", cut {c['cut']:.0f}, score {c['score']:.1f} over bar {c['bar']:.1f}")
+        if hasattr(r, "follows"):
+            print(f"    membership (column, moments of her last {LAST} days under the cut, share in a class on their own side): "
+                  f"{[(c, n, round(s, 3)) for c, n, s in r.follows(m, m.pockets_of(hers.see(Xl)), cl)]}")
     U, W = torch.cat(log["urge"][-LAST:]), torch.cat(log["why"][-LAST:])
     calm = felt_of(torch.cat(log["X"][-LAST:])) < 0.02
     prev = torch.cat([torch.tensor([False]), calm[:-1]])
