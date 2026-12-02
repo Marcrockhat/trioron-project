@@ -3353,3 +3353,28 @@ time-shift bar), adapt `MixedStreamController._respond` (Q: the leaves under a n
 replaced by two classes whose buffers are her newest 400 moments on each side; P: each
 straddling leaf divided), `fetal_choose.py RESP=q|p`, a smoke test on a scratch copy, the
 tests, then the chain on four seeds.
+
+### 32.7 Built (s076)
+`trioron/organs/response.py` rewritten (the §30 rule is gone from it; git `65517f5` keeps it);
+`MixedStreamController._respond` carries out Q and P; `fetal_choose.py RESP=q|p`;
+`cut_probe.py` now uses the organ's own search; `tests/test_response.py` (three tests of the
+search). Tests after: 175 pass (172 and the three new), the four known v2 failures.
+- **Checked read-only before anything lived:** the rule's search on the day-70 bodies of
+  seeds 0 and 1 gives §31's result (5.9 over a bar of 3.7: memory with held, weight 1 to
+  −.5; 3.7 over 3.6: weight 1 to −.33). RA finds by itself that hold opposes let go and
+  mark opposes wipe; work has no opposite and is scored against still.
+- **Built where the draft was silent, Chloe's doing, his to reverse:**
+  1. A node searched again on a later day keeps as its bar the best of ALL its shifted
+     searches. On the smoke test, with 20 fresh shifts every day, cuts passed at 2.6 over
+     2.5 and 3.2 over 2.6: a node tried daily passes by the luck of the draw.
+  2. At most 3 nodes are searched a day, the largest first, each of at least 400 moments.
+     A node below the root can be cut while the root is not; under Q a later cut at the
+     root would then replace it.
+  3. One bar for the whole search at a node (single columns, pairs and every act pair
+     together). The shift is made within the node's own moments, by at least a tenth of them.
+  4. A pair needs no margin over the best single column. At most 6 cells in an organ.
+  5. Under Q the two new classes hold her newest 400 moments on each side, are unlabelled,
+     and hang under the node cut. Under P the search goes on at the cut node's children in
+     her old tree (P makes no node for a "side").
+  6. The ledger she chooses by is made at the start of a day; on the day a cut is carried
+     out it still counts by the classes of the morning. One confused day per cut.
