@@ -16,7 +16,7 @@ where her search found the reader's cut; on seeds 0 and 3 the search found anoth
 which does not direct her. No home was touched.
 
 ## READ THIS FIRST (s078)
-- Read `docs/design/matron_rules.md` and `docs/design/vee_development.md` **§32.10** (does a class
+- Read `docs/design/matron_rules.md` and `docs/design/vee_development.md` **§32.11** (why the search finds another cut on two seeds), **§32.10** (does a class
   that reads only its cut's column direct her), **§32.9** (the check, the two repairs, the
   trial), then §32.8, §32.7, §32, §31, §29, §27.10, §26, §25.
 - **Nothing is running.** The chain ended `CHAIN DONE`.
@@ -32,6 +32,8 @@ which does not direct her. No home was touched.
 - "Okay try that." (to: (a) as the repair, (b) checked read-only first.)
 - "Yes on 1. Okay on 2. Do you need new session?": 1 = "Okay try that." was his yes under
   rule 25 to the learner change of (a); 2 = the read-only measurement of §32.10.
+- "Okay lets continue." Chloe took it as the go-ahead for the read-only look of §32.11
+  ONLY, not as a yes to changing what a class is.
 
 ## 1. The read-only check of (b) (plan §32.9; scratch script, not kept)
 - A cell's lived column equals `spec.pockets` of her receptors' pockets in each moment's
@@ -83,14 +85,25 @@ which does not direct her. No home was touched.
   groups apart and the cut's column is 11th–41st of 87; on three bodies all moments are
   in one group. §32.9's shares 1.00 and .90 are bodies with all moments on one side.
 
+## 5. Why the search finds another cut on seeds 0 and 3 (plan §32.11; read-only)
+- The bar does not choose: 240, 10, 200, 15 candidates clear it at the root; the winner is
+  ahead of the reader's own number by .1–.3 (behind on seed 3). Longer looks do not help.
+- A second score (what choosing by the cut would bring, even days against odd) ranks the
+  reader's cut 519th, 131st, 17th, 168th. On seed 0 the cut (39, 74) is first by both
+  scores and lived alone gives .414 / .398 against the reader's .244 / .230.
+- **Chloe's reading, hers:** her 70 days are a kicker's; what a cut is worth shows only
+  once she chooses by it (her days change). A cut cannot be chosen once from kicker days
+  and kept for good; "a cut once made is not undone" (§32) is what the numbers speak against.
+
 ## Decisions waiting on Rocky
 - **First, what a class made by a cut is (rule 25).** Chloe's proposal, not signed, not
   built: a class made by a cut is decided by that cut's column alone (her other columns do
   not vote), so the tree of cuts is her classifier for that organ. §32.10 shows this
   reaches the mark where the search finds the right cut.
-- **Second, the search finds another cut on two seeds of four** (above its bar, and it
-  does not direct her). Not diagnosed; Chloe would look read-only at how the reader's cut
-  scores on seeds 0 and 3 and why something else scores higher, before proposing anything.
+- **Second, a cut tried by living it (not drafted).** Chloe's proposal for a draft: a cut
+  is made on trial, she lives some days choosing by it, and it is kept only if she feels
+  better by it than without it; else it is undone and the next candidate tried. This
+  reverses §32's "no folding". To be drafted as §33 for his signature before any build.
 - Which repair stays, (a) or (b); the trial does not choose. Until then both are opt-in.
 - A stricter bar for nodes made by a cut; no cell for a near-copy of a quantity she has.
 - The six things of §32.7, his to reverse.
@@ -102,7 +115,7 @@ which does not direct her. No home was touched.
   throwaways. Z, W, X, V, T, Q, R, S, F1–F5: as in the s074 handoff (`ac34bfb`).
 
 ## Open / not diagnosed
-1. Why the search's best cut is not the directing one on seeds 0 and 3.
+1. How many days of living a cut shows its worth, and against what (not measured).
 2. What her discrete columns 16–23 are, that they decide her class groups.
 3. Whether the same gap between forward path and back-fill matters in the ear and the
    sense of change (their coherence cells are tried on canonical pockets and lived in the

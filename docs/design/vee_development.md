@@ -3542,3 +3542,46 @@ two groups of classes under the first cut are told apart by other columns than t
    cut above the bar is not the reader's and does not direct her. The score (difference
    between opposed acts in what follows over 8 moments) is not yet the same thing as
    "choosing by this cut makes her feel better". Not diagnosed.
+
+### 32.11 Why the search finds another cut on seeds 0 and 3 (s077; read-only, no body saved; Rocky: "Okay lets continue.")
+At the root of the four day-70 bodies, her 70 kicker days. Scratch scripts, not kept.
+
+**A. The search's own score (§32.1), the reader's cut put beside the winner, look 8:**
+
+| seed | bar | candidates over the bar | winner: score; same side as the reader's cut | the reader's own number: best of 7 cuts; cut at .5 | her pair nearest the reader's cut: same side; score; rank |
+|---|---|---|---|---|---|
+| 0 | 3.71 | 240 of 1,065 | 5.92; .68 | 5.66; 4.79 | .90 (column 74); 3.42; 269 |
+| 1 | 3.58 | 10 of 924 | 3.70; .99 | 3.65; 3.23 | .99; 3.70; 1 |
+| 2 | 2.99 | 200 of 924 | 5.25; .98 | 5.15; 4.97 | .98; 5.21; 3 |
+| 3 | 3.36 | 15 of 924 | 4.46; .79 | 4.71; 3.24 | .95; 3.32; 16 |
+
+- The bar does not choose: up to 240 candidates clear it. The winner is ahead of the
+  reader's number by .1–.3 on every seed (behind it on seed 3). Which one wins is within
+  what a few moments change: on seed 1 the winner changes when 88 moments are left out.
+- At looks of 24 and 96 it is no better: on seeds 0 and 3 the winner is still not the
+  reader's (.81, .82; .79, .56 same side); on seed 1 nothing clears the bar.
+
+**B. Another score tried: what choosing by the cut would bring** (on her even days take,
+on each side, the act followed by the best change in what she feels; read what followed
+that act on her odd days; less the same with one class; both ways round). Over 96 moments:
+
+| seed | the reader's cut: value; rank | best candidate: value; same side as the reader's | shifted, max |
+|---|---|---|---|
+| 0 | +.004; 519 of 1,066 | +.177; .69 | +.083 |
+| 1 | +.003; 131 of 925 | +.069; .61 | +.038 |
+| 2 | +.030; 17 of 925 | +.056; .66 | +.024 |
+| 3 | +.015; 168 of 925 | +.123; .75 | +.046 |
+
+- By this score the reader's cut is not near the top on any seed, and on seed 0 the cut
+  (39, 74) is first by both scores, far over its shifted copies; yet lived alone it gives
+  .414 / .398 against the reader's .244 / .230 (§32.10).
+
+**Chloe's reading, hers.** It is not a fault of the score that another score mends. Her
+70 days are a kicker's: acts taken at random. In those days the reader's cut does not look
+better than many others, and on seed 0 it looks worse. What a cut is worth shows only once
+she chooses by it: her days change (on seed 0 every moment of her last 10 days is on one
+side of the cut she was given). So a cut cannot be chosen once from her kicker days and
+kept for good. §32 says "a cut once made is not undone"; that is the part these numbers
+speak against. A cut has to be tried by living it and dropped if she does not feel better
+by it than without it. That is §28's question (a division judged by consequence) asked of
+a whole cut and measured by what she feels, not by coherence. Not drafted.
