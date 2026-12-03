@@ -3494,3 +3494,51 @@ on day 3.
   narrow-cut problem was not addressed here.
 - Seed 3 under canon lived at .210, under the mark (.292) and level with the reader (.214).
   One body.
+
+### 32.10 Does a class that reads only its cut's column direct her? (s077; read-only, no body saved; Rocky: "Okay on 2.")
+Rocky also confirmed (s077): "Yes on 1": "Okay try that." was his yes to the learner
+change of canon (a). Scratch scripts, not kept; nothing was built.
+
+**A. Her first cut's column ALONE, measured exactly as the mark was (§29: a day-70 body
+only read, her world copied, 30 days chosen by a ledger over two GIVEN classes, then 20
+unseen days).** The first cut is the one her own search found on day 1 of §32.9's trial.
+Last 10 lived days / unseen, per seed:
+
+| seed | the reader's cut, given (the mark) | her first cut alone, canon | same side as the reader's cut | her first cut alone, lived | same side |
+|---|---|---|---|---|---|
+| 0 | .244 / .230 | .414 / .398 (39, 74; 1, −.5) | .68 | .412 / .392 (39, 74; 1, −.33) | .64 |
+| 1 | .490 / .326 | **.491 / .324** (5, 39; 1, −.33) | .99 | **.494 / .329** (5, 24; 1, −1) | .97 |
+| 2 | .297 / .168 | **.307 / .174** (5, 39; 1, −.5) | .98 | **.322 / .175** (6, 39; 1, .33) | .94 |
+| 3 | .137 / .217 | .986 / .952 (5, 24; .33, −1) | .82 | .292 / .400 (5, 39; 1, −1) | .71 |
+| mean | .292 / .235 | .550 / .462 | | .380 / .324 | |
+
+- The procedure reproduces the mark (.292 / .235).
+- **On seeds 1 and 2 her own search found the reader's cut** (the same side for .94–.99 of
+  her moments) **and that column alone reaches the mark of its seed.** In §32.9's trial the
+  same two seeds, with the same cut found, lived at .377 and .373 unseen under canon: the
+  cut was found and her classes did not keep it.
+- **On seeds 0 and 3 the search found another cut** (the same side as the reader's for
+  .64–.82), above its bar, and that cut alone does not direct her; on seed 3 under canon
+  it is far worse than no class (.986 / .952). On seed 0 all her moments of the last 10
+  days fall on one side of it.
+
+**B. Which columns carry membership (the eight bodies of §32.9, her last 10 days).** The
+two groups of classes under the first cut are told apart by other columns than the cut's:
+- On four bodies of eight (seeds 0 and 2, both repairs) her discrete columns 16–23 differ
+  wholly between the two groups; the cut's column is 11th to 41st of 87 in how well it
+  tells them apart. On seed 2 under canon, where the cut found was the reader's, the cut's
+  column does not differ between her two groups at all.
+- On three bodies every moment of the last 10 days is in ONE of the two groups (canon seed
+  3; lived seeds 1 and 3): the other side's classes are no longer used.
+- So §32.9's shares "on its own side" are partly empty: 1.00 (lived, seed 3) and .90
+  (canon, seed 0) are bodies where all moments are on one side.
+
+**Chloe's reading, hers.** Two separate faults, in this order of weight:
+1. **Her classes do not keep a cut.** Shown directly: the right cut, held by a class that
+   reads only its column, reaches the mark on seeds 1 and 2; her classes (nearest template
+   over all columns) lose the same cut. A class made by a cut must be decided by that cut.
+   This changes what a class is (rule 25).
+2. **The search does not always find the cut that directs.** On two seeds of four the best
+   cut above the bar is not the reader's and does not direct her. The score (difference
+   between opposed acts in what follows over 8 moments) is not yet the same thing as
+   "choosing by this cut makes her feel better". Not diagnosed.

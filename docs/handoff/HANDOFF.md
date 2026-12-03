@@ -2,7 +2,7 @@
 
 **Session date:** 2026-12-03
 **Session number:** 077
-**Session title:** The grown cell's column made the quantity searched, two ways (plan §32.9), tried under Q on four seeds: neither reaches the mark; the cell's column was a real defect and not the whole cause
+**Session title:** The grown cell's column made the quantity searched, two ways (plan §32.9), tried under Q on four seeds: neither reaches the mark; the cell's column was a real defect and not the whole cause; then read-only (§32.10): the right cut, held by a class that reads only its column, reaches the mark on the two seeds where her search finds it
 
 **Summary.** s076 ended on a decision: a cell grown for a cut lives a different value from
 the one the cut was found on. Rocky: "Okay try that." (to: (a) as the repair, (b) checked
@@ -10,11 +10,15 @@ read-only first). The check passed on four seeds; both repairs were built opt-in
 tried under Q (copies of the four day-70 bodies, 30 days). What she feels, lived / unseen,
 mean of four, lower is better: **canon (a) .478 / .362, lived (b) .462 / .378**; Numa rule
 .426 / .392; the mark (two given classes) .292 / .235. The first cut is held by her
-classes on about half the bodies and lost on the other half. No home was touched.
+classes on about half the bodies and lost on the other half. Then, read-only (§32.10):
+her first cut's column ALONE, measured as the mark was, reaches the mark on seeds 1 and 2,
+where her search found the reader's cut; on seeds 0 and 3 the search found another cut,
+which does not direct her. No home was touched.
 
 ## READ THIS FIRST (s078)
-- Read `docs/design/matron_rules.md` and `docs/design/vee_development.md` **§32.9** (the
-  check, the two repairs, the trial), then §32.8, §32.7, §32, §31, §29, §27.10, §26, §25.
+- Read `docs/design/matron_rules.md` and `docs/design/vee_development.md` **§32.10** (does a class
+  that reads only its cut's column direct her), **§32.9** (the check, the two repairs, the
+  trial), then §32.8, §32.7, §32, §31, §29, §27.10, §26, §25.
 - **Nothing is running.** The chain ended `CHAIN DONE`.
 - **One living organism, on this PC only, uncommitted:** `outputs/incubator/xofie/` — Xofie
   ("she"), 100 days old, held at fetal day 70, stage file `fetal`, never addressed.
@@ -25,9 +29,9 @@ classes on about half the bodies and lost on the other half. No home was touched
   moved to another PC by git.
 
 ## Rocky's words this session (s077)
-- "Okay try that." Nothing else. Chloe took it as his yes under rule 25 to the learner
-  change in (a), built opt-in; **he has not confirmed that reading**, and has not read
-  §32.9. If he meant only the read-only check, `_composed`'s canon branch comes out.
+- "Okay try that." (to: (a) as the repair, (b) checked read-only first.)
+- "Yes on 1. Okay on 2. Do you need new session?": 1 = "Okay try that." was his yes under
+  rule 25 to the learner change of (a); 2 = the read-only measurement of §32.10.
 
 ## 1. The read-only check of (b) (plan §32.9; scratch script, not kept)
 - A cell's lived column equals `spec.pockets` of her receptors' pockets in each moment's
@@ -66,13 +70,27 @@ classes on about half the bodies and lost on the other half. No home was touched
   What remains is that a class is the nearest template over all 82–87 columns, so a cut on
   one column is held only where her other columns go with it. P was not run again.
 
+## 4. Read-only after the trial (plan §32.10; scratch scripts, not kept; nothing built)
+- As the mark was measured (§29: day-70 body only read, 30 days by a ledger over two given
+  classes, 20 unseen): the reader's cut reproduces the mark, .292 / .235 (per seed .244 /
+  .230, .490 / .326, .297 / .168, .137 / .217).
+- Her first cut's column alone, canon: .414 / .398, **.491 / .324, .307 / .174**, .986 /
+  .952; lived: .412 / .392, **.494 / .329, .322 / .175**, .292 / .400. On seeds 1 and 2
+  her cut is the reader's (same side for .94–.99 of moments) and reaches the mark; on
+  seeds 0 and 3 it is another cut (.64–.82) and does not direct her.
+- In the trial the same seeds 1 and 2 lived at .377, .373 unseen: found, and not kept.
+- Membership: on four bodies of eight her discrete columns 16–23 wholly tell the two class
+  groups apart and the cut's column is 11th–41st of 87; on three bodies all moments are
+  in one group. §32.9's shares 1.00 and .90 are bodies with all moments on one side.
+
 ## Decisions waiting on Rocky
-- **First:** whether "Okay try that." was his yes to the learner change of (a) (above).
-- **Then, what next for §32.** Chloe's proposal, not signed: before any more rule, one
-  read-only question on the eight `resp3` bodies: on the bodies where the first cut was
-  lost, which columns carry membership, and does a class decided by the cut column ALONE
-  (a class that reads only the columns of its cut) direct her to the mark? That would be a
-  change to what a class is (rule 25) and is only to be measured, not built, until he says.
+- **First, what a class made by a cut is (rule 25).** Chloe's proposal, not signed, not
+  built: a class made by a cut is decided by that cut's column alone (her other columns do
+  not vote), so the tree of cuts is her classifier for that organ. §32.10 shows this
+  reaches the mark where the search finds the right cut.
+- **Second, the search finds another cut on two seeds of four** (above its bar, and it
+  does not direct her). Not diagnosed; Chloe would look read-only at how the reader's cut
+  scores on seeds 0 and 3 and why something else scores higher, before proposing anything.
 - Which repair stays, (a) or (b); the trial does not choose. Until then both are opt-in.
 - A stricter bar for nodes made by a cut; no cell for a near-copy of a quantity she has.
 - The six things of §32.7, his to reverse.
@@ -84,8 +102,8 @@ classes on about half the bodies and lost on the other half. No home was touched
   throwaways. Z, W, X, V, T, Q, R, S, F1–F5: as in the s074 handoff (`ac34bfb`).
 
 ## Open / not diagnosed
-1. How her two classes come to hold the sides of a cut exchanged (.17, .10).
-2. Why the first cut is lost on some bodies and held on others under the same repair.
+1. Why the search's best cut is not the directing one on seeds 0 and 3.
+2. What her discrete columns 16–23 are, that they decide her class groups.
 3. Whether the same gap between forward path and back-fill matters in the ear and the
    sense of change (their coherence cells are tried on canonical pockets and lived in the
    per-moment frame): not checked. Xofie's own organs were not read.
@@ -93,7 +111,9 @@ classes on about half the bodies and lost on the other half. No home was touched
    earn a place; from s074: the blurred ear's first division failing in a third of raisings.
 
 ## NEXT (s078)
-1. Rocky's answers above.
+1. Rocky's answers above. The mark's procedure with any given class function: copy the
+   `minds` loop of `fetal_choose.py` (rows of `needs`); a cut's column alone =
+   `spec.pockets(m.pockets_of(...)) > cut` on a `call_s{n}_court` body.
 2. To repeat a read: `AIM=1 VEE_HOME=outputs/incubator/copies/call_s0_resp3_canon python3
    experiments/incubator/fetal_choose.py read` (prints every cut and the membership
    shares). A new trial: copy `resp3_trial_s077.sh`. The search alone, read-only:
