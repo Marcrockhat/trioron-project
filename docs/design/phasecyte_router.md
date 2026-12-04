@@ -211,3 +211,53 @@ ear .09/.61/.61/.59 → **.79/.84/.88/.83**; soma .00 ×4 → .08/.14/.13/.07; k
 4. On "compared to k-means it works": as a concept, yes, the pieces behave. As a result she
    TIES k-means on these closed synthetic rows (§7). Nothing here shows her ahead; that is
    what the open part of each trial is for.
+
+## 10. The logic trial, run and read (s079; toy leaves; the gate is NOT passed)
+Rocky, to the draft's defaults (chained programs on a ring of 5; four table experts, FETCH,
+ANSWER; label = the act that was right; UNKNOWN taught on operation 5, which has no expert;
+the matron at every step; a free toy layout; gate: not under the plain controls by more
+than .05 on routing, and UNKNOWN said on operation 5, four seeds): "Yes, go ahead."
+`experiments/progenitor/router_logic.py`, log `outputs/router_logic_s079.log`, 464 s.
+- Row: 21 statement columns (value held 5, operation waiting 6, ended, her last act 8,
+  refused); all become discrete lines, so no reference column is needed.
+- Life: 600 one-operation programs in four waves, 600 mixed (operations 1–5, 2–4 long);
+  then the OPEN PART: 300 programs that also hold operation 6, whose expert arrives with it.
+- Changed from the draft, said here: k-means was not run (nearest mean and least squares
+  were); the fifth operation is TAUGHT as UNKNOWN (his ruling c), so the never-seen thing
+  is operation 6; at the test she acts on her first pick and nobody corrects her.
+
+Unseen programs, steps right / whole chains right, seeds 0–3:
+
+| | her | nearest mean | least squares (refitted every sitting) |
+|---|---|---|---|
+| after phase 1, operations 1–4 | .95/.71, .78/.17, .82/.26, .93/.61 | .78/.16, .80/.17, .78/.14, .90/.44 | 1.00/1.00 ×4 |
+| after phase 1, operation 5 (UNKNOWN) | .95/.72, .78/.22, .83/.32, .89/.45 | .72–.78 / .00 | 1.00/1.00 ×4 |
+| after operation 6 arrived: old operations | .99/.91, .88/.41, .91/.51, .97/.81 | as before | 1.00/1.00 ×4 |
+| after operation 6 arrived: operation 6 | .84/.19, .75/.12, .84/.20, .86/.27 | .71–.79 / .00 | 1.00/1.00 ×4 |
+| first wave, read again at the end | 1.00/1.00 ×4 | 1.00/1.00 | 1.00/1.00 |
+| her classes (named) | 115 (112), 103 (92), 109 (102), 108 (104) | | |
+
+- **The gate is not passed.** Least squares is right at every step on every seed, on the
+  old operations and on operation 6 after 300 programs. She is .05–.22 under it on steps
+  and far under it on whole chains (.17–.71 against 1.00); on operation 6 she gets .12–.27
+  of chains.
+- She is above the nearest mean on whole chains on every seed, and she does learn UNKNOWN
+  for operation 5 (as a taught act, to the level of her other acts). Her early memory holds
+  (first wave 1.00). More life helps her: the old operations rose from .78–.95 to .88–.99
+  of steps over the 300 late programs.
+- Operation 6 before anyone taught it: her first pick was E2, E2, UNKNOWN, UNKNOWN; none of
+  her first 20 picks there was right (a new act cannot be picked before it has a name).
+- **Her own frustration said almost nothing here.** On the old operations she read
+  FRUSTRATED at .00 of moments while being wrong at .05–.22 of them: her classes on
+  discrete lines have no spread, so any lead reads as clear. Only on operation 6 did it
+  speak: FRUSTRATED at .06–.14 of moments, wrong at .44–.75 of those against .06–.23 of the
+  rest.
+
+**Read (Chloe's).** The draft named this beforehand ("where this does not fit her"): the
+act hangs on 7 of the 21 columns, but all 21 vote. Value held and last act vary inside one
+act, so she cuts each act into about 110 classes, one per combination met, and each needs
+three named members; a combination not yet met falls to a neighbour with another act's
+name. Least squares simply gives the other 14 columns no weight. That is the difference,
+and it is her form (every column votes), not a lack of teaching time alone. Not tried,
+and not tuned after the fact: a row of only the 7 columns that matter (it would say the
+loop works when the row is chosen for her, which is the harness doing the reasoning).

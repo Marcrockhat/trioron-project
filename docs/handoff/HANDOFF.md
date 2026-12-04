@@ -96,6 +96,18 @@ Comapred to k-means, I think it works."
 - Told to him: she TIES k-means on the closed synthetic rows; "works" is true of the
   pieces, not of a lead.
 
+## The logic trial (design file §10; log `outputs/router_logic_s079.log`): gate NOT passed
+Rocky to the draft's defaults: "Yes, go ahead." `experiments/progenitor/router_logic.py`,
+four seeds, 464 s. Unseen programs, steps right / chains right:
+- old operations after phase 1: her .78–.95 / .17–.71; nearest mean .78–.90 / .14–.44;
+  least squares 1.00 / 1.00 on every seed.
+- operation 6 (new mid-stream, 300 programs): her .75–.86 / .12–.27; least squares 1.00.
+- She learns UNKNOWN for operation 5 as a taught act; first wave held 1.00; about 110
+  classes. Her FRUSTRATED reading: .00 of moments on the old operations though wrong at
+  .05–.22 (discrete classes have no spread); on operation 6 it marks her errors in part.
+- Chloe's reading: the act hangs on 7 of 21 columns and all 21 vote, so she cuts each act
+  into one class per combination met. The draft had named this.
+
 ## 1. Vee: the s078 study, carried whole (Chloe's reading throughout; for Rocky to correct)
 
 **How the phasecyte learns, as the spec and the code have it.**
@@ -235,9 +247,8 @@ sentences fed as the 64 dense numbers against a feed whose columns each mean one
    earn a place; from s074: the blurred ear's first division failing in a third of raisings.
 
 ## NEXT (s080)
-1. The shared pieces are done. Next is the logic trial.
-2. Then the logic trial: put the logic draft's 7 decisions and its gates to him, build
-   only after his yes.
+1. The logic trial is run and did not pass (above). Rocky decides what follows: the image
+   trial as drafted (its 8 decisions first), or something for the logic row first.
 3. Vee / Xofie, only if he turns back to them: the check of section 1 as in the s078
    handoff (`88d43d5`, NEXT item 2); s077 reads: `AIM=1
    VEE_HOME=outputs/incubator/copies/call_s0_resp3_canon python3
