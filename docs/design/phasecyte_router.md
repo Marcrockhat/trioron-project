@@ -141,3 +141,32 @@ weak; those numbers are not reported).
 - (B) The reference column: keep it for the image trial (pixels at the top of the range do
   occur) and accept no EMPTY there, or try the centred filter that `nest.py` already has
   (common-mode phasor subtracted, s039) for the margin. Not tried.
+
+## 8. The reading on phasecytes that have lived (s079; read-only, nothing saved)
+Rocky, to §7: "8 columns is too small to say anything isn't? Can you try with some of
+trained phasecytes and can you check on what column size this pahsecytes was trained?" and,
+to (B): "Keep the no Empty." (the reference column stays; EMPTY is given up).
+The only lived phasecytes on disk are the incubator's bodies. Read here: the four throwaway
+day-70 copies `outputs/incubator/copies/call_s{0..3}_court` (not an organism's home; loaded,
+read, not written: file times unchanged). `experiments/progenitor/reading_bodies.py`, log
+`outputs/reading_bodies_s079.log`. The last 2,000 moments each had lived, three leaves a body.
+
+| leaf | columns it reads (continuous + discrete lines) | classes | clean ceiling √(2·columns) | RESOLVED, seeds 0–3 | gap: median; largest |
+|---|---|---|---|---|---|
+| ear (language) | 64 + 0 | 8–15 | 11.3 | .09, .61, .61, .59 | 2.7–4.4; 6.3–6.9 |
+| soma (body sense) | 65 + 16 = 81 | 111–120 | 12.7 | **.00, .00, .00, .00** | .7–.9; 2.5–3.3 |
+| kin (sense of change) | 16–17 + 13–22 = 30–38 | 12–15 | 7.7–8.7 | **.00** ×4 | .8–1.1; 2.6–2.8 |
+
+No leaf reads EMPTY (the margin sits at its ceiling: these are her own moments).
+
+**Read (Chloe's).** He is right that 8 columns alone say little, and §7's "needs a wide row"
+was too simple. Width is not what decides. The soma is the widest leaf (81 columns) and
+resolves nothing; the ear, narrower with few classes, resolves about .6 on three seeds.
+gap = √(Σ|T_top − T_2nd|² / 2): it measures how far apart her two best classes are. A leaf
+that has divided finely (111–120 classes) has a near neighbour for every class, differing on
+a few columns, and the gap stays under 3 however many columns there are. The synthetic
+49-column rows resolved because their classes were far apart on every column. So by this
+state a lived, finely divided leaf is FRUSTRATED at every moment, and "her own frustration
+says failed" (his answer 2) cannot be read from the state at K = 3 as it stands. Not known:
+how a toy leaf on the logic or the patch rows divides, and so where it falls between the
+ear and the soma.

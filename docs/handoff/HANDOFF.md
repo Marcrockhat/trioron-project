@@ -71,6 +71,18 @@ Synthetic classes, noise SD .04, no labels. 8 columns: 16 classes, seeds 0–3. 
 - The first run's k-means used one random start and was a weak control; replaced, and
   those numbers are not kept.
 
+## The reading on lived bodies (design file §8; log `outputs/reading_bodies_s079.log`)
+Rocky: "8 columns is too small to say anything isn't? Can you try with some of trained
+phasecytes and can you check on what column size this pahsecytes was trained?" and
+"Keep the no Empty." (B settled: the reference column stays, EMPTY is given up.)
+Read-only on the four throwaway day-70 copies `call_s{0..3}_court` (not written):
+- ear 64 columns, 8–15 classes: RESOLVED .09 / .61 / .61 / .59.
+- soma 81 columns (65 continuous + 16 discrete), 111–120 classes: RESOLVED .00 on all four.
+- kin 30–38 columns, 12–15 classes: RESOLVED .00 on all four.
+- Chloe's reading: width does not decide; how far apart the two best classes are does. A
+  finely divided leaf has a near neighbour for every class and is FRUSTRATED at every
+  moment by this state. Her "needs a wide row" of the check was too simple.
+
 ## 1. Vee: the s078 study, carried whole (Chloe's reading throughout; for Rocky to correct)
 
 **How the phasecyte learns, as the spec and the code have it.**
@@ -181,9 +193,9 @@ sentences fed as the 64 dense numbers against a feed whose columns each mean one
     state may read FRUSTRATED on everything. Ways out, none built: several looks at the
     same thing added before reading (her own law); the gap read against the class's own
     spread (a change of the test, rule 25); a fixed cut on the gap (works, but a threshold).
-  - (B) The reference column loses EMPTY. Keep it for images and accept that, or try the
-    centred filter `nest.py` already has (s039). `unknown` is a taught class by his ruling,
-    so EMPTY is not relied on.
+  - (B) SETTLED (Rocky): "Keep the no Empty." The reference column stays.
+  - (A) is sharper after the lived bodies: the state at K = 3 cannot say "failed" on a
+    finely divided leaf of any width. Still his.
 - The logic draft's own 7 decisions, then the image draft's 8 (its section 6), then the
   language draft's 7: each asked when its turn comes, gates fixed before it runs.
 - Settled and carried: the top-two reading is a readout (built); `unknown` is taught only;
@@ -218,7 +230,7 @@ sentences fed as the 64 dense numbers against a feed whose columns each mean one
    earn a place; from s074: the blurred ear's first division failing in a third of raisings.
 
 ## NEXT (s080)
-1. Rocky answers (A) and (B). A cheap read that would inform (A) and needs no decision:
+1. Rocky answers (A). A cheap read that would inform (A) and needs no decision:
    run `reading_check.py`'s rows on a row shaped like the logic draft's (32 columns of
    ±.5 statements, discrete lines) and see what share of clean moments resolve.
 2. Then the logic trial: put the logic draft's 7 decisions and its gates to him, build
