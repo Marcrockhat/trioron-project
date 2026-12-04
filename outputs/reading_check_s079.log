@@ -1,0 +1,33 @@
+# reading check: 8 columns, 16 true classes, sd 0.04, 8000 moments lived, 500 a sitting, seeds 0..3
+# states are shares empty/frustrated/resolved
+
+## (i)-(iii) reference column ON
+seed | her classes | (i) clean e/f/r | named right: hers, k-means | (ii) halfway e/f/r | top+second are the pair: hers, k-means | top is one of the pair | AUC clean-vs-halfway: her gap, k-means ratio | (iii) noise e/f/r | AUC clean-vs-noise: her margin, k-means d1 | clean gap median, max; clean margin median; halfway gap median; noise margin median
+0 | 17 | 0.00/1.00/0.00 | 1.000, 1.000 | 0.00/1.00/0.00 | 0.49, 0.46 | 0.67 | 0.968, 0.974 | 0.16/0.84/0.00 | 1.000, 1.000 | 1.08, 1.81, 4.22, 0.11, 3.36
+1 | 14 | 0.00/1.00/0.00 | 0.863, 0.878 | 0.00/1.00/0.00 | 0.35, 0.40 | 0.56 | 0.968, 0.985 | 0.18/0.82/0.00 | 1.000, 1.000 | 1.09, 1.99, 4.21, 0.16, 3.31
+2 | 18 | 0.00/1.00/0.00 | 1.000, 1.000 | 0.00/1.00/0.00 | 0.53, 0.55 | 0.74 | 0.938, 0.954 | 0.14/0.87/0.00 | 1.000, 1.000 | 1.20, 1.79, 4.22, 0.12, 3.37
+3 | 16 | 0.00/1.00/0.00 | 1.000, 1.000 | 0.00/1.00/0.00 | 0.58, 0.58 | 0.74 | 1.000, 1.000 | 0.14/0.86/0.00 | 1.000, 1.000 | 1.13, 1.76, 4.22, 0.12, 3.37
+
+## (i)-(iii) reference column OFF
+seed | her classes | (i) clean e/f/r | named right: hers, k-means | (ii) halfway e/f/r | top+second are the pair: hers, k-means | top is one of the pair | AUC clean-vs-halfway: her gap, k-means ratio | (iii) noise e/f/r | AUC clean-vs-noise: her margin, k-means d1 | clean gap median, max; clean margin median; halfway gap median; noise margin median
+0 | 16 | 0.00/1.00/0.00 | 1.000, 1.000 | 0.82/0.18/0.00 | 0.47, 0.51 | 0.63 | 1.000, 1.000 | 0.99/0.01/0.00 | 1.000, 1.000 | 1.94, 2.66, 3.88, 0.21, 1.69
+1 | 17 | 0.00/1.00/0.00 | 1.000, 0.935 | 0.72/0.28/0.00 | 0.41, 0.39 | 0.56 | 0.969, 0.935 | 0.99/0.01/0.00 | 1.000, 1.000 | 1.82, 2.83, 3.88, 0.24, 1.67
+2 | 16 | 0.00/1.00/0.00 | 1.000, 1.000 | 0.84/0.16/0.00 | 0.55, 0.60 | 0.71 | 1.000, 1.000 | 0.99/0.01/0.00 | 1.000, 1.000 | 2.01, 2.62, 3.89, 0.21, 1.70
+3 | 16 | 0.00/1.00/0.00 | 1.000, 1.000 | 0.79/0.21/0.00 | 0.54, 0.58 | 0.72 | 1.000, 1.000 | 0.99/0.01/0.00 | 1.000, 1.000 | 1.94, 2.62, 3.88, 0.21, 1.67
+
+## (iv) a pair told apart (share of the pair's unseen moments named right; chance .50 if she holds them as one)
+kind | seed | reference ON: classes, hers, k-means | reference OFF: classes, hers, k-means
+largest | 0 | 9, 0.999, 0.999 | 9, 0.999, 0.999
+largest | 1 | 9, 0.999, 0.999 | 9, 0.999, 0.999
+largest | 2 | 8, 1.000, 1.000 | 8, 1.000, 1.000
+largest | 3 | 9, 1.000, 1.000 | 8, 1.000, 1.000
+scale | 0 | 9, 1.000, 1.000 | 8, 1.000, 1.000
+scale | 1 | 9, 1.000, 1.000 | 8, 1.000, 1.000
+scale | 2 | 9, 1.000, 1.000 | 9, 1.000, 1.000
+scale | 3 | 10, 1.000, 1.000 | 8, 1.000, 1.000
+wrap | 0 | 10, 1.000, 1.000 | 8, 0.502, 1.000
+wrap | 1 | 8, 1.000, 1.000 | 7, 0.492, 1.000
+wrap | 2 | 11, 1.000, 1.000 | 7, 0.497, 1.000
+wrap | 3 | 8, 1.000, 1.000 | 7, 0.508, 1.000
+
+# 79 s

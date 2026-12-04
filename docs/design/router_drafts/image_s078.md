@@ -51,10 +51,12 @@ reading may be built, as a readout. Here she is a sense (a tokenizer), not a rou
 - One moment of hers = one patch = 49 pixel columns + 1 reference column = 50 columns.
 
 ### 2.2 The frame (decision d, value NOT yet confirmed)
-- Her quantizer stretches each moment's own smallest..largest over the 1,000 pockets
-  [code trioron/core/receptor.py:32-39]. Without a reference: a faint patch is stretched to
-  full contrast, the brightest pixel is always pocket 1,000, and pocket 1,000 sits beside
-  pocket 0 on the circle (full ink reads as no ink).
+- CORRECTED after the s079 check (`docs/design/phasecyte_router.md` section 7): her quantizer
+  stretches each moment's own range [code trioron/core/receptor.py:32-39], but her membership
+  reads the canonical frame, which gives the absolute values back; a faint patch is NOT
+  stretched there. What the reference mends is the wrap only: without it full ink sits beside
+  no ink on the circle (a pair differing so is at chance, .50; with the reference 1.00).
+  Its cost, measured: noise no longer reads EMPTY (.00 at 49 columns; .93 without it).
 - Reference column = 2.0 in every moment (twice the largest pixel). Then pixel p falls in
   pocket 500 x p in every moment: no ink at angle 0, full ink at the opposite side of the
   circle, the same for every patch [reasoned].
@@ -67,8 +69,7 @@ reading may be built, as a readout. Here she is a sense (a tokenizer), not a rou
     ink" is a phasor at angle 0 and counts in her choice of class, though it deposits nothing
     in the period's lock-in [code lockin.py:63-66]. A wholly blank patch is then a class of
     hers like any other, not EMPTY [reasoned, not run].
-- Cost of the reference, said plainly: she loses contrast-invariance (a faint edge and a
-  strong edge become different classes), and half the circle is spent.
+- Cost of the reference: half the circle is spent, and EMPTY is lost (above).
 
 ### 2.3 Her output per patch: class plus top-two reading (a readout; decision b = yes)
 For one moment with phasors Z and class signatures T [C, 50]:
@@ -79,8 +80,10 @@ For one moment with phasors Z and class signatures T [C, 50]:
   test for one moment [code resolve.py:95-104];
 - state: EMPTY if m_top < 3; FRUSTRATED if gap <= 3; else RESOLVED (the resolver's K = 3).
 - Returned: (top, second, m_top, gap, state). No deposit, no growth, no status is changed.
-- With 50 columns one moment's margin can reach sqrt(100) = 10, so K = 3 can be cleared in a
-  single look (in the helper's draft, on 12 score columns, it could not) [arithmetic].
+- Measured in the s079 check at 49 columns + reference, synthetic classes: clean moments read
+  RESOLVED .98-1.00, halfway moments FRUSTRATED 1.00 with the right pair .98-.99. At 8 columns
+  no clean moment resolves. Real patch classes lie closer together than the synthetic ones:
+  the share RESOLVED on patches is not known.
 - Where it lives: a new file `trioron/pcll/reading.py` (one concept; `mixed.py` is already
   1,666 lines), with a row in the spec's partition (section 9) BEFORE the code, and a test.
 

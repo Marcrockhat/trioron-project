@@ -2,22 +2,26 @@
 
 **Session date:** 2026-12-04
 **Session number:** 079
-**Session title:** Drafting only: the image draft rewritten to Rocky's patch-scanner idea; the router frame drafted into the plan as §34 for his signature; nothing built, nothing run
+**Session title:** The router experiment split from Vee (Rocky: a new experiment); image draft rewritten to his patch scanner; the top-two reading built and checked on toy leaves: it works as a graded number, its state only on wide rows; the reference column mends the wrap and breaks EMPTY
 
-**Summary.** Rocky: "Chloe, lets continue our work." Chloe did item 1 of the s078 NEXT:
-(1) `docs/design/router_drafts/image_s078.md` rewritten (hers, s079) to his idea: a
-phasecyte leaf scans 7x7 patches and gives each a class of her own plus the top-two
-reading; a small conv net decides on the 8x8 grid. (2) The whole frame drafted as plan
-§34 (`docs/design/vee_development.md`), short, pointing to the three drafts. Found while
-reading: the s052 tokenizer record (tokens read 7–10 pp under the numbers they were cut
-from) bears directly on his idea and is now in the draft. **Nothing was built, no code
-was touched, no body was read, no test was run. Neither draft is signed.**
+**Summary.** Rocky: "Chloe, lets continue our work." Chloe rewrote the image draft to his
+patch-scanner idea and drafted the frame. Rocky signed: "1. Yes, jitter. 2. Her own
+frustration, 3. Okay. 4. This is a new experiment have nothing to do with Vee or Xophia."
+On that the frame was moved out of the Vee plan into `docs/design/phasecyte_router.md`,
+the top-two reading was built (`trioron/pcll/reading.py`, spec §9.15 row, test) and the
+synthetic check was run on four seeds. Two rows did not pass as written and are brought
+to him as they are (section "The check" below). **No organism, copy or incubator code was
+touched. Full suite: 180 pass, the same four v2 tests fail as before.**
 
 ## READ THIS FIRST (s080)
-- Read `docs/design/matron_rules.md`, then plan §34 (`docs/design/vee_development.md`, the
-  last section), then `docs/design/router_drafts/image_s078.md` (rewritten s079) and the
-  other two drafts, then sections 1–3 below (the s078 study, carried whole), then spec
-  §10.3–§10.7.
+- Read `docs/design/phasecyte_router.md` whole (signed frame, his answers in §6, the
+  check in §7), then `docs/design/router_drafts/logic_s078.md` (next trial), then
+  `image_s078.md` (rewritten s079) and `language_s078.md`, then spec §10.3–§10.7.
+- **This experiment is not Vee's or Xofie's** (his words). The matron's rules bind work on
+  an organism; here "she" is a toy phasecyte leaf. Rule 25 (a change to the phasecyte's
+  rules needs his yes) still holds: it is about `trioron/pcll`.
+- If a session touches an organism instead: `docs/design/matron_rules.md` and
+  `docs/design/vee_development.md` first, and sections 1–3 below.
 - **Nothing is running.**
 - **One living organism, on this PC only, uncommitted:** `outputs/incubator/xofie/` — Xofie
   ("she"), 100 days old, held at fetal day 70, stage file `fetal`, never addressed.
@@ -27,33 +31,47 @@ was touched, no body was read, no test was run. Neither draft is signed.**
   She cannot be moved to another PC by git.
 
 ## Rocky's words this session (s079)
-- "Chloe, lets continue our work." Nothing else yet; the drafts wait on him.
-- His s078 words on the router and the patch scanner are quoted in plan §34.1 and in
-  section 0 of the image draft; the full record is the s078 handoff at `88d43d5`.
+- "Chloe, lets continue our work."
+- To the four questions (shared pieces first, jitter or core option; who says "failed";
+  the order; whether the s078 study and its check belong here): "1. Yes, jitter. 2. Her
+  own frustration, 3. Okay. 4. This is a new experiment have nothing to do with Vee or
+  Xophia."
+- Read (Chloe's): the reference column is 2.0 with a jitter, no core change; her own
+  FRUSTRATED reading says a pick failed (not the matron's word); order logic, image,
+  language; the s078 study of Vee's response rule is a separate matter.
 
 ## What s079 did
-- **Image draft, rewritten.** One leaf, 50 columns (49 pixels + a reference column), scans
-  Fashion-MNIST in 7x7 patches at step 3 (64 per image), with no labels. Per patch she
-  gives (top class, second class, top margin, gap, state). A conv net of about 7 K numbers
-  reads the 8x8 grid. Seven arms in part A (hers class-only, hers with top-two, k-means,
-  k-means with two centres, random codebook, the same net on pixels, bag of tokens);
-  part B brings two withheld garment classes into her stream late and reads new classes
-  born, old tokens held, and the decider with only new rows trained. Gates G1–G3 proposed.
-- **Read in the code while drafting (Chloe; nothing run):** a constant column is starved
-  at genesis and a column of 8 or fewer values is a discrete line, and neither sets the
-  frame (`progenitor.py:236-250`, `core/scheduler.py:264-289`), so a reference column
-  needs a tiny jitter to count; membership reads canonical pockets clamped to 1..999
-  (`mixed.py:328, 365`), so "no ink" counts in her choice of class though it deposits
-  nothing in the lock-in, and a blank patch would be a class of hers, not EMPTY.
+- **Image draft rewritten** (`docs/design/router_drafts/image_s078.md`): one leaf scans
+  Fashion-MNIST in 7x7 patches at step 3 with no labels and gives each patch her class
+  plus the top-two reading; a conv net of about 7 K numbers decides on the 8x8 grid;
+  part B brings two withheld garment classes in late. Its own 8 decisions are not yet asked.
+- **The frame** is `docs/design/phasecyte_router.md` (first appended to the Vee plan as
+  §34, moved out on his answer 4; the Vee plan ends at §32.11 again).
+- **Built:** `trioron/pcll/reading.py` (`read_moments`, `read_phasors`: top class, second,
+  margin, gap, state; a readout, deposits nothing; `top` equals `classify`'s class),
+  exported from `trioron.pcll`; spec §9.15 row; `tests/test_v2/test_reading.py` (5 pass);
+  `experiments/progenitor/reading_check.py`.
 - **Record found:** `docs/design/canonical_frame_primitives.md` §2c (s052): a k-means
-  codebook of windows on CIFAR read under the un-quantised numbers in every row.
-- **Plan §34** (numbered 34 because s077 gave §33 to "a cut tried by living it", not
-  drafted): the frame and what he settled; the two shared pieces (the top-two reading as
-  `trioron/pcll/reading.py`, the reference column) with a four-row synthetic check; the
-  three trials in a table; Chloe's reading of his answer (a); where it does not fit her;
-  four questions for him.
+  codebook of windows on CIFAR read 7–10 pp under the un-quantised numbers. In the draft.
 
-## 1. The s078 study, carried whole (Chloe's reading throughout; for Rocky to correct)
+## The check (design file §7; logs `outputs/reading_check_s079.log`, `..._f49_s079.log`)
+Synthetic classes, noise SD .04, no labels. 8 columns: 16 classes, seeds 0–3. 49 columns:
+64 classes, seeds 0–1. k-means control with her class count, k-means++, best of five.
+- **Clean moments read RESOLVED: .00 at 8 columns (every seed), .94–1.00 at 49.** For a
+  moment on its class, gap = √(Σ|T_top − T_2nd|² / 2): 8 columns cannot reach K = 3. The
+  gap as a number still separates clean from halfway (AUC .94–1.00, k-means the same).
+- Halfway moments at 49 columns: FRUSTRATED 1.00, the right pair as top and second
+  .98–.99 (k-means .90–.94).
+- **With the reference column, noise does not read EMPTY** (.14–.18 at 8 columns, .00 at
+  49; without it .99 and .93). The margin as a number still separates (AUC 1.00).
+- **Chloe was wrong** that classes differing only in the largest column, or only by scale,
+  are lost without the reference: she tells them apart 1.00 either way (the canonical
+  frame gives absolute values back). The reference mends only the wrap: top against zero
+  in one column is .50 without it and 1.00 with it. The image draft is corrected.
+- The first run's k-means used one random start and was a weak control; replaced, and
+  those numbers are not kept.
+
+## 1. Vee: the s078 study, carried whole (Chloe's reading throughout; for Rocky to correct)
 
 **How the phasecyte learns, as the spec and the code have it.**
 - A value becomes a phase (1,000 pockets, per-sample contrast); a moment is a row of unit
@@ -157,19 +175,21 @@ sentences fed as the 64 dense numbers against a feed whose columns each mean one
 (rule 24: a new language sense means a new organism, his decision).
 
 ## Decisions waiting on Rocky
-- **Plan §34.6, first:** (1) the shared pieces of §34.2 as the first step; the reference
-  column 2.0 with a jitter, or a fixed-frame option in the core (rule 25). (2) Who says
-  "failed" in his answer (a): Chloe's proposal is that both her own FRUSTRATED reading
-  and the matron's word are recorded, and only the matron's word moves a label. (3) The
-  order logic, image, language; each draft's own decisions (logic 7, image 8, language 7)
-  when its turn comes. (4) Section 1 below, and where its read-only check goes.
-- **The image draft, section 6:** patch 7x7 at step 3; the decider a plain conv net
-  trained in batches (the s051 no-convolution principle set aside for it on his s078
-  words); ceiling 256 classes, 3,000 images; part B in the first trial; gates G1–G3; the
-  second look on a FRUSTRATED patch; `reading.py` as its own file.
-- Settled in s078 and carried: (b) the top-two reading may be built, as a readout; (c)
-  `unknown` is a taught class only; (e) the scanner is a phasecyte leaf, the classes hers,
-  the output class plus top-two.
+- **Before the logic trial (design file §7, A and B):**
+  - (A) His answer 2 makes her own FRUSTRATED reading the judge of a pick. On a narrow row
+    (the logic draft has 32 columns, mostly discrete lines; not measured on such rows) the
+    state may read FRUSTRATED on everything. Ways out, none built: several looks at the
+    same thing added before reading (her own law); the gap read against the class's own
+    spread (a change of the test, rule 25); a fixed cut on the gap (works, but a threshold).
+  - (B) The reference column loses EMPTY. Keep it for images and accept that, or try the
+    centred filter `nest.py` already has (s039). `unknown` is a taught class by his ruling,
+    so EMPTY is not relied on.
+- The logic draft's own 7 decisions, then the image draft's 8 (its section 6), then the
+  language draft's 7: each asked when its turn comes, gates fixed before it runs.
+- Settled and carried: the top-two reading is a readout (built); `unknown` is taught only;
+  the scanner is a phasecyte leaf, classes hers, output class plus top-two; jitter; her
+  own frustration says failed; order logic, image, language.
+- **Vee and Xofie (separate from the above, all carried from s078 unchanged):**
 - **Then: is section 1 right?** If yes, Chloe proposes one read-only check before any
   draft: on the four day-70 bodies (`call_s{0..3}_court`, only read), tag her 70 kicker
   days as above, form the two tag signatures at the root, and read (a) the gap against
@@ -187,6 +207,7 @@ sentences fed as the 64 dense numbers against a feed whose columns each mean one
   throwaways. Z, W, X, V, T, Q, R, S, F1–F5: as in the s074 handoff (`ac34bfb`).
 
 
+
 ## Open / not diagnosed
 1. Everything under "Not known" in section 1.
 2. What her discrete columns 16–23 are, that they decide her class groups (§32.10).
@@ -197,23 +218,17 @@ sentences fed as the 64 dense numbers against a feed whose columns each mean one
    earn a place; from s074: the blurred ear's first division failing in a third of raisings.
 
 ## NEXT (s080)
-1. Rocky reads plan §34 and the image draft. Nothing is built before his signature (rule
-   4). On his yes to §34.2: add the row for `trioron/pcll/reading.py` to spec §9.15, write
-   the reading and its test, write the synthetic check as a toy-leaf script, run it on
-   four seeds, bring every row to him as it is.
-2. Then logic (`docs/design/router_drafts/logic_s078.md`), then image, then language, each
-   with its gates fixed by him before it runs.
-3. If he says yes to the check of section 1: the mark's procedure with any given class
-   function is the `minds` loop of `fetal_choose.py` (rows of `needs`); her pockets are
-   `m.pockets_of(body.seen("soma", body.part("soma", X)))`; tags from `felt_of` and the
-   acts as in `respond()`; signatures are mean phasors
-   (`torch.exp(1j·2π·q/1000).mean(0)`); the gap test is `Resolver.resolve` in
-   `trioron/pcll/resolve.py`.
-4. To repeat a s077 read: `AIM=1 VEE_HOME=outputs/incubator/copies/call_s0_resp3_canon
-   python3 experiments/incubator/fetal_choose.py read`. The search alone, read-only:
-   `VEE_HOME=outputs/incubator/copies/call_s0_court python3 experiments/incubator/cut_probe.py`.
-5. Carried: the manual's phasecyte line; `mixed.py` (1,666 lines) over the 500-line
-   discipline; the plan file is now about 3,670 lines and wants splitting; guards.
+1. Rocky answers (A) and (B). A cheap read that would inform (A) and needs no decision:
+   run `reading_check.py`'s rows on a row shaped like the logic draft's (32 columns of
+   ±.5 statements, discrete lines) and see what share of clean moments resolve.
+2. Then the logic trial: put the logic draft's 7 decisions and its gates to him, build
+   only after his yes.
+3. Vee / Xofie, only if he turns back to them: the check of section 1 as in the s078
+   handoff (`88d43d5`, NEXT item 2); s077 reads: `AIM=1
+   VEE_HOME=outputs/incubator/copies/call_s0_resp3_canon python3
+   experiments/incubator/fetal_choose.py read`.
+4. Carried: the manual's phasecyte line (and it does not yet name `reading.py`);
+   `mixed.py` (1,666 lines) over the 500-line discipline; the Vee plan wants splitting.
 
 ## Carried state (details in the plan; s077 handoff at `8fa3774`)
 - **The target (Rocky, s075):** a class is a distinction that directs a response. Her old
@@ -254,10 +269,10 @@ sentences fed as the 64 dense numbers against a feed whose columns each mean one
   wiki_sent.*`, the s064–s066 matron-written data, `*.err`. Logs `*_s07{3..7}*.log` committed.
 - Three-layer code (spec §9.17): learners (`trioron/core`, `learning`, `lifecycle`, `pcll`),
   organs (`trioron/organs/`), world (`experiments/incubator/`).
-- Tests (`python3 -m pytest tests -q`, 70 s), as last run in s077: 175 pass; four v2 tests
+- Tests (`python3 -m pytest tests -q`, 74 s), run s079: 180 pass; four v2 tests
   fail as before (`test_learning.py::TestCredit` two,
   `test_lifecycle.py::TestGrowth::test_growth_trigger_logic`,
-  `::TestDreamCycle::test_dream_locks_eligible_cells`). Not run in s078 or s079.
+  `::TestDreamCycle::test_dream_locks_eligible_cells`).
 - Environment: Qwen GGUF at `~/models/qwen2.5-1.5b-instruct-gguf/`; Simple-Wikipedia ZIM at
   `~/data/wikipedia/`; Aidos philosophy at `~/project-aidos/docs/aidos_philosophy.md`;
   Python 3.10.12, torch 2.11.0, WSL2.

@@ -1,0 +1,143 @@
+# The phasecyte as a sense and as a router around expert networks (s078–s079)
+
+**Status:** sections 2 and the order of 3 SIGNED by Rocky, s079 (his words in section 6).
+Each trial's own gates are fixed by him when its turn comes.
+**This is a new experiment. It has nothing to do with Vee or Xofie** (Rocky, s079: "This is
+a new experiment have nothing to do with Vee or Xophia."). It was first appended to
+`docs/design/vee_development.md` as this file and moved here on those words. No organism, no copy
+and no incubator code is part of it; "she" below is a toy phasecyte leaf.
+
+Rocky, s078: "So basically it is a smart router?" and, to how it is used, by helpers and
+taught matron-style: "Logic, image, and languange." The three drafts are in
+`docs/design/router_drafts/` (`logic_s078.md`, `language_s078.md` by helpers; `image_s078.md`
+rewritten by Chloe in s079 to his patch-scanner idea). This file is what is signed;
+the drafts hold the detail. Toy leaves only.
+
+## 1. The frame, and what he has settled
+- She does not reason, see or speak. Expert networks do. Her classes pick who is asked
+  next and when to stop; what the expert returns is laid in her row and read by her again.
+  In images (his correction, s078) she is a sense instead: she scans patches, gives each a
+  class of her own, and a small conv net decides on the grid of classes.
+- Settled by him: the top-two reading for one moment may be built, as a readout (b);
+  `unknown` is a taught class only, no floor (c, rule 20); the patch scanner is a
+  phasecyte leaf, its classes hers, its output the class plus the top-two reading (e).
+- His answer to (a): "It should be her who decides then evaluate if it is the correct the
+  decision. It might pick other laternative if what it pick was considered failed."
+
+## 2. Two things every trial needs, built and checked first on a toy leaf
+1. **The top-two reading** for one moment: top class, second class, the top's margin, the
+   gap between the two in its own noise band (the resolver's test, `resolve.py`, for one
+   moment), and the state EMPTY / FRUSTRATED / RESOLVED at the resolver's K = 3. It reads
+   `templates()` and `pockets_of`; it deposits nothing and changes no growth, vote or
+   status. A new file `trioron/pcll/reading.py`, a row in spec §9.15 before the code, a test.
+2. **The reference column:** one column held above every value (proposed 2.0 for values in
+   0..1, with a jitter of .001 so genesis counts it continuous), so a value falls in the
+   same pocket every moment and the largest value is no longer lost at pocket 1,000 or
+   wrapped beside pocket 0. A workaround in the feed, no change to her core.
+- **The check (synthetic rows, minutes, four seeds):** (i) moments of well-separated
+  classes read RESOLVED on their class; (ii) moments made halfway between two classes read
+  FRUSTRATED with those two as top and second; (iii) rows of noise read EMPTY; each beside
+  a nearest-mean control with the ratio of its two smallest distances on the same numbers;
+  (iv) two classes that differ only in their largest column: told apart with the reference
+  column, at chance without it. A row of the check that fails is brought to him as it is.
+
+## 3. The three trials, in order, each only after the one before is read
+| | her row | she chooses | the open part (new, mid-stream, nothing retrained) | plain controls |
+|---|---|---|---|---|
+| logic | 32 columns, each one statement (value held, operation waiting, ended, last act) | FETCH, one of four table experts, ANSWER | an operation never taught: she must come to say `unknown`, taught | nearest mean, k-means, least squares, random and oracle routers |
+| image | 49 pixels of a 7x7 patch + reference | nothing: she names the patch (class + top-two); a 7 K conv net decides | two garment classes enter her stream late: new patch classes, old tokens held | k-means codebook (kept, and refitted), random codebook, the same net on pixels |
+| language | about 30 columns that each mean one thing (Qwen's yes-probability on fixed questions, written-form flags) against today's 64 dense numbers | `fact`, `ask-qwen`, `look-up`, `unknown` | a second trial, only if the feeds separate | class mean, nearest wording, k-means, Qwen alone |
+- Said beforehand for all three: on the closed part she should only TIE the controls. A
+  pass there shows the loop, not her. Her worth is read on the open part.
+- She holds nothing over time: what was already tried, and the hop count, are carried by
+  the harness as columns. The loop is the harness's; the choices in it are hers.
+- The matron says yes as well as no; a label is the name of the act or destination,
+  deposited with the row after her word. She is never told which expert was right.
+
+## 4. "She decides, judges, and picks again" (a): Chloe's reading, for him to correct
+- She picks (top class). The result is laid in her row. If that moment reads RESOLVED on a
+  class named ANSWER / `give-it`, she stops. If it reads FRUSTRATED, or the matron says
+  no, the pick failed and her SECOND class of the first reading is tried; an act already
+  refused at this step is not repeated (the harness holds that).
+- **OPEN, his:** who says "failed". Chloe's proposal: both are recorded; while she is
+  taught only the matron's word moves a label (rule 18); her own FRUSTRATED reading only
+  chooses what is tried next. In images there is no matron at the patch: a second look
+  one pixel aside on a FRUSTRATED patch is the same idea, kept for a second stage.
+
+## 5. Where it does not fit her (from the s078 probe and the drafts)
+- A class is one centre and one width per column. A choice that hangs on how two columns
+  go together is read at chance; the rows above were made so that it does not.
+- The s052 record: tokens read 7–10 pp under the numbers they were cut from. Expect the
+  ordinary conv net on pixels above her in the image trial.
+- The logic task is a lookup on six columns; fetching, comparing and parsing sit in the
+  harness. The language panel is written by hand and can leak the answer into the columns.
+- The image decider and the experts are not grown by her (rule 12), and the decider is a
+  conv net (against the s051 no-convolution principle, on his s078 words).
+
+## 6. Rocky's answers (s079)
+To the four questions put to him (the shared pieces first, jitter or core option; who says
+"failed"; the order; whether the s078 study of the response rule and its check on the
+day-70 bodies belong here): "1. Yes, jitter. 2. Her own frustration, 3. Okay. 4. This is a
+new experiment have nothing to do with Vee or Xophia."
+- 1: section 2 is built first; the reference column is 2.0 with a jitter, no core change.
+- 2: **her own FRUSTRATED reading says "failed"** (this replaces Chloe's proposal in
+  section 4: the matron's word does not decide it).
+- 3: logic, then image, then language.
+- 4: the s078 study of Vee's response rule is a separate matter and is not part of this.
+
+## 7. The check of section 2, run and read (s079; toy leaves, synthetic rows, no labels given)
+Built: `trioron/pcll/reading.py` (`read_moments`, `read_phasors`), its row in spec §9.15, its
+test `tests/test_v2/test_reading.py` (5 pass), the check `experiments/progenitor/reading_check.py`.
+Logs: `outputs/reading_check_s079.log` (8 columns, 16 true classes, 8,000 moments, seeds 0–3,
+56 s) and `outputs/reading_check_f49_s079.log` (49 columns, 64 classes, 32,000 moments, seeds
+0–1, 236 s). Noise SD .04. The k-means control has her class count, a k-means++ start, best
+of five (the first run used one random start, which merged classes and made the control
+weak; those numbers are not reported).
+
+| row | 8 columns, reference ON | 8 columns, OFF | 49 columns, ON | 49 columns, OFF |
+|---|---|---|---|---|
+| (i) clean moments read RESOLVED | **.00** on all seeds | **.00** | .98, 1.00 | 1.00, .94 |
+| clean gap: median; largest | 1.1; 2.0 | 1.9; 2.8 | 3.7; 4.4 | 5.6; 7.9 |
+| named right: hers / k-means | 1.00, .86, 1.00, 1.00 / 1.00, .88, 1.00, 1.00 | 1.00 ×4 / 1.00, .94, 1.00, 1.00 | 1.00 / .97–.99 | .97–1.00 / .96–.97 |
+| (ii) halfway moments read FRUSTRATED | 1.00 (but so does everything) | .16–.28 (the rest EMPTY) | 1.00 | .99–1.00 |
+| top and second are the pair: hers / k-means | .35–.58 / .40–.58 | .41–.55 / .39–.60 | **.98, .99** / .94, .90 | .98, .91 / .90, .87 |
+| clean against halfway, AUC: her gap / k-means ratio | .94–1.00 / .95–1.00 | .97–1.00 / .94–1.00 | .99–1.00 / .98 | .99–1.00 / .98 |
+| (iii) noise reads EMPTY | **.14–.18** | .99 | **.00** | .93 |
+| clean against noise, AUC: her margin / k-means distance | 1.00 / .99–1.00 | 1.00 / .99–1.00 | 1.00 / 1.00 | 1.00 / 1.00 |
+| (iv) pair differing only in the largest column | 1.00 | 1.00 | 1.00 | 1.00 |
+| (iv) pair differing only by scale | 1.00 | 1.00 | 1.00 | 1.00 |
+| (iv) pair differing by one column, top against zero (the wrap) | **1.00** | **.50** (chance) | 1.00 | .50 |
+
+**Read (Chloe's).**
+1. **The reading works as a graded number at both widths; the STATE at K = 3 works only on a
+   wide row.** For a moment sitting on its class, gap = √(Σ|T_top − T_2nd|² / 2). With 8
+   columns that cannot reach 3 unless two classes are near-opposite on almost every column:
+   every clean moment reads FRUSTRATED. With 49 columns clean moments resolve (.94–1.00) and
+   halfway moments read FRUSTRATED with the right pair (.98–.99). Row (i) FAILS at 8 columns
+   and passes at 49. This matters for his answer 2 ("her own frustration" says failed): on a
+   narrow row she would call every pick failed.
+2. **The reference column breaks EMPTY.** With it, noise reads FRUSTRATED, not EMPTY (.14–.18
+   EMPTY at 8 columns, .00 at 49; without it .99 and .93). Reason, read from the numbers: the
+   reference halves the circle, so every row leans the same way as every signature and the
+   margin of noise rises (median 6.4 against 2.2 at 49 columns). The margin still separates
+   noise from clean as a graded number (AUC 1.00). `unknown` is a taught class by his ruling
+   (c), so EMPTY is not relied on; but it is lost with the reference and that is said here.
+3. **Chloe was wrong about what the reference column is for.** Section 2 item (iv) said two
+   classes differing only in the largest column would be at chance without it, and the image
+   draft said a faint patch is stretched to full contrast. Both are false for her membership:
+   the canonical frame gives every moment back its absolute values (`mixed.py:313-329`), and
+   she tells such pairs apart with no reference (1.00). The stretch is true only of the
+   lock-in deposit. The one thing the reference mends is the WRAP: a column near the top
+   against the same column near zero is at chance without it (.50) and 1.00 with it.
+4. On these closed synthetic rows she ties k-means at 8 columns and is a little ahead at 49
+   (pair named .98–.99 against .90–.94; two seeds, synthetic, the control given her count).
+
+**For Rocky, before the logic trial (32 narrow columns, most of them discrete lines):**
+- (A) On a narrow row the state FRUSTRATED cannot say "failed". Native ways out, none built:
+  several looks at the same thing added before the reading (evidence grows with looks, her
+  own law; the helper's image draft proposed 8); or the gap read against the class's own
+  spread instead of the noise band (a change of the test, rule 25). A fixed cut on the gap
+  would work (AUC .94–1.00) but is a threshold, not her form.
+- (B) The reference column: keep it for the image trial (pixels at the top of the range do
+  occur) and accept no EMPTY there, or try the centred filter that `nest.py` already has
+  (common-mode phasor subtracted, s039) for the margin. Not tried.

@@ -1,0 +1,80 @@
+"""The top-two reading (pcll/reading.py) — fast CI guards.
+
+Pins: the three states on hand-made signatures, the gap arithmetic, and
+that reading a leaf deposits nothing and agrees with ``classify``.
+"""
+from __future__ import annotations
+
+import math
+
+import torch
+
+from trioron.pcll import PhasecyteLeaf, read_moments, read_phasors
+from trioron.pcll.reading import EMPTY_M, FRUSTRATED_M, RESOLVED_M
+
+
+def _ph(q: torch.Tensor) -> torch.Tensor:
+    return torch.exp(1j * 2 * math.pi * q / 1000)
+
+
+def _two(f: int = 8):
+    """Two tight signatures that are opposite on every column."""
+    return _ph(torch.stack([torch.full((f,), 100.0), torch.full((f,), 600.0)]))
+
+
+def test_clean_moment_resolves_on_its_class():
+    T = _two()
+    r = read_phasors(_ph(torch.full((1, 8), 600.0)), T)
+    assert int(r.top) == 1 and int(r.second) == 0
+    assert int(r.state) == RESOLVED_M
+    assert abs(float(r.margin) - math.sqrt(16)) < 1e-4      # ceiling √(2F)
+    assert abs(float(r.gap) - math.sqrt(16)) < 1e-4         # opposite on 8 columns
+
+
+def test_half_and_half_is_frustrated_between_the_two():
+    T = _two()
+    q = torch.tensor([[100.0] * 4 + [600.0] * 4])
+    r = read_phasors(_ph(q), T)
+    assert int(r.state) == EMPTY_M or int(r.state) == FRUSTRATED_M
+    assert abs(float(r.gap)) < 1e-4
+    # with a third far class the two halves still lead and tie
+    T3 = torch.cat([T, _ph(torch.full((1, 8), 350.0))])
+    z = _ph(torch.tensor([[100.0] * 6 + [110.0] * 2]))
+    T2 = _ph(torch.stack([torch.full((8,), 100.0),
+                          torch.tensor([100.0] * 6 + [120.0] * 2)]))
+    r2 = read_phasors(z, T2)
+    assert int(r2.state) == FRUSTRATED_M and {int(r2.top), int(r2.second)} == {0, 1}
+    assert read_phasors(_ph(q), T3).top.item() in (0, 1)
+
+
+def test_orthogonal_moment_is_empty():
+    T = _two()
+    r = read_phasors(_ph(torch.full((1, 8), 350.0)), T)     # 90° from both
+    assert int(r.state) == EMPTY_M
+
+
+def test_one_class_has_no_second():
+    r = read_phasors(_ph(torch.full((2, 8), 100.0)), _two()[:1])
+    assert r.second.tolist() == [-1, -1] and torch.isinf(r.gap).all()
+    assert r.state.tolist() == [RESOLVED_M, RESOLVED_M]
+
+
+def test_reading_a_leaf_deposits_nothing_and_agrees_with_classify():
+    g = torch.Generator().manual_seed(0)
+    cen = torch.rand(4, 6, generator=g)
+    y = torch.randint(0, 4, (3000,), generator=g)
+    X = cen[y] + 0.02 * torch.randn(3000, 6, generator=g)
+    leaf = PhasecyteLeaf(lambda x: x, X[:500], 0, 0, window=250,
+                         class_cap=None, manifold=False, composer=False,
+                         verbose=False)
+    for i in range(0, 2500, 250):
+        leaf.observe(X[i:i + 250], [None] * 250)
+    m, a = leaf.mixed, leaf.sub.arena
+    before = (a.lockin_n.clone(), [b.clone() for b in m.bufs], len(m._window))
+    r = read_moments(m, X[2500:])
+    assert torch.equal(a.lockin_n, before[0]) and len(m._window) == before[2]
+    assert all(torch.equal(b, c) for b, c in zip(m.bufs, before[1]))
+    best, marg = m.classify(X[2500:])
+    assert torch.equal(r.top, best) and torch.allclose(r.margin, marg, atol=1e-5)
+    assert bool((r.second != r.top).all())
+    assert set(r.state.tolist()) <= {EMPTY_M, FRUSTRATED_M, RESOLVED_M}

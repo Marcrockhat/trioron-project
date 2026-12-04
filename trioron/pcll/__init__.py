@@ -29,6 +29,7 @@ from .progenitor import (
     PerceptionGenesis,
     germline_base,
 )
+from .reading import Reading, read_moments, read_phasors
 from .receptor import N_QUANTA, phase, quantize, theta_discrete
 from .resolve import EMPTY, FRUSTRATED, RESOLVED, Resolution, Resolver, template
 from .signature import LearnedClass, ScheduleLearner
@@ -47,6 +48,7 @@ __all__ = [
     "LockInView", "TrigBank", "deposit", "evidence_mask", "matched_k", "reset",
     "K_DISCRETE", "FirstSittingReport", "Germline", "PerceptionGenesis",
     "germline_base",
+    "Reading", "read_moments", "read_phasors",
     "N_QUANTA", "phase", "quantize", "theta_discrete",
     "EMPTY", "FRUSTRATED", "RESOLVED", "Resolution", "Resolver", "template",
     "LearnedClass", "ScheduleLearner",

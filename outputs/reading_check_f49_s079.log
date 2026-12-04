@@ -1,0 +1,23 @@
+# reading check: 49 columns, 64 true classes, sd 0.04, 32000 moments lived, 1000 a sitting, seeds 0..1
+# states are shares empty/frustrated/resolved
+
+## (i)-(iii) reference column ON
+seed | her classes | (i) clean e/f/r | named right: hers, k-means | (ii) halfway e/f/r | top+second are the pair: hers, k-means | top is one of the pair | AUC clean-vs-halfway: her gap, k-means ratio | (iii) noise e/f/r | AUC clean-vs-noise: her margin, k-means d1 | clean gap median, max; clean margin median; halfway gap median; noise margin median
+0 | 65 | 0.00/0.02/0.98 | 1.000, 0.985 | 0.00/1.00/0.00 | 0.98, 0.94 | 1.00 | 0.992, 0.978 | 0.00/1.00/0.00 | 1.000, 1.000 | 3.68, 4.37, 9.92, 0.12, 6.41
+1 | 64 | 0.00/0.00/1.00 | 1.000, 0.974 | 0.00/1.00/0.00 | 0.99, 0.90 | 1.00 | 1.000, 0.981 | 0.00/1.00/0.00 | 1.000, 1.000 | 3.65, 4.43, 9.92, 0.12, 6.40
+
+## (i)-(iii) reference column OFF
+seed | her classes | (i) clean e/f/r | named right: hers, k-means | (ii) halfway e/f/r | top+second are the pair: hers, k-means | top is one of the pair | AUC clean-vs-halfway: her gap, k-means ratio | (iii) noise e/f/r | AUC clean-vs-noise: her margin, k-means d1 | clean gap median, max; clean margin median; halfway gap median; noise margin median
+0 | 64 | 0.00/0.00/1.00 | 1.000, 0.966 | 0.00/1.00/0.00 | 0.98, 0.90 | 0.99 | 1.000, 0.978 | 0.93/0.07/0.00 | 1.000, 1.000 | 5.61, 6.35, 9.60, 0.23, 2.23
+1 | 63 | 0.00/0.06/0.94 | 0.974, 0.958 | 0.00/0.99/0.01 | 0.91, 0.87 | 0.99 | 0.987, 0.982 | 0.93/0.07/0.00 | 1.000, 1.000 | 5.59, 7.90, 9.59, 0.25, 2.21
+
+## (iv) a pair told apart (share of the pair's unseen moments named right; chance .50 if she holds them as one)
+kind | seed | reference ON: classes, hers, k-means | reference OFF: classes, hers, k-means
+largest | 0 | 8, 1.000, 1.000 | 8, 1.000, 1.000
+largest | 1 | 8, 1.000, 1.000 | 8, 1.000, 1.000
+scale | 0 | 8, 1.000, 1.000 | 8, 1.000, 1.000
+scale | 1 | 8, 1.000, 1.000 | 8, 1.000, 1.000
+wrap | 0 | 9, 1.000, 1.000 | 7, 0.497, 0.497
+wrap | 1 | 9, 1.000, 1.000 | 7, 0.496, 0.496
+
+# 236 s
