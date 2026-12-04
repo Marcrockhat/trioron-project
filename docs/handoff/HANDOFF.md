@@ -1,113 +1,108 @@
 # Trioron Handoff
 
-**Session date:** 2026-12-03
-**Session number:** 077
-**Session title:** The grown cell's column made the quantity searched, two ways (plan §32.9), tried under Q on four seeds: neither reaches the mark; the cell's column was a real defect and not the whole cause; then read-only (§32.10): the right cut, held by a class that reads only its column, reaches the mark on the two seeds where her search finds it
+**Session date:** 2026-12-04
+**Session number:** 078
+**Session title:** Study only: the phasecyte read again from spec §10, its design of record and its code, and s075–s077 read against it; Chloe's finding is that the response rule is a foreign learner grafted on her, and its three faults are one seam. Nothing built, nothing run, no body read.
 
-**Summary.** s076 ended on a decision: a cell grown for a cut lives a different value from
-the one the cut was found on. Rocky: "Okay try that." (to: (a) as the repair, (b) checked
-read-only first). The check passed on four seeds; both repairs were built opt-in and
-tried under Q (copies of the four day-70 bodies, 30 days). What she feels, lived / unseen,
-mean of four, lower is better: **canon (a) .478 / .362, lived (b) .462 / .378**; Numa rule
-.426 / .392; the mark (two given classes) .292 / .235. The first cut is held by her
-classes on about half the bodies and lost on the other half. Then, read-only (§32.10):
-her first cut's column ALONE, measured as the mark was, reaches the mark on seeds 1 and 2,
-where her search found the reader's cut; on seeds 0 and 3 the search found another cut,
-which does not direct her. No home was touched.
+**Summary.** Rocky, s078: "I think we stumbled in a no proggress loop in our project. I'd
+like you to see the plcc again and studying on how it works. Because this is not a normal
+Neural Network nor Gradient learning." Chloe read spec §10, `docs/design/
+receptor_period_frustration.md`, `trioron/pcll/` (lockin, resolve, signature, division,
+mixed, labels, stress), `trioron/organs/response.py`, `fetal_choose.py` and plan §25–§32.
+**Chloe's finding, hers, not yet answered by Rocky:** since §27 she has been building an
+ordinary statistical learner beside the phasecyte (a table of mean returns per class and
+act; a search for a threshold on a column, scored in standard errors against a shuffled
+bar) and switching the phasecyte's own laws off where the two met. The three faults of
+s076–s077 are the places where the graft meets her. Section 1 below. No code, no plan
+section, no home touched; the suite was not run (nothing under `trioron/` or `tests/`
+changed).
 
-## READ THIS FIRST (s078)
-- Read `docs/design/matron_rules.md` and `docs/design/vee_development.md` **§32.11** (why the search finds another cut on two seeds), **§32.10** (does a class
-  that reads only its cut's column direct her), **§32.9** (the check, the two repairs, the
-  trial), then §32.8, §32.7, §32, §31, §29, §27.10, §26, §25.
-- **Nothing is running.** The chain ended `CHAIN DONE`.
+## READ THIS FIRST (s079)
+- Read `docs/design/matron_rules.md`, then section 1 below, then spec §10.3–§10.7 and
+  `docs/design/receptor_period_frustration.md` §5–§7 and §10 (its last item), then
+  `docs/design/vee_development.md` §32.9–§32.11, §29.
+- **Nothing is running.**
 - **One living organism, on this PC only, uncommitted:** `outputs/incubator/xofie/` — Xofie
   ("she"), 100 days old, held at fetal day 70, stage file `fetal`, never addressed.
   `body.pt` 212 MB, untouched since 2026-11-27 19:24. Not read this session.
 - **Three retired, never delete, overwrite or refit:** `wile/`, `weiss/`, `vee/`.
 - Copies under `outputs/incubator/copies/` are throwaways, not organisms (about 24 GB).
-  New: `call_s{0..3}_resp3_{canon,lived}`, chain `resp3_trial_s077.sh`. She cannot be
-  moved to another PC by git.
+  She cannot be moved to another PC by git.
 
-## Rocky's words this session (s077)
-- "Okay try that." (to: (a) as the repair, (b) checked read-only first.)
-- "Yes on 1. Okay on 2. Do you need new session?": 1 = "Okay try that." was his yes under
-  rule 25 to the learner change of (a); 2 = the read-only measurement of §32.10.
-- "Okay lets continue." Chloe took it as the go-ahead for the read-only look of §32.11
-  ONLY, not as a yes to changing what a class is.
+## Rocky's words this session (s078)
+- "I think we stumbled in a no proggress loop in our project. I'd like you to see the plcc
+  again and studying on how it works. Because this is not a normal Neural Network nor
+  Gradient learning." ("plcc" read as PCLL, the phasecyte.)
 
-## 1. The read-only check of (b) (plan §32.9; scratch script, not kept)
-- A cell's lived column equals `spec.pockets` of her receptors' pockets in each moment's
-  OWN frame (`scheduler._last_receptor_q`), to 0.00 pockets: s076's cause confirmed.
-- Root search with pairs scored as a cell would live them, best over bar, seeds 0–3: 5.78
-  over 4.21, 3.69 over 3.50, 4.66 over 3.20, 4.11 over 2.97 (as first tried: 5.92 / 3.71,
-  3.70 / 3.58, 5.25 / 2.99, 4.46 / 3.36). Found on every seed; on three, another pair.
+## 1. The study (Chloe's reading throughout; for Rocky to correct)
 
-## 2. What was built (commit `4b4666b`; opt-in, unset = as s076)
-- `Response(mode, cell="" | "canon" | "lived")`; `fetal_choose.py RCELL=canon|lived`.
-- **canon (a):** `MixedStreamController._composed` (`mixed.py`): with such a rule on the
-  organ, `observe` and `pockets_of` read every composed column as the composition over
-  canonical pockets; the tissue stays, unread. A learner change (rule 25). It applies to
-  every cell of that organ.
-- **lived (b):** `mark(..., raw=)` scores a pair on her per-moment pockets; the proposal
-  carries the cell's column of the two sides as lived (`p["lived"]`), which `_respond`
-  uses. Known gap: classes outside a cut node get the new column back-filled from
-  canonical pockets (`_register`).
-- Suite: 175 pass, the four known v2 failures.
+**How the phasecyte learns, as the spec and the code have it.**
+- A value becomes a phase (1,000 pockets, per-sample contrast); a moment is a row of unit
+  phasors. Nothing is fitted. Learning is ADDING phasors: what recurs adds in phase and
+  grows as N, what does not random-walks as √N. The √N floor is the only bar, and it has
+  no parameter (design §5: "the basis mean+k·std never had").
+- A class is a signature: the mean phasor per column (angle = where, length = how tight).
+  A moment joins the class whose signature it matches best (matched filter over all read
+  columns). A column on which two signatures are equal gives exactly nothing to the choice
+  between them (`resolve.py`: the gap is read on `T_top − T_2nd`).
+- Three states, one per period: EMPTY (grow a sense), FRUSTRATED (grow a distinction:
+  divide, or a cell), RESOLVED (grow nothing). Growth is a BET: it carries its subject and
+  is settled only on what arrives after it exists (D9, D13); a failed bet is retired
+  (D16), votes move, Numa / Mima take a division back.
+- Labels are a reference carrier (`labels.py`, Rocky's design s034): the row deposits as
+  any row, and also into its label's tap; a labelled member is evidence and routes to the
+  class of its label (`_supervise`). The design of record, last item of §10 (s034): a
+  buffer's blend identity is label information; "the lever is a label source
+  (reward/valence)".
 
-## 3. The trial (Q only; one body per seed and repair; logs `resp3_s{n}_{canon,lived}_{live,read}_s077.log`)
-- Lived / unseen, mean of four: **canon .478 / .362** (unseen per seed .406 .377 .373
-  .290; lived .415 .803 .482 .210; classes 9, 9, 10, 8); **lived .462 / .378** (unseen
-  .385 .355 .369 .402; lived .408 .669 .481 .290; classes 12, 7, 9, 10). s076's Q: .409 /
-  .471. Numa rule .426 / .392 (unseen .395 .331 .389 .451); mark .292 / .235; reader .214
-  / .181.
-- Neither reaches the mark. Unseen, both are a little under the Numa rule in the mean with
-  7–12 classes instead of 125, but canon beats Numa on two seeds of four and its mean
-  rests on seed 3. One body per seed: the repairs cannot be told apart, nor either from
-  the Numa rule.
-- Membership on its own side of the first cut, last 10 days: canon .90, .68, .50, .17;
-  lived .10, .54, .51, 1.00. Held on about half the bodies, lost (near .5) on the others.
-  A share far below one half means the two classes do separate the sides, exchanged.
-- Six cells spent on every body but one. The narrow-cut problem was not addressed.
-- **Chloe's reading, hers:** the cell's column was a real defect and not the whole cause.
-  What remains is that a class is the nearest template over all 82–87 columns, so a cut on
-  one column is held only where her other columns go with it. P was not run again.
+**What s075–s077 built instead (`fetal_choose.py`, `organs/response.py`, `_respond`).**
+- The ledger is a table of mean change in feeling per (class, act): a value table.
+- The response rule is a threshold search: 7 quantile cuts per column and per pair of
+  columns at 10 weights, scored in standard errors, even days against odd, a bar from 20
+  time-shifted repeats. That is a decision-tree split found from a batch of her days.
+- Where it met her it switched her off: its cells are "not on a coherence trial"
+  (`self._watch.remove(pend)`), "outside the council: no vote is moved", "a cut once made
+  is not undone", and while it is on, her coherence divisions, cells and the court rest.
 
-## 4. Read-only after the trial (plan §32.10; scratch scripts, not kept; nothing built)
-- As the mark was measured (§29: day-70 body only read, 30 days by a ledger over two given
-  classes, 20 unseen): the reader's cut reproduces the mark, .292 / .235 (per seed .244 /
-  .230, .490 / .326, .297 / .168, .137 / .217).
-- Her first cut's column alone, canon: .414 / .398, **.491 / .324, .307 / .174**, .986 /
-  .952; lived: .412 / .392, **.494 / .329, .322 / .175**, .292 / .400. On seeds 1 and 2
-  her cut is the reader's (same side for .94–.99 of moments) and reaches the mark; on
-  seeds 0 and 3 it is another cut (.64–.82) and does not direct her.
-- In the trial the same seeds 1 and 2 lived at .377, .373 unseen: found, and not kept.
-- Membership: on four bodies of eight her discrete columns 16–23 wholly tell the two class
-  groups apart and the cut's column is 11th–41st of 87; on three bodies all moments are
-  in one group. §32.9's shares 1.00 and .90 are bodies with all moments on one side.
+**The three faults read as one seam.**
+1. §32.8, the grown cell's column: a threshold needs one fixed scale; her receptors are
+   contrast per moment. A frame fault only a threshold can have.
+2. §32.10, "her classes do not keep a cut": a class is a signature over all columns, not
+   a side of a threshold. The two classes were filled with her newest 400 moments on each
+   side, so their signatures differed on whatever else those moments differed in (columns
+   16–23), and membership followed that.
+3. §32.11, "a cut cannot be chosen once from kicker days": in her own law no growth is
+   chosen once; it is a bet settled on later deposits. The rule had removed the settling.
+- Not a seam, and no formulation escapes it: 70 days of random kicks hold little evidence
+  for the reader's cut (§30.7: 2.0–2.9 standard errors).
 
-## 5. Why the search finds another cut on seeds 0 and 3 (plan §32.11; read-only)
-- The bar does not choose: 240, 10, 200, 15 candidates clear it at the root; the winner is
-  ahead of the reader's own number by .1–.3 (behind on seed 3). Longer looks do not help.
-- A second score (what choosing by the cut would bring, even days against odd) ranks the
-  reader's cut 519th, 131st, 17th, 168th. On seed 0 the cut (39, 74) is first by both
-  scores and lived alone gives .414 / .398 against the reader's .244 / .230.
-- **Chloe's reading, hers:** her 70 days are a kicker's; what a cut is worth shows only
-  once she chooses by it (her days change). A cut cannot be chosen once from kicker days
-  and kept for good; "a cut once made is not undone" (§32) is what the numbers speak against.
+**What the native form would be (NOT drafted, NOT signed, nothing built; rule 25).**
+- Her feeling after an act is her label. A moment is tagged, a little later, with the act
+  that followed it and whether she then felt better or worse than after staying still.
+- A class whose tagged members disagree for the SAME act is frustrated in the spec's own
+  sense. The test is the resolver's: the two tag signatures inside the class, their gap
+  against its √N band. One test per class and act, no cut search, no shuffled bar.
+- If resolved, the class divides into the two tag signatures. Membership then holds the
+  division by construction, since the signatures are what it was made from; columns that
+  do not differ between them do not vote; a quantity across two columns needs no cell.
+- The division is a bet: settled on later moments (does she feel better choosing by it),
+  taken back if not. That is the "cut tried by living it" of the s077 handoff, already
+  her law.
+- Not known: whether a pair of signatures holds the reader's distinction on her data
+  (memory less what she holds, about 2.5 to 1); whether tags at 8 moments carry enough;
+  how the circle's wrap (pockets 1 and 999 are neighbours) treats a low / high split.
 
 ## Decisions waiting on Rocky
-- **First, what a class made by a cut is (rule 25).** Chloe's proposal, not signed, not
-  built: a class made by a cut is decided by that cut's column alone (her other columns do
-  not vote), so the tree of cuts is her classifier for that organ. §32.10 shows this
-  reaches the mark where the search finds the right cut.
-- **Second, a cut tried by living it (not drafted).** Chloe's proposal for a draft: a cut
-  is made on trial, she lives some days choosing by it, and it is kept only if she feels
-  better by it than without it; else it is undone and the next candidate tried. This
-  reverses §32's "no folding". To be drafted as §33 for his signature before any build.
-- Which repair stays, (a) or (b); the trial does not choose. Until then both are opt-in.
-- A stricter bar for nodes made by a cut; no cell for a near-copy of a quantity she has.
-- The six things of §32.7, his to reverse.
-- Whether `consequence` in `fourth.py` (§28) stays.
+- **First: is section 1 right?** If yes, Chloe proposes one read-only check before any
+  draft: on the four day-70 bodies (`call_s{0..3}_court`, only read), tag her 70 kicker
+  days as above, form the two tag signatures at the root, and read (a) the gap against
+  its √N band, (b) the share of moments the two signatures put on the reader's side,
+  (c) what she feels choosing by them, measured as the mark was (§29). The mark is
+  .292 / .235; her first cut alone gave .380–.550 / .324–.462 (§32.10).
+- Carried from s077, now secondary to the above: what a class made by a cut is; a cut
+  tried by living it (§33, not drafted); which repair stays, canon or lived (both opt-in);
+  a stricter bar for nodes made by a cut; the six things of §32.7; whether `consequence`
+  in `fourth.py` (§28) stays.
 - BA–BE (§26.8): the emptiness rate 96, sharp organs, feelings from the fetal stage only
   are Chloe's and wait on him; BA, BC (call 2, his two visitors), BE open.
 - AA–AE (§25.7): the target's wording; the gates' rows.
@@ -115,35 +110,38 @@ which does not direct her. No home was touched.
   throwaways. Z, W, X, V, T, Q, R, S, F1–F5: as in the s074 handoff (`ac34bfb`).
 
 ## Open / not diagnosed
-1. How many days of living a cut shows its worth, and against what (not measured).
-2. What her discrete columns 16–23 are, that they decide her class groups.
-3. Whether the same gap between forward path and back-fill matters in the ear and the
-   sense of change (their coherence cells are tried on canonical pockets and lived in the
+1. Everything under "Not known" in section 1.
+2. What her discrete columns 16–23 are, that they decide her class groups (§32.10).
+3. Whether the gap between forward path and back-fill matters in the ear and the sense of
+   change (their coherence cells are tried on canonical pockets and lived in the
    per-moment frame): not checked. Xofie's own organs were not read.
 4. Whether empty classes shape learning; why Weiss stopped; why the fold (§11.12) did not
    earn a place; from s074: the blurred ear's first division failing in a third of raisings.
 
-## NEXT (s078)
-1. Rocky's answers above. The mark's procedure with any given class function: copy the
-   `minds` loop of `fetal_choose.py` (rows of `needs`); a cut's column alone =
-   `spec.pockets(m.pockets_of(...)) > cut` on a `call_s{n}_court` body.
-2. To repeat a read: `AIM=1 VEE_HOME=outputs/incubator/copies/call_s0_resp3_canon python3
-   experiments/incubator/fetal_choose.py read` (prints every cut and the membership
-   shares). A new trial: copy `resp3_trial_s077.sh`. The search alone, read-only:
+## NEXT (s079)
+1. Rocky's answer to section 1. Nothing is built before it.
+2. If he says yes to the check: the mark's procedure with any given class function is the
+   `minds` loop of `fetal_choose.py` (rows of `needs`); her pockets are
+   `m.pockets_of(body.seen("soma", body.part("soma", X)))`; tags from `felt_of` and the
+   acts as in `respond()`; signatures are mean phasors (`torch.exp(1j·2π·q/1000).mean(0)`);
+   the gap test is `Resolver.resolve` in `trioron/pcll/resolve.py`.
+3. To repeat a s077 read: `AIM=1 VEE_HOME=outputs/incubator/copies/call_s0_resp3_canon
+   python3 experiments/incubator/fetal_choose.py read`. The search alone, read-only:
    `VEE_HOME=outputs/incubator/copies/call_s0_court python3 experiments/incubator/cut_probe.py`.
-3. Carried: the manual's phasecyte line; `mixed.py` (~1,670 lines) over the 500-line
-   discipline; the plan file is 3,480 lines and wants splitting; guards.
+4. Carried: the manual's phasecyte line; `mixed.py` (~1,670 lines) over the 500-line
+   discipline; the plan file is 3,587 lines and wants splitting; guards.
 
-## Carried state (details in the plan; s076 handoff at `ec17356`)
+## Carried state (details in the plan; s077 handoff at `8fa3774`)
 - **The target (Rocky, s075):** a class is a distinction that directs a response. Her old
   world held no call that needs a class; a world with call 1 (fullness and emptiness) was
   built (§26) and is a test: one class fails on every seed.
 - **Choosing (§27):** ledger of 96 moments, 2 standard errors, aimed urges: she is level
-  with the best fixed habit; 20 plain classes do as well as hers. **The classes are the
-  limit (§29).** §28 (division judged by consequence) and §30 (one kind of class, first
-  rule) failed; §31 found the cut can be found with a look of 8, opposed acts and pairs of
-  the columns her acts change. §32 (that search made a rule) built s076, tried s076–s077:
-  the mark is not reached (below).
+  with the best fixed habit (.426 / .392); 20 plain classes do as well as hers. **The
+  classes are the limit (§29):** two given classes reach .292 / .235; the reader .214 / .181.
+- **§28, §30, §32 (s075–s077):** division judged by consequence, one kind of class, the
+  response rule with its two repairs (canon .478 / .362, lived .462 / .378): none reaches
+  the mark. Her first cut's column alone reaches it on the two seeds where the search
+  finds the reader's cut (§32.10); on the other two the search finds another cut (§32.11).
 - **Embryo / fetal / birth:** Xofie passed the old fetal gate at day 70 and is held there;
   birth (§16) was tried on copies only, gate not passed. Rulings: no death, no staged
   punishment; she must feel uneasy.
@@ -154,7 +152,7 @@ which does not direct her. No home was touched.
   Rocky's yes, stage file changed by hand. Gates are not relaxed. Every gate carries a plain
   control. One organism on one seed is said to be so.
 - Incubator organism: no parameter cap, 85 % of host RAM, swap excluded; benches / CI keep
-  50 K. Paper is repo-only. Helper budget ≤ 50 % of the weekly limit (none spent s069–s077).
+  50 K. Paper is repo-only. Helper budget ≤ 50 % of the weekly limit (none spent s069–s078).
 - One heavy process at a time on this PC (6 cores, 7.6 GB). `python3`, not `python`.
   `pkill -f` / `pgrep -f` hit the shell — kill by PID.
 - While an organism run is going, do not edit `experiments/incubator/`, `trioron/pcll/` or
@@ -171,9 +169,10 @@ which does not direct her. No home was touched.
   wiki_sent.*`, the s064–s066 matron-written data, `*.err`. Logs `*_s07{3..7}*.log` committed.
 - Three-layer code (spec §9.17): learners (`trioron/core`, `learning`, `lifecycle`, `pcll`),
   organs (`trioron/organs/`), world (`experiments/incubator/`).
-- Tests (`python3 -m pytest tests -q`, 70 s): 175 pass; four v2 tests fail as before
-  (`test_learning.py::TestCredit` two, `test_lifecycle.py::TestGrowth::test_growth_trigger_logic`,
-  `::TestDreamCycle::test_dream_locks_eligible_cells`).
+- Tests (`python3 -m pytest tests -q`, 70 s), as last run in s077: 175 pass; four v2 tests
+  fail as before (`test_learning.py::TestCredit` two,
+  `test_lifecycle.py::TestGrowth::test_growth_trigger_logic`,
+  `::TestDreamCycle::test_dream_locks_eligible_cells`). Not run in s078.
 - Environment: Qwen GGUF at `~/models/qwen2.5-1.5b-instruct-gguf/`; Simple-Wikipedia ZIM at
   `~/data/wikipedia/`; Aidos philosophy at `~/project-aidos/docs/aidos_philosophy.md`;
   Python 3.10.12, torch 2.11.0, WSL2.
@@ -184,6 +183,6 @@ which does not direct her. No home was touched.
 `notebooks/` checkpoints, output PNGs / uncommitted logs untracked; `outputs/data/**` caches.
 
 ---
-History pointers (no dated archives): s076 at ec17356; s075 at aa9d49b; s074 at ac34bfb; s073 at abbab3f;
-s072 at c8b0022; s071 at 10e0003; s070 at 0247e27; s069 at 05a3ef1; s068 at fc11bd9;
-s067 at d22ebd2; s066 at b7aff0e; s064 at e67b6ce.
+History pointers (no dated archives): s077 at 8fa3774; s076 at ec17356; s075 at aa9d49b; s074 at ac34bfb;
+s073 at abbab3f; s072 at c8b0022; s071 at 10e0003; s070 at 0247e27; s069 at 05a3ef1;
+s068 at fc11bd9; s067 at d22ebd2; s066 at b7aff0e; s064 at e67b6ce.
