@@ -201,6 +201,32 @@ logic (cheapest; no conv, no Qwen), then image part B, then language.
   only, or also a floor (rule 20)? (d) The frame: a reference column, or a fixed-frame
   option in the core? (e) Is a conv net allowed in front of her at all? (f) The order
   proposed above. Each draft lists its own further decisions (7, 8 and 7).
+- **Rocky's answers to a–f (s078, end of session; his words, then Chloe's reading).**
+  - (a) "It should be her who decides then evaluate if it is the correct the decision.
+    It might pick other laternative if what it pick was considered failed." Reading
+    (Chloe's): she picks, the result comes back to her, she judges it, and on a failure
+    she picks the next. This needs her second choice, so it needs (b). OPEN: who says
+    "failed", she alone or the matron's word while she is taught.
+  - (b) He asked what rule 25 is. Told: a change to the phasecyte's rules (spec §10)
+    needs his yes. Chloe's view: the top-two reading changes no deposit, growth or
+    status, so it is a readout; his yes is asked anyway because it is code in
+    `trioron/pcll`. NOT YET ANSWERED.
+  - (c) "It should be taught." Settled: `unknown` is a taught class only, no floor.
+  - (d) "it is a reference column what should it be? It is probably a fixed-frame
+    isn't?" Told: yes, a constant column above every value (and no value below 0) makes
+    the frame the same every moment with no change to her core. Proposed value: twice
+    the largest value any other column can take. NOT YET CONFIRMED. On a living
+    organism the layout is fixed (rule 24), so this is for toy leaves or a new organism.
+  - (e) His idea is the opposite of the draft: "she decides which aprt goes to the conv,
+    so it is probably multiple triorons that feed into a cov (for example a 720x1080
+    image will requires ~7000 overlapping trioron network acting like a convolution
+    layer prior being feed to convolution layer." So a conv net is allowed behind her,
+    as an expert. Chloe's cautions, told to him: 7,000 separate networks are a
+    locally-connected layer, and the records say that did not pay (LCN topographic null;
+    conv-by-emergence null; blindman bank .31 on CIFAR-100); one network stamped at
+    7,000 places is a conv layer (s040: needs a shared lineage). OPEN: shared or
+    separate; trioron (gradient) or phasecyte leaves; what she reads to choose where.
+  - (f) "see b": the order waits on (b).
 - **Then: is section 1 right?** If yes, Chloe proposes one read-only check before any
   draft: on the four day-70 bodies (`call_s{0..3}_court`, only read), tag her 70 kicker
   days as above, form the two tag signatures at the root, and read (a) the gap against
