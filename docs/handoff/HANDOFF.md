@@ -2,23 +2,22 @@
 
 **Session date:** 2026-12-04
 **Session number:** 078
-**Session title:** Study only: the phasecyte read again from spec §10, its design of record and its code, and s075–s077 read against it; Chloe's finding is that the response rule is a foreign learner grafted on her, and its three faults are one seam. Nothing built, nothing run, no body read.
+**Session title:** Study and re-framing, nothing built: the phasecyte read again and probed; she is a growing router; three helper drafts (logic, image, language) of her as a router around expert networks, combined; decisions wait on Rocky
 
-**Summary.** Rocky, s078: "I think we stumbled in a no proggress loop in our project. I'd
-like you to see the plcc again and studying on how it works. Because this is not a normal
-Neural Network nor Gradient learning." Chloe read spec §10, `docs/design/
-receptor_period_frustration.md`, `trioron/pcll/` (lockin, resolve, signature, division,
-mixed, labels, stress), `trioron/organs/response.py`, `fetal_choose.py` and plan §25–§32.
-**Chloe's finding, hers, not yet answered by Rocky:** since §27 she has been building an
-ordinary statistical learner beside the phasecyte (a table of mean returns per class and
-act; a search for a threshold on a column, scored in standard errors against a shuffled
-bar) and switching the phasecyte's own laws off where the two met. The three faults of
-s076–s077 are the places where the graft meets her. Section 1 below. No code, no plan
-section, no home touched; the suite was not run (nothing under `trioron/` or `tests/`
-changed).
+**Summary.** Rocky: "I think we stumbled in a no proggress loop ... see the plcc again".
+Chloe read spec §10, the design of record and `trioron/pcll/`, then ran her test files (62
+pass) and a synthetic probe. Findings, Chloe's: (1) the response rule of s075–s077 is an
+ordinary statistical learner grafted on her, and its three faults are one seam; (2) the
+number of signatures is not her limit, their form is (no relation between columns, no
+time, one frame for all columns); (3) the dense language feed is the form she reads
+worst. Rocky then named her: "So basically it is a smart router?" and asked how to use
+that for logic, images and language, by helpers, taught matron-style. Three helper drafts
+are in `docs/design/router_drafts/`; section 4 combines them. **Nothing was built, no
+body was read, no plan section was written; the full suite was not run.**
 
 ## READ THIS FIRST (s079)
-- Read `docs/design/matron_rules.md`, then section 1 below, then spec §10.3–§10.7 and
+- Read `docs/design/matron_rules.md`, then sections 4, 2 and 1 below, the three drafts in
+  `docs/design/router_drafts/`, then spec §10.3–§10.7 and
   `docs/design/receptor_period_frustration.md` §5–§7 and §10 (its last item), then
   `docs/design/vee_development.md` §32.9–§32.11, §29.
 - **Nothing is running.**
@@ -33,6 +32,15 @@ changed).
 - "I think we stumbled in a no proggress loop in our project. I'd like you to see the plcc
   again and studying on how it works. Because this is not a normal Neural Network nor
   Gradient learning." ("plcc" read as PCLL, the phasecyte.)
+
+- "So basically it is a smart router?" Then, to Chloe's "her classes pick who responds":
+  "Now that's better. But how to use this? Can it route things for example to build logic
+  conclusions? By reouting it to multiple transformer network or identify image by
+  reouting to convolution network and re-analysis the output agaian?"
+- "Logic, image, and languange. Since you can easily become saturated due to heavy session
+  can you dispatch agents and then we combine the results? Because this will be a matron
+  style teaching in the end isn't?" And: "I just want to avoid drift."
+- His questions on the codebase check and on feeding are quoted in sections 2 and 3.
 
 ## 1. The study (Chloe's reading throughout; for Rocky to correct)
 
@@ -137,8 +145,63 @@ the dense code is the cause. Proposed, not drafted: a toy-leaf comparison of the
 sentences fed as the 64 dense numbers against a feed whose columns each mean one thing
 (rule 24: a new language sense means a new organism, his decision).
 
+## 4. She as a router around expert networks: three helper drafts combined (s078; DRAFTS, not signed, nothing built or run)
+Rocky's frame: she does not reason, see or speak; expert networks do; she picks who is
+asked next and when to stop; the expert's result is read back by her; she is taught by
+the matron on a stream. Drafts (helpers read the code only): `docs/design/router_drafts/
+{logic,image,language}_s078.md`. What follows is Chloe's combination; claims about the
+code are the helpers', checked by Chloe only where she had read the same lines.
+
+**The same five things came back from all three:**
+1. **Her three states are not there per moment.** In `mixed.py` the status is per period
+   and means growth (lines 370, 431); `_margins` keeps only a moment's best class
+   (545–575), `classify` can refuse (1636). "Two fit equally" for ONE moment needs a
+   top-two reading built from `templates()` and the gap rule of `resolve.py`. Chloe had
+   read these lines: true. Whether that is a readout or a change of her rules is rule 25.
+2. **"I do not know" by a floor conflicts with rule 20** (a learned reply, not a
+   threshold). The drafts keep `unknown` as a taught class and leave EMPTY to Rocky.
+3. **The frame.** The quantizer is per moment: the largest column is always pocket 1,000
+   and deposits nothing, so a bare row of scores loses its winner; and the circle wraps
+   (a score of .97 sits beside .01). Patch without touching the core: one reference
+   column above every score. Clean fix: a fixed-frame option in the core (rule 25).
+4. **The label is the name of the act or destination**, deposited with the row after the
+   matron's word, and the matron must say yes as well as no (corrections alone name a
+   class by its mistakes). She is never told which expert was right or the true answer.
+5. **On a closed task she should only tie the plain controls.** Her worth is growth:
+   something new mid-stream, with nothing retrained. Each trial needs that open part, or
+   a pass shows the loop and not her. She cannot remember what was already tried: the
+   harness carries it.
+
+**Each draft in a line:**
+- **Logic:** chained programs on a ring of 5 (2–4 operations); her row is the 32 reserved
+  numbers (working memory 16, mirror 16), each one statement; four table experts, FETCH,
+  ANSWER; one operation never taught, to test "I do not know". About 30 minutes of CPU
+  (guess). Ordering and syllogisms were rejected: their step is an equality between
+  columns, which she reads at chance.
+- **Image:** Fashion-MNIST; a frozen conv net of about 6 K numbers gives 10 scores; her
+  classes are patterns of its doubt; two specialists; at most 2 hops; part B brings in
+  two withheld classes mid-stream. Under 1 hour of CPU (guess). Conflicts with the s051
+  no-convolution principle (`docs/design/retina_phasecyte.md`) and with rule 12 (she does
+  not grow the specialists).
+- **Language:** text as about 30 columns that each mean one thing (Qwen's yes-probability
+  on about 16 fixed questions, plus written-form flags) against today's 64 dense numbers,
+  on the same sentences, in `form_ear_probe.py`'s harness; destinations `fact`,
+  `ask-qwen`, `look-up`, `unknown`. About 1 hour of Qwen once (guess). Cautions: the dense
+  code is not shown to be the cause; a hand-written panel can leak the answer into the
+  columns.
+
+**Chloe's proposal for the order (not signed):** first the two things all three need,
+on a toy leaf: the top-two reading for one moment and the frame (item 1, item 3). Then
+logic (cheapest; no conv, no Qwen), then image part B, then language.
+
 ## Decisions waiting on Rocky
-- **First: is section 1 right?** If yes, Chloe proposes one read-only check before any
+- **The router frame (section 4), first.** (a) Is "her classes pick who responds" the
+  target, replacing §25's "direct a response" or beside it? (b) The top-two reading per
+  moment: a readout, or a rule change (rule 25)? (c) "I do not know": a taught class
+  only, or also a floor (rule 20)? (d) The frame: a reference column, or a fixed-frame
+  option in the core? (e) Is a conv net allowed in front of her at all? (f) The order
+  proposed above. Each draft lists its own further decisions (7, 8 and 7).
+- **Then: is section 1 right?** If yes, Chloe proposes one read-only check before any
   draft: on the four day-70 bodies (`call_s{0..3}_court`, only read), tag her 70 kicker
   days as above, form the two tag signatures at the root, and read (a) the gap against
   its √N band, (b) the share of moments the two signatures put on the reader's side,
@@ -164,7 +227,9 @@ sentences fed as the 64 dense numbers against a feed whose columns each mean one
    earn a place; from s074: the blurred ear's first division failing in a third of raisings.
 
 ## NEXT (s079)
-1. Rocky's answer to section 1. Nothing is built before it.
+1. Rocky's answers to section 4 (a–f), then to section 1. Nothing is built before them. A
+   new session: this one was heavy. On his yes, draft the router design into the plan (a
+   new section; the plan's last is §32.11) for his signature before any build (rule 4).
 2. If he says yes to the check: the mark's procedure with any given class function is the
    `minds` loop of `fetal_choose.py` (rows of `needs`); her pockets are
    `m.pockets_of(body.seen("soma", body.part("soma", X)))`; tags from `felt_of` and the
