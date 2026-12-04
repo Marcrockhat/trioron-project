@@ -24,13 +24,12 @@ if __name__ == "__main__":
     X = torch.cat(torch.load(F.LOG, weights_only=False)["X"])
     name = os.path.basename(os.path.normpath(vb.HOME))
     print(f"# {name}: seed {body.seed}, {len(X)} fetal moments on file; the last {LAST} read")
-    print("organ | columns read: continuous + discrete lines + grown cells = all | classes | largest margin possible | empty/frustrated/resolved | margin median | gap median, 90th, largest")
+    print("organ | columns | classes | band | empty/frustrated/resolved | gap median, 10th, 90th")
     for k, leaf in body.organs().items():
         m = leaf.mixed
-        cont = int(m._continuous.sum()); disc = len(m.receptor_ids) - cont; cells = len(m.composer_cells)
         P = body.seen(k, body.part(k, X))[-LAST:]
-        r = read_moments(m, P)
-        sh = "/".join(f"{float((r.state == s).float().mean()):.2f}" for s in range(3))
-        g = r.gap[torch.isfinite(r.gap)]
-        w = cont + disc + cells
-        print(f"{k} | {cont} + {disc} + {cells} = {w} | {len(m.classes)} | {math.sqrt(2 * w):.1f} | {sh} | {float(r.margin.median()):.2f} | {float(g.median()):.2f}, {float(g.quantile(.9)):.2f}, {float(g.max()):.2f}", flush=True)
+        for band in ("noise", "spread"):
+            r = read_moments(m, P, band=band)
+            sh = "/".join(f"{float((r.state == s).float().mean()):.2f}" for s in range(3))
+            g = r.gap[torch.isfinite(r.gap)]
+            print(f"{k} | {m.templates().shape[1]} | {len(m.classes)} | {band} | {sh} | {float(g.median()):.2f}, {float(g.quantile(.1)):.2f}, {float(g.quantile(.9)):.2f}", flush=True)

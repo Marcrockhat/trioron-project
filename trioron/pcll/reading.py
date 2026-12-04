@@ -16,6 +16,27 @@ tests as ``resolve.Resolver.resolve`` with one deposit per column:
     FRUSTRATED  gap  ≤ k           (two fit; the gap is inside its band)
     RESOLVED    otherwise
 
+Two bands for the gap (Rocky s079, rule 25: "2. Okay."):
+
+  "noise"   the resolver's own: the gap against what a moment of pure
+            noise would give. On a finely divided leaf every class has a
+            near neighbour and no moment clears it (lived bodies: soma,
+            81 columns, 111–120 classes, RESOLVED .00 — design §8).
+  "spread"  the gap against the two classes' OWN spread. A signature's
+            length is its tightness: a member's phasor scatters around
+            T_f with E|Z_f − T_f|² = 1 − |T_f|². So
+
+                gap = (E_top − E_2nd)
+                      / √(Σ_f |T_top − T_2nd|²_f · (1 − (|T_top,f|² + |T_2nd,f|²)/2) / 2)
+
+            — how many of their own spreads the moment sits from the
+            boundary between the two. No new number: K stays the
+            resolver's. The default here.
+
+Several looks (Rocky s079: "1. yes"): Z may be [N, V, F] — V looks at the
+same thing. Evidence adds over looks and every band grows as √V (her
+law: what recurs adds as N, what does not as √N).
+
 A READOUT: it goes through ``pockets_of`` (no deposit, no window, the
 frame untouched) and ``templates()``; it moves no vote, no growth, no
 status. ``top`` is ranked exactly as membership ranks at that time (raw
@@ -45,11 +66,19 @@ class Reading:
 
 
 def read_phasors(Z: torch.Tensor, T: torch.Tensor, *, k: float = 3.0,
-                 by_margin: bool = False) -> Reading:
+                 by_margin: bool = False, band: str = "spread") -> Reading:
     """The reading for moments already in phasor form. Z [N, F] unit
-    phasors, T [C, F] class signatures."""
+    phasors (or [N, V, F]: V looks at the same thing), T [C, F] class
+    signatures."""
+    if band not in ("spread", "noise"):
+        raise ValueError(f"band must be 'spread' or 'noise', not {band!r}")
+    looks = Z.shape[1] if Z.dim() == 3 else 1
+    if Z.dim() == 3:
+        Z = Z.sum(1)                   # evidence is linear in Z: looks add
     n, c = len(Z), T.shape[0]
-    sig = ((T.abs() ** 2).sum(-1) / 2).sqrt().clamp_min(1e-9)
+    root = math.sqrt(looks)
+    sig = ((T.abs() ** 2).sum(-1) / 2).sqrt().clamp_min(1e-9) * root
+    T2 = T.abs() ** 2
     top = torch.empty(n, dtype=torch.long)
     second = torch.full((n,), -1, dtype=torch.long)
     margin = torch.empty(n, dtype=sig.dtype)
@@ -66,10 +95,14 @@ def read_phasors(Z: torch.Tensor, T: torch.Tensor, *, k: float = 3.0,
         if c > 1:
             b = order[:, 1]
             D = T[a] - T[b]
-            g_sig = ((D.abs() ** 2).sum(-1) / 2).sqrt()
+            w = D.abs() ** 2
+            if band == "spread":
+                w = w * (1 - (T2[a] + T2[b]) / 2).clamp_min(0)
+            g_sig = (w.sum(-1) / 2).sqrt() * root
             g = (z * D.conj()).real.sum(-1)
-            gap[i:i + rows] = torch.where(
-                g_sig > 1e-6, g / g_sig.clamp_min(1e-9), torch.zeros_like(g))
+            # no spread at all (two perfectly tight classes): any lead is
+            # a clear lead; identical classes (g = 0) stay at 0
+            gap[i:i + rows] = g / g_sig.clamp_min(1e-6)
             second[i:i + rows] = b
     state = torch.full((n,), RESOLVED_M, dtype=torch.long)
     state[gap <= k] = FRUSTRATED_M
@@ -77,9 +110,14 @@ def read_phasors(Z: torch.Tensor, T: torch.Tensor, *, k: float = 3.0,
     return Reading(top, second, margin, gap, state)
 
 
-def read_moments(mixed, x: torch.Tensor, *, k: float = 3.0) -> Reading:
-    """The reading of a ``MixedStreamController`` for rows ``x``."""
-    q = mixed.pockets_of(x)
+def read_moments(mixed, x: torch.Tensor, *, k: float = 3.0,
+                 band: str = "spread") -> Reading:
+    """The reading of a ``MixedStreamController`` for rows ``x`` [N, F],
+    or [N, V, F] for V looks at the same thing."""
+    shape = x.shape
+    q = mixed.pockets_of(x.reshape(-1, shape[-1]))
     Z = torch.exp(1j * 2 * math.pi * q / N_QUANTA)
-    return read_phasors(Z, mixed.templates(), k=k,
+    if x.dim() == 3:
+        Z = Z.reshape(shape[0], shape[1], -1)
+    return read_phasors(Z, mixed.templates(), k=k, band=band,
                         by_margin=bool(mixed.member_margin and mixed._skeptical))

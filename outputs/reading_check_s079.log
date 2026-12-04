@@ -15,6 +15,24 @@ seed | her classes | (i) clean e/f/r | named right: hers, k-means | (ii) halfway
 2 | 16 | 0.00/1.00/0.00 | 1.000, 1.000 | 0.84/0.16/0.00 | 0.55, 0.60 | 0.71 | 1.000, 1.000 | 0.99/0.01/0.00 | 1.000, 1.000 | 2.01, 2.62, 3.89, 0.21, 1.70
 3 | 16 | 0.00/1.00/0.00 | 1.000, 1.000 | 0.79/0.21/0.00 | 0.54, 0.58 | 0.72 | 1.000, 1.000 | 0.99/0.01/0.00 | 1.000, 1.000 | 1.94, 2.62, 3.88, 0.21, 1.67
 
+## bands and looks (reference column ON): clean RESOLVED | halfway FRUSTRATED | clean named right | AUC clean-vs-halfway by gap
+0 | noise, 1 look | 0.00 | 1.00 | 1.000 | 0.972
+0 | noise, 4 looks | 0.09 | 1.00 | 1.000 | 0.966
+0 | spread, 1 look | 0.94 | 0.92 | 1.000 | 0.969
+0 | spread, 4 looks | 0.94 | 0.84 | 1.000 | 0.966
+1 | noise, 1 look | 0.00 | 1.00 | 0.863 | 0.970
+1 | noise, 4 looks | 0.06 | 1.00 | 0.863 | 0.978
+1 | spread, 1 look | 0.92 | 0.88 | 0.863 | 0.956
+1 | spread, 4 looks | 0.95 | 0.72 | 0.863 | 0.965
+2 | noise, 1 look | 0.00 | 1.00 | 1.000 | 0.936
+2 | noise, 4 looks | 0.05 | 1.00 | 1.000 | 0.928
+2 | spread, 1 look | 0.88 | 0.90 | 1.000 | 0.935
+2 | spread, 4 looks | 0.88 | 0.84 | 1.000 | 0.931
+3 | noise, 1 look | 0.00 | 1.00 | 1.000 | 1.000
+3 | noise, 4 looks | 0.04 | 1.00 | 1.000 | 1.000
+3 | spread, 1 look | 1.00 | 0.94 | 1.000 | 1.000
+3 | spread, 4 looks | 1.00 | 0.85 | 1.000 | 1.000
+
 ## (iv) a pair told apart (share of the pair's unseen moments named right; chance .50 if she holds them as one)
 kind | seed | reference ON: classes, hers, k-means | reference OFF: classes, hers, k-means
 largest | 0 | 9, 0.999, 0.999 | 9, 0.999, 0.999
@@ -30,4 +48,4 @@ wrap | 1 | 8, 1.000, 1.000 | 7, 0.492, 1.000
 wrap | 2 | 11, 1.000, 1.000 | 7, 0.497, 1.000
 wrap | 3 | 8, 1.000, 1.000 | 7, 0.508, 1.000
 
-# 79 s
+# 83 s

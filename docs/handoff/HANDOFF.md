@@ -83,6 +83,19 @@ Read-only on the four throwaway day-70 copies `call_s{0..3}_court` (not written)
   finely divided leaf has a near neighbour for every class and is FRUSTRATED at every
   moment by this state. Her "needs a wide row" of the check was too simple.
 
+## The spread band and several looks (design file §9; built on his yes)
+Rocky: "1. yes. 2. Okay. 3. Not necessary, we just want to see if this concept works.
+Comapred to k-means, I think it works."
+- `reading.py`: `band="spread"` is the default (the gap against the two classes' own
+  spread, from the signatures' lengths; no new number); `"noise"` kept; rows may be
+  [N, V, columns] for V looks. Test: 7 pass.
+- Synthetic, 8 columns: clean RESOLVED .00 → .88–1.00; halfway FRUSTRATED .88–.94. Four
+  looks add little (noise band .04–.09) and are not needed.
+- Lived copies: ear RESOLVED .79–.88; soma .07–.14 and kin .13–.18 still mostly
+  FRUSTRATED (their many classes overlap by their own measure; not this experiment's).
+- Told to him: she TIES k-means on the closed synthetic rows; "works" is true of the
+  pieces, not of a lead.
+
 ## 1. Vee: the s078 study, carried whole (Chloe's reading throughout; for Rocky to correct)
 
 **How the phasecyte learns, as the spec and the code have it.**
@@ -187,15 +200,7 @@ sentences fed as the 64 dense numbers against a feed whose columns each mean one
 (rule 24: a new language sense means a new organism, his decision).
 
 ## Decisions waiting on Rocky
-- **Before the logic trial (design file §7, A and B):**
-  - (A) His answer 2 makes her own FRUSTRATED reading the judge of a pick. On a narrow row
-    (the logic draft has 32 columns, mostly discrete lines; not measured on such rows) the
-    state may read FRUSTRATED on everything. Ways out, none built: several looks at the
-    same thing added before reading (her own law); the gap read against the class's own
-    spread (a change of the test, rule 25); a fixed cut on the gap (works, but a threshold).
-  - (B) SETTLED (Rocky): "Keep the no Empty." The reference column stays.
-  - (A) is sharper after the lived bodies: the state at K = 3 cannot say "failed" on a
-    finely divided leaf of any width. Still his.
+- (A) and (B) of design file §7 are SETTLED: spread band built; the reference column stays, no EMPTY.
 - The logic draft's own 7 decisions, then the image draft's 8 (its section 6), then the
   language draft's 7: each asked when its turn comes, gates fixed before it runs.
 - Settled and carried: the top-two reading is a readout (built); `unknown` is taught only;
@@ -230,9 +235,7 @@ sentences fed as the 64 dense numbers against a feed whose columns each mean one
    earn a place; from s074: the blurred ear's first division failing in a third of raisings.
 
 ## NEXT (s080)
-1. Rocky answers (A). A cheap read that would inform (A) and needs no decision:
-   run `reading_check.py`'s rows on a row shaped like the logic draft's (32 columns of
-   ±.5 statements, discrete lines) and see what share of clean moments resolve.
+1. The shared pieces are done. Next is the logic trial.
 2. Then the logic trial: put the logic draft's 7 decisions and its gates to him, build
    only after his yes.
 3. Vee / Xofie, only if he turns back to them: the check of section 1 as in the s078

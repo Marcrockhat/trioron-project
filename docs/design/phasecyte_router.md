@@ -170,3 +170,44 @@ state a lived, finely divided leaf is FRUSTRATED at every moment, and "her own f
 says failed" (his answer 2) cannot be read from the state at K = 3 as it stands. Not known:
 how a toy leaf on the logic or the patch rows divides, and so where it falls between the
 ear and the soma.
+
+## 9. The gap against the classes' own spread, and several looks (s079; built on his yes, run)
+Rocky, to three ways out of §8: "1. yes. 2. Okay. 3. Not necessary, we just want to see if
+this concept works. Comapred to k-means, I think it works." (1 = several looks added before
+the reading; 2 = the gap read against the two classes' own spread, his yes under rule 25;
+3 = a fixed cut, not taken.)
+
+**Built** in `trioron/pcll/reading.py` (test: 7 pass):
+- `band="spread"` (now the default; `"noise"` is the resolver's own and is kept). A
+  signature's length is its tightness: a member's phasor scatters around T with
+  E|Z − T|² = 1 − |T|². So gap = (E_top − E_2nd) / √(Σ|T_top − T_2nd|² · (1 − (|T_top|² +
+  |T_2nd|²)/2) / 2): how many of their own spreads the moment sits from the boundary between
+  her two best classes. No new number; K = 3 stays.
+- Several looks: rows may be [N, V, columns]; evidence adds over looks, every band grows as √V.
+
+**Synthetic check, reference column on (logs as §7, rerun):**
+| | clean RESOLVED | halfway FRUSTRATED |
+|---|---|---|
+| 8 columns, noise band, 1 look | .00 ×4 | 1.00 |
+| 8 columns, noise band, 4 looks | .04–.09 | 1.00 |
+| 8 columns, **spread band, 1 look** | **.88–1.00** | **.88–.94** |
+| 8 columns, spread band, 4 looks | .88–1.00 | .72–.85 |
+| 49 columns, spread band, 1 look (two seeds) | .98, 1.00 | .96, .97 |
+
+**The four lived day-70 copies (read-only, as §8), RESOLVED, noise band → spread band:**
+ear .09/.61/.61/.59 → **.79/.84/.88/.83**; soma .00 ×4 → .08/.14/.13/.07; kin .00 ×4 →
+.18/.13/.18/.17.
+
+**Read (Chloe's).**
+1. The spread band does what was asked: on the narrow synthetic rows clean moments now
+   resolve and halfway moments read FRUSTRATED. Her own frustration can now say "failed".
+2. Several looks do little here. Under the noise band four looks only double the gap (1.1
+   to 2.2, still under 3). Under the spread band they are not needed for clean moments, and
+   they make fewer halfway moments read FRUSTRATED (.72–.85), which is right in itself: more
+   looks tell her which side a thing leans. Looks stay in the code; no trial depends on them.
+3. The soma and kin of the lived bodies stay mostly FRUSTRATED even by their own spread
+   (.07–.18). Their 111–120 classes overlap by their own measure. That is a finding about
+   those bodies' classes, not about the reading; this experiment does not use them.
+4. On "compared to k-means it works": as a concept, yes, the pieces behave. As a result she
+   TIES k-means on these closed synthetic rows (§7). Nothing here shows her ahead; that is
+   what the open part of each trial is for.

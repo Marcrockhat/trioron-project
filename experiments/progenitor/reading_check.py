@@ -103,9 +103,22 @@ def main_world(seed, ref):
     m = live(Xl, seed)
     k = len(m.classes)
     name = naming(m.classify(Xl)[0], yl, k, C)
-    rc, rh, rn = (read_moments(m, x) for x in (Xc, Xh, Xn))
+    # bands and looks: V looks = V fresh noisy draws of the same thing
+    bands = {}
+    for band in ("noise", "spread"):
+        for V in (1, 4):
+            def looks(center):
+                x = (center[:, None, :] + SD * torch.randn(len(center), V, F, generator=g)).clamp(0, 1)
+                if ref:
+                    x = torch.cat([x, 2.0 + 0.001 * (2 * torch.rand(len(center), V, 1, generator=g) - 1)], 2)
+                return x
+            a_, b_ = read_moments(m, looks(cen[yc]), band=band), read_moments(m, looks((cen[pa] + cen[pb]) / 2), band=band)
+            bands[(band, V)] = (float((a_.state == 2).float().mean()), float((b_.state == 1).float().mean()),
+                                       float((name[a_.top] == yc).float().mean()), auc(-b_.gap, -a_.gap))
+    rc, rh, rn = (read_moments(m, x, band="noise") for x in (Xc, Xh, Xn))
     out = dict(k=k, clean=shares(rc.state), half=shares(rh.state), noise=shares(rn.state),
                acc=float((name[rc.top] == yc).float().mean()))
+    out["bands"] = bands
     out["gapq"] = [float(rc.gap.median()), float(rc.gap.max()), float(rc.margin.median()), float(rh.gap.median()), float(rn.margin.median())]
     t1, t2 = name[rh.top], name[rh.second.clamp(min=0)]
     lo, hi = torch.minimum(pa, pb), torch.maximum(pa, pb)
@@ -151,7 +164,7 @@ def pair_world(seed, ref, kind):
 
 
 if __name__ == "__main__":
-    t0 = time.time()
+    t0 = time.time(); BANDS = {}
     print(f"# reading check: {F} columns, {C} true classes, sd {SD}, {N} moments lived, {W} a sitting, seeds 0..{SEEDS - 1}")
     print("# states are shares empty/frustrated/resolved")
     for ref in (1, 0):
@@ -159,8 +172,13 @@ if __name__ == "__main__":
         print("seed | her classes | (i) clean e/f/r | named right: hers, k-means | (ii) halfway e/f/r | top+second are the pair: hers, k-means | top is one of the pair | AUC clean-vs-halfway: her gap, k-means ratio | (iii) noise e/f/r | AUC clean-vs-noise: her margin, k-means d1 | clean gap median, max; clean margin median; halfway gap median; noise margin median")
         for s in range(SEEDS):
             o = main_world(s, ref)
+            if ref: BANDS[s] = o["bands"]
             f3 = lambda v: "/".join(f"{x:.2f}" for x in v)
             print(f"{s} | {o['k']} | {f3(o['clean'])} | {o['acc']:.3f}, {o['k_acc']:.3f} | {f3(o['half'])} | {o['half_pair']:.2f}, {o['k_half_pair']:.2f} | {o['half_one']:.2f} | {o['auc_gap']:.3f}, {o['k_auc_gap']:.3f} | {f3(o['noise'])} | {o['auc_marg']:.3f}, {o['k_auc_marg']:.3f} | {', '.join(f'{x:.2f}' for x in o['gapq'])}", flush=True)
+    print("\n## bands and looks (reference column ON): clean RESOLVED | halfway FRUSTRATED | clean named right | AUC clean-vs-halfway by gap")
+    for s in range(SEEDS):
+        for (band, V), v in BANDS[s].items():
+            print(f"{s} | {band}, {V} look{'s' if V > 1 else ''} | {v[0]:.2f} | {v[1]:.2f} | {v[2]:.3f} | {v[3]:.3f}", flush=True)
     print("\n## (iv) a pair told apart (share of the pair's unseen moments named right; chance .50 if she holds them as one)")
     print("kind | seed | reference ON: classes, hers, k-means | reference OFF: classes, hers, k-means")
     for kind in ("largest", "scale", "wrap"):

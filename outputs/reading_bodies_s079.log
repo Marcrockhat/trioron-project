@@ -1,20 +1,32 @@
 # call_s0_court: seed 0, 6720 fetal moments on file; the last 2000 read
-organ | columns read: continuous + discrete lines + grown cells = all | classes | largest margin possible | empty/frustrated/resolved | margin median | gap median, 90th, largest
-ear | 64 + 0 + 0 = 64 | 13 | 11.3 | 0.00/0.92/0.09 | 10.72 | 2.72, 2.81, 6.32
-soma | 65 + 16 + 0 = 81 | 111 | 12.7 | 0.00/1.00/0.00 | 12.27 | 0.70, 1.55, 2.46
-kin | 16 + 22 + 0 = 38 | 15 | 8.7 | 0.00/1.00/0.00 | 8.42 | 1.12, 2.00, 2.60
+organ | columns | classes | band | empty/frustrated/resolved | gap median, 10th, 90th
+ear | 64 | 13 | noise | 0.00/0.92/0.09 | 2.72, 0.64, 2.81
+ear | 64 | 13 | spread | 0.00/0.21/0.79 | 5.86, 1.42, 5.86
+soma | 81 | 111 | noise | 0.00/1.00/0.00 | 0.70, 0.13, 1.55
+soma | 81 | 111 | spread | 0.00/0.92/0.08 | 1.24, 0.24, 2.77
+kin | 38 | 15 | noise | 0.00/1.00/0.00 | 1.12, -0.26, 2.00
+kin | 38 | 15 | spread | 0.00/0.82/0.18 | 1.71, -0.43, 3.90
 # call_s1_court: seed 1, 6720 fetal moments on file; the last 2000 read
-organ | columns read: continuous + discrete lines + grown cells = all | classes | largest margin possible | empty/frustrated/resolved | margin median | gap median, 90th, largest
-ear | 64 + 0 + 0 = 64 | 15 | 11.3 | 0.00/0.39/0.61 | 11.29 | 4.35, 4.35, 6.71
-soma | 65 + 16 + 0 = 81 | 118 | 12.7 | 0.00/1.00/0.00 | 12.23 | 0.87, 1.83, 2.87
-kin | 17 + 13 + 0 = 30 | 12 | 7.7 | 0.00/1.00/0.00 | 7.44 | 0.84, 1.33, 2.82
+organ | columns | classes | band | empty/frustrated/resolved | gap median, 10th, 90th
+ear | 64 | 15 | noise | 0.00/0.39/0.61 | 4.35, 0.96, 4.35
+ear | 64 | 15 | spread | 0.00/0.16/0.84 | 8.76, 1.88, 8.76
+soma | 81 | 118 | noise | 0.00/1.00/0.00 | 0.87, 0.13, 1.83
+soma | 81 | 118 | spread | 0.00/0.86/0.14 | 1.47, 0.24, 3.29
+kin | 30 | 12 | noise | 0.00/1.00/0.00 | 0.84, 0.31, 1.33
+kin | 30 | 12 | spread | 0.00/0.87/0.13 | 1.79, 0.55, 3.12
 # call_s2_court: seed 2, 6720 fetal moments on file; the last 2000 read
-organ | columns read: continuous + discrete lines + grown cells = all | classes | largest margin possible | empty/frustrated/resolved | margin median | gap median, 90th, largest
-ear | 64 + 0 + 0 = 64 | 8 | 11.3 | 0.00/0.39/0.61 | 10.84 | 4.18, 4.18, 6.88
-soma | 65 + 16 + 0 = 81 | 117 | 12.7 | 0.00/1.00/0.00 | 12.13 | 0.80, 1.88, 3.15
-kin | 17 + 13 + 0 = 30 | 15 | 7.7 | 0.00/1.00/0.00 | 7.47 | 1.01, 1.79, 2.57
+organ | columns | classes | band | empty/frustrated/resolved | gap median, 10th, 90th
+ear | 64 | 8 | noise | 0.00/0.39/0.61 | 4.18, 1.28, 4.18
+ear | 64 | 8 | spread | 0.00/0.12/0.88 | 8.40, 2.56, 8.40
+soma | 81 | 117 | noise | 0.00/1.00/0.00 | 0.80, 0.14, 1.88
+soma | 81 | 117 | spread | 0.00/0.87/0.13 | 1.26, 0.22, 3.16
+kin | 30 | 15 | noise | 0.00/1.00/0.00 | 1.01, 0.11, 1.79
+kin | 30 | 15 | spread | 0.00/0.82/0.18 | 1.92, 0.19, 3.30
 # call_s3_court: seed 3, 6720 fetal moments on file; the last 2000 read
-organ | columns read: continuous + discrete lines + grown cells = all | classes | largest margin possible | empty/frustrated/resolved | margin median | gap median, 90th, largest
-ear | 64 + 0 + 0 = 64 | 13 | 11.3 | 0.00/0.41/0.59 | 10.78 | 3.97, 3.97, 6.47
-soma | 65 + 16 + 0 = 81 | 120 | 12.7 | 0.00/1.00/0.00 | 12.10 | 0.84, 1.86, 3.28
-kin | 16 + 14 + 0 = 30 | 14 | 7.7 | 0.00/1.00/0.00 | 7.42 | 0.86, 1.75, 2.84
+organ | columns | classes | band | empty/frustrated/resolved | gap median, 10th, 90th
+ear | 64 | 13 | noise | 0.00/0.41/0.59 | 3.97, 0.87, 3.97
+ear | 64 | 13 | spread | 0.00/0.17/0.83 | 8.39, 1.81, 8.39
+soma | 81 | 120 | noise | 0.00/1.00/0.00 | 0.84, 0.13, 1.86
+soma | 81 | 120 | spread | 0.00/0.93/0.07 | 1.28, 0.21, 2.78
+kin | 30 | 14 | noise | 0.00/1.00/0.00 | 0.86, -0.16, 1.75
+kin | 30 | 14 | spread | 0.00/0.83/0.17 | 1.43, -0.25, 18.00
