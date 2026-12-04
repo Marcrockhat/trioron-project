@@ -120,6 +120,23 @@ of `_margins`, `try_divide`):
 - Nothing at all for time: a signature is of one moment. An event that is a sequence has
   no signature (the sense of change sees one step).
 
+## 3. Rocky's question on how she is fed (s078; answered from the records, nothing run)
+Rocky: "It means that we requires different way to feed it with information isn't? For
+example you erly curricula on teaching it to talk to QWEN and talk to you or check
+wikipedia probably not suitable for its architecture?"
+Chloe's answer, hers: yes for the FEED, not shown for the ORDER of teaching. Language
+reaches her as 64 numbers taken from Qwen's hidden state (`vee_body.py`,
+`HiddenStateSense`): a dense code whose meaning lies in how columns go together, the form
+section 2 reads at chance. The records agree in part: blurred ears put nearly every
+sentence in its own class (§25.2: .01); a plain class mean on the same numbers beat her
+ear on unheard wordings (§16.7: .92 against .72); correction does not separate a near
+question from a known fact (§16.8: .15–.33). Against it: with richer material and the
+fourth organ her ear reached the control (§16.8 `gated`: .92 / .92). The body sense's
+columns each mean something alone, and that is where she has done best. Not tested: that
+the dense code is the cause. Proposed, not drafted: a toy-leaf comparison of the same
+sentences fed as the 64 dense numbers against a feed whose columns each mean one thing
+(rule 24: a new language sense means a new organism, his decision).
+
 ## Decisions waiting on Rocky
 - **First: is section 1 right?** If yes, Chloe proposes one read-only check before any
   draft: on the four day-70 bodies (`call_s{0..3}_court`, only read), tag her 70 kicker
