@@ -3585,3 +3585,83 @@ kept for good. §32 says "a cut once made is not undone"; that is the part these
 speak against. A cut has to be tried by living it and dropped if she does not feel better
 by it than without it. That is §28's question (a division judged by consequence) asked of
 a whole cut and measured by what she feels, not by coherence. Not drafted.
+
+## 34. She as a sense and as a router around expert networks (s078–s079; Chloe's DRAFT for Rocky; NOT signed, nothing built, nothing run)
+(§33 is the number s077 gave to "a cut tried by living it"; it is not drafted.)
+Rocky, s078: "So basically it is a smart router?" and, to how it is used, by helpers and
+taught matron-style: "Logic, image, and languange." The three drafts are in
+`docs/design/router_drafts/` (`logic_s078.md`, `language_s078.md` by helpers; `image_s078.md`
+rewritten by Chloe in s079 to his patch-scanner idea). This section is what would be signed;
+the drafts hold the detail. **Toy leaves only. No organism and no copy is touched; Xofie
+stays held** (rules 24, 26, 27: a new sense or layout means a new organism, his decision).
+
+### 34.1 The frame, and what he has settled
+- She does not reason, see or speak. Expert networks do. Her classes pick who is asked
+  next and when to stop; what the expert returns is laid in her row and read by her again.
+  In images (his correction, s078) she is a sense instead: she scans patches, gives each a
+  class of her own, and a small conv net decides on the grid of classes.
+- Settled by him: the top-two reading for one moment may be built, as a readout (b);
+  `unknown` is a taught class only, no floor (c, rule 20); the patch scanner is a
+  phasecyte leaf, its classes hers, its output the class plus the top-two reading (e).
+- His answer to (a): "It should be her who decides then evaluate if it is the correct the
+  decision. It might pick other laternative if what it pick was considered failed."
+
+### 34.2 Two things every trial needs, built and checked first on a toy leaf
+1. **The top-two reading** for one moment: top class, second class, the top's margin, the
+   gap between the two in its own noise band (the resolver's test, `resolve.py`, for one
+   moment), and the state EMPTY / FRUSTRATED / RESOLVED at the resolver's K = 3. It reads
+   `templates()` and `pockets_of`; it deposits nothing and changes no growth, vote or
+   status. A new file `trioron/pcll/reading.py`, a row in spec §9.15 before the code, a test.
+2. **The reference column:** one column held above every value (proposed 2.0 for values in
+   0..1, with a jitter of .001 so genesis counts it continuous), so a value falls in the
+   same pocket every moment and the largest value is no longer lost at pocket 1,000 or
+   wrapped beside pocket 0. A workaround in the feed, no change to her core.
+- **The check (synthetic rows, minutes, four seeds):** (i) moments of well-separated
+  classes read RESOLVED on their class; (ii) moments made halfway between two classes read
+  FRUSTRATED with those two as top and second; (iii) rows of noise read EMPTY; each beside
+  a nearest-mean control with the ratio of its two smallest distances on the same numbers;
+  (iv) two classes that differ only in their largest column: told apart with the reference
+  column, at chance without it. A row of the check that fails is brought to him as it is.
+
+### 34.3 The three trials, in order, each only after the one before is read
+| | her row | she chooses | the open part (new, mid-stream, nothing retrained) | plain controls |
+|---|---|---|---|---|
+| logic | 32 columns, each one statement (value held, operation waiting, ended, last act) | FETCH, one of four table experts, ANSWER | an operation never taught: she must come to say `unknown`, taught | nearest mean, k-means, least squares, random and oracle routers |
+| image | 49 pixels of a 7x7 patch + reference | nothing: she names the patch (class + top-two); a 7 K conv net decides | two garment classes enter her stream late: new patch classes, old tokens held | k-means codebook (kept, and refitted), random codebook, the same net on pixels |
+| language | about 30 columns that each mean one thing (Qwen's yes-probability on fixed questions, written-form flags) against today's 64 dense numbers | `fact`, `ask-qwen`, `look-up`, `unknown` | a second trial, only if the feeds separate | class mean, nearest wording, k-means, Qwen alone |
+- Said beforehand for all three: on the closed part she should only TIE the controls. A
+  pass there shows the loop, not her. Her worth is read on the open part.
+- She holds nothing over time: what was already tried, and the hop count, are carried by
+  the harness as columns. The loop is the harness's; the choices in it are hers.
+- The matron says yes as well as no; a label is the name of the act or destination,
+  deposited with the row after her word. She is never told which expert was right.
+
+### 34.4 "She decides, judges, and picks again" (a): Chloe's reading, for him to correct
+- She picks (top class). The result is laid in her row. If that moment reads RESOLVED on a
+  class named ANSWER / `give-it`, she stops. If it reads FRUSTRATED, or the matron says
+  no, the pick failed and her SECOND class of the first reading is tried; an act already
+  refused at this step is not repeated (the harness holds that).
+- **OPEN, his:** who says "failed". Chloe's proposal: both are recorded; while she is
+  taught only the matron's word moves a label (rule 18); her own FRUSTRATED reading only
+  chooses what is tried next. In images there is no matron at the patch: a second look
+  one pixel aside on a FRUSTRATED patch is the same idea, kept for a second stage.
+
+### 34.5 Where it does not fit her (from the s078 probe and the drafts)
+- A class is one centre and one width per column. A choice that hangs on how two columns
+  go together is read at chance; the rows above were made so that it does not.
+- The s052 record: tokens read 7–10 pp under the numbers they were cut from. Expect the
+  ordinary conv net on pixels above her in the image trial.
+- The logic task is a lookup on six columns; fetching, comparing and parsing sit in the
+  harness. The language panel is written by hand and can leak the answer into the columns.
+- The image decider and the experts are not grown by her (rule 12), and the decider is a
+  conv net (against the s051 no-convolution principle, on his s078 words).
+
+### 34.6 For Rocky (nothing is built until he signs; rule 4)
+1. 34.2 as the first step: yes? The reference value 2.0 with jitter, or a fixed-frame
+   option in the core instead (rule 25)?
+2. Who says "failed" (34.4).
+3. The order logic, image, language; and each draft's own decisions and gates
+   (logic 7, image 8, language 7), asked when its turn comes, fixed before it runs.
+4. Is section 1 of the s078 handoff (the response rule of §32 is a graft; the native form
+   is a class divided by its own tagged members) right, and does the read-only check on the
+   four day-70 bodies go before, after or beside this?

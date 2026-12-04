@@ -1,163 +1,186 @@
-> DRAFT by a helper, s078 (2026-12-04), for Chloe to combine. NOT signed by Rocky, nothing built, nothing run.
-> Combined reading and the decisions: docs/handoff/HANDOFF.md (s078) section 4.
+> DRAFT by Chloe, s079 (2026-12-04), rewritten to Rocky's patch-scanner idea (s078, end of session).
+> It replaces the helper's s078 draft (a conv net first, she routes after; kept in git at `88d43d5`).
+> NOT signed by Rocky, nothing built, nothing run. Toy leaves only; no organism is touched.
 
-# DRAFT (design only, nothing built or run): images — a conv net looks, she routes, a specialist answers, she reads again
+# DRAFT (design only): images — she scans patches and names each, a small conv net decides
 
-Marking: **[code file:line]** = read in the code this session; **[guess]** = not read or not run.
-Paths relative to `/home/marcrockhat/trioron-project`.
+Marking: **[code file:line]** = read in the code; **[record]** = an earlier result on file;
+**[reasoned]** = follows from code read, not run; **[guess]** = neither.
+
+## 0. Rocky's idea, in his words, and what is settled
+"in conv layer, you have a moving frames as an input ... We just turn the moving frames into a
+classified discreet signals instead and put that into a smaller convolution layer. For example
+instead of giving a reading of 9x9 area, it gave 'curve' as an input or 'star' ... We will have
+massive trained nerve at the beginning but smaller conv layer for decision."
+Settled by him (s078): the scanner is a **phasecyte leaf**; the classes are **her own** (found by
+her, not named); her output per patch is **the class plus the top-two reading**; the top-two
+reading may be built, as a readout. Here she is a sense (a tokenizer), not a router.
 
 ## 1. What exists and can be reused
+- `PhasecyteLeaf(sense, genesis_pool, seed, group, window, class_cap, manifold, composer)`:
+  germline, genesis and the mixed-stream controller in one call; `observe(x, labels)` is one
+  sitting [code trioron/pcll/nest.py:40-68]. Labels may be all `None`.
+- Read without learning: `pockets_of(x)` deposits nothing; `classify(x)` gives the best class
+  and its margin; `templates()` gives every class's signature [code mixed.py:1632-1666].
+- Only the best class is kept per moment [code mixed.py:545-575]. The second class and the gap
+  are not there: this is the top-two reading to build (section 2.3).
+- Division finds classes with no label: least-coherent column, two means on the circle, both
+  children at least 25 members and above the noise-slicing floor [code division.py:33-37].
+  Hard ceiling of 128 live classes by default, a parameter of the leaf [code division.py CLASS_CAP].
+- Lineage of a division is kept (parent to children) [code mixed.py:255-258; spec 10.7].
+- Fashion-MNIST and MNIST are on disk (`outputs/data/FashionMNIST/raw`, `MNIST/raw`).
 
-**Her side**
-- `PhasecyteLeaf(sense, genesis_pool, seed, group, window=1000, class_cap=43, manifold, composer, input_shape=None)`:
-  builds germline + genesis + `MixedStreamController` in one call; `observe(x_sensed, labels)` = deposit + boundary
-  [code trioron/pcll/nest.py:40-68]. `sense` is any callable, so a frozen conv net + scaling can be the sense. [guess: not run]
-- Labels at deposit time, sparse, per row [code mixed.py:262-297]; labelled rows move to the class whose trusted
-  majority matches [code mixed.py:681-729]; majority needs 3 tags and .6 share [code labels.py:224-227, mixed.py:659-679].
-  `names()` parses labels as `"c<int>"` [code nest.py:79].
-- Read without learning: `classify(x, k_reject)` -> (class, margin), -1 = "nothing I know"; `pockets_of` deposits nothing
-  [code mixed.py:1636-1666]. So she can answer first and be taught after.
-- The three states exist only PER PERIOD: `Resolver.resolve` on a lock-in view [code resolve.py:81-105]; the mixed
-  controller's status is EMPTY / FRUSTRATED-if-a-division-is-proposed / RESOLVED per window [code mixed.py:336, 431-432].
-  Per moment only the best class and its margin are kept [code mixed.py:565-574]. A per-moment second-best is NOT built.
-  `Resolver.resolve` accepts "anything with .re/.im/.n" [code resolve.py:82], and `_evidence` is static and already
-  called from outside [code nest.py:104-112], so a per-image reading can be made outside the core. [guess: not run]
-- Router over leaves + dream into gradient leaves: `PhasecyteNest`, `dream_distill` [code nest.py:116-226];
-  bench `experiments/progenitor/hybrid_nest.py:53-126`. Its router is a fitted QDA, not her.
-- Earlier image work: `experiments/progenitor/cifar_eye_nest.py:1-63` (retina eye, CIFAR-100, 20 tasks);
-  spec 10.11: phasecyte-first on CIFAR-100 "caps at ~0.05 full (template impurity)" [paper/v3/spec.md:4167-4168].
-  Gradient conv in trioron cells: `conv_depth_shifted_mnist.py:1-60`; fixed Gabor conv: `mnist_conv_fixed.py:1-20`.
-  Frozen MobileNetV3-Small sense: `trioron/legacy/senses/cortex.py:1-40` (576 -> 64 random projection: a dense code,
-  the form she reads worst). CIFAR taxonomy: `archive/experiments/cifar/bench_taxonomy_l1.py:1-20` (classical senses).
-
-**On disk (listed only, nothing loaded)**
-- `outputs/data/MNIST/raw`, `FashionMNIST/raw` (full idx files); `EMNIST` 2.2 GB; `cifar-100-python/{train,test,meta}`;
-  `KMNIST/raw` is empty (8 KB). `cifar-10-python.tar.gz` is 15 MB (the real archive is ~163 MB): treat as broken. [guess]
-- `outputs/data/cifar/feat_*.pt` (pre-computed CIFAR features, named in `experiments/progenitor/cifar_continual.py`; not opened).
-- `~/.cache/torch/hub/checkpoints/mobilenet_v3_small-047dcff4.pth` (the only pretrained net found).
-- `outputs/blindman_v3_donors/v3_seed42_macro*.pt` (CIFAR macro experts; not opened). torch 2.11 / torchvision 0.26, 6 threads, ~5.9 GB free.
+**Earlier records that bear on this (to be read before believing a result):**
+- s052, a k-means codebook of windows on CIFAR-100, 25 classes [record
+  docs/design/canonical_frame_primitives.md 2c]: every read of tokens was UNDER the read of the
+  numbers they were made from; "quantisation itself costs 7-10 pp", whatever the codebook size.
+  The same sign is to be expected here. The top-two reading is the part of his design that
+  gives some of that back; whether it does is gate G2.
+- s051 [record spec 10.11]: a phasecyte reading whole images caps at .05 on CIFAR-100
+  (template impurity), and "templates need a still eye" (a jitter of 1 pixel abolished class
+  discovery). Here a class is of a 7x7 patch, not of an image, and the eye is moved by a fixed
+  step; a shape that falls between two steps is still another class.
+- The locally-connected and conv-by-emergence nulls do not apply: one scanner is used at
+  every place (his answer to Chloe's objection, s078).
 
 ## 2. The design
 
-**The first net G (the eye).** A small plain conv net (torch, not trioron cells): conv 3x3 x8, pool, conv 3x3 x16, pool,
-linear to C classes; about 5-9K parameters, deliberately weak so it has real confusions. Trained with gradient on a
-pre-training split she never sees, then frozen. One temperature T is fitted on a small calibration split and frozen.
+### 2.1 The scan
+- Image 28x28, values 0..1. Patch 7x7, step 3: places 0, 3, ..., 21 on each axis, so 8x8 = 64
+  overlapping patches per image, read row by row ("sequentially moving to scan").
+- One moment of hers = one patch = 49 pixel columns + 1 reference column = 50 columns.
 
-**What she reads: C class scores + one "who spoke" column + one pilot column.**
-- Scores `s_j = softmax(z/T)_j` in 0..1. Each column means one thing alone (her good form, handoff section 2).
-- Problem 1, found in the code: the quantizer stretches each moment's own min..max over the 1000 pockets
-  [code trioron/core/receptor.py:32-39]. With bare scores the winning class is always pocket 1000 and deposits
-  nothing in the lock-in, and scores near 0 are pocket 0 and deposit nothing [code lockin.py:68-72, spec 10.3].
-- Problem 2: the circle wraps. In her canonical frame [code mixed.py:313-329] a score of .97 (pocket 970) and a score
-  of .01 (pocket 10) are 14 degrees apart: a confident winner looks like a loser. [arithmetic, not run]
-- Proposed fix without touching the core: a **pilot column** held near 2.0 in every moment. It takes pocket 1000
-  (the "gain reference" of spec 10.3), the scores then fall in pockets 0..500, so "no" and "yes" are opposite
-  phasors (the best separation the circle has). The pilot must carry more than 8 distinct values (tiny jitter) or
-  genesis starves it or makes it a labelled line, and labelled lines do not set the frame
-  [code progenitor.py:236-250, core/scheduler.py:283-289]; it must be present from the first window because the frame
-  freezes at her genesis [code mixed.py:294-296, 367-368]. This is a workaround; a fixed-frame option in the core is
-  the clean form and is Rocky's decision. Half the pockets are spent on purpose.
-- "Who spoke": 0 = G, 1..K = specialist k. At most 8 values, so genesis makes it a labelled line
-  [code progenitor.py:245-250, receptor.py:19-26]. She has nothing for time (handoff section 2), so the harness must
-  carry the hop in a column; she does not remember that an image was already sent.
+### 2.2 The frame (decision d, value NOT yet confirmed)
+- Her quantizer stretches each moment's own smallest..largest over the 1,000 pockets
+  [code trioron/core/receptor.py:32-39]. Without a reference: a faint patch is stretched to
+  full contrast, the brightest pixel is always pocket 1,000, and pocket 1,000 sits beside
+  pocket 0 on the circle (full ink reads as no ink).
+- Reference column = 2.0 in every moment (twice the largest pixel). Then pixel p falls in
+  pocket 500 x p in every moment: no ink at angle 0, full ink at the opposite side of the
+  circle, the same for every patch [reasoned].
+- Two facts from the code decide how it is fed:
+  - a column with one value is starved at genesis and one with 8 or fewer values becomes a
+    discrete line; neither sets the frame [code progenitor.py:236-250, core/scheduler.py:264-289].
+    So the reference needs a tiny jitter (2.0 +- .001) to count as continuous. This is a
+    workaround; the clean form is a fixed-frame option in the core (rule 25, his word).
+  - membership reads the canonical pockets clamped to 1..999 [code mixed.py:328, 365], so "no
+    ink" is a phasor at angle 0 and counts in her choice of class, though it deposits nothing
+    in the period's lock-in [code lockin.py:63-66]. A wholly blank patch is then a class of
+    hers like any other, not EMPTY [reasoned, not run].
+- Cost of the reference, said plainly: she loses contrast-invariance (a faint edge and a
+  strong edge become different classes), and half the circle is spent.
 
-**Specialists.** Each specialist S_k is a small conv net (10-15K parameters) for one confusion group (a few classes
-plus one output "not mine"), trained with gradient on the pre-training split, frozen. Trial 1: groups fixed beforehand
-from G's confusions on the calibration split. Later stage: a group is whatever one of HER mixed classes holds.
+### 2.3 Her output per patch: class plus top-two reading (a readout; decision b = yes)
+For one moment with phasors Z and class signatures T [C, 50]:
+- evidence E_k = sum over columns of Re(Z x conj T_k); margin m_k = E_k / sqrt(sum |T_k|^2 / 2);
+- top = her class as `classify` gives it (the same ranking rule she uses for membership at
+  that time, raw E while growing, E/sigma once settled [code mixed.py:565-570]); second = next;
+- gap = sum Re(Z x conj(T_top - T_2nd)) / sqrt(sum |T_top - T_2nd|^2 / 2): the resolver's own
+  test for one moment [code resolve.py:95-104];
+- state: EMPTY if m_top < 3; FRUSTRATED if gap <= 3; else RESOLVED (the resolver's K = 3).
+- Returned: (top, second, m_top, gap, state). No deposit, no growth, no status is changed.
+- With 50 columns one moment's margin can reach sqrt(100) = 10, so K = 3 can be cleared in a
+  single look (in the helper's draft, on 12 score columns, it could not) [arithmetic].
+- Where it lives: a new file `trioron/pcll/reading.py` (one concept; `mixed.py` is already
+  1,666 lines), with a row in the spec's partition (section 9) BEFORE the code, and a test.
 
-**How her classes map to specialists (through labels, not by hand).** Her classes are signatures over the score row.
-Each class is named by the tags of its current members [code nest.py:82-97]:
-- trusted majority name (>= .6) -> the class means "accept, answer that name";
-- no trusted majority, tags shared by names a, b -> the class means "send to the specialist owning a and b".
-So a class of hers is a recurring pattern of G's doubt ("shirt .5, coat .3"), and its tag mix says who must look.
+### 2.4 The decider (a small conv net behind her)
+- Input: the 8x8 grid of her readings. Two arms of the same net:
+  - **class only:** each cell is the embedding of `top` (a table of C x 8 numbers);
+  - **class + top-two:** each cell is w x emb(top) + (1 - w) x emb(second), with
+    w = .5 + gap/6 held in .5..1 (equal blend at no gap, pure top at gap >= 3), plus one
+    channel m_top / 10. No free number beyond her own K.
+- Net: conv 3x3 x 16, pool, conv 3x3 x 32, global pool, linear to 10. About 7 K numbers with
+  the table. Trained by gradient on labelled images, in ordinary batches: it is a plain net
+  and an expert outside her, not an organism (rule 10 is about her).
+- "Massive nerve first, small decider after": her side is 50 columns x up to 256 classes of
+  signatures and their buffers; the decider is 7 K numbers.
 
-**What comes back.** The specialist's scores are folded into the SAME row form: the mass G gave to the group is
-re-divided inside the group by the specialist; its "not mine" share goes back to G's other classes; "who spoke" = k.
-She reads that row as a new moment and routes it again by the same rule.
+### 2.5 Her life in the trial
+- She lives a stream of patches with NO labels: images in a fixed order per seed, each
+  scanned row by row; a sitting every 1,000 patches (about 16 images). Never batch-trained.
+- While the decider is trained she is read with `pockets_of` (no deposit). She is not frozen;
+  she is simply not living then. In part B she lives again.
+- No matron speaks to her in this trial. Said plainly: this is not matron-style teaching of
+  her; labels reach only the decider. How a correction on an image could reach her patch
+  classes is not designed (section 5).
 
-**Using the three states, per image.** One image = one short period of V looks (V = 8 small shifts of the image
-through the frozen net), deposited and read with the resolver's own two tests [code resolve.py:81-105]:
-- RESOLVED on a named class -> accept. RESOLVED on a mixed class -> send to its specialist.
-- FRUSTRATED (top two classes inside the gap band) -> send to the specialist owning both names; if none owns both,
-  to the two owners, and both returns are read.
-- EMPTY -> "I do not know"; nothing is sent.
-Why V looks and not one: with one moment and two classes differing on d opposite columns the gap margin is sqrt(2d)
-[from resolve.py:99-104, arithmetic], so on score rows (d about 2) a single look can never clear the gap of 3 and
-every image would read FRUSTRATED. Evidence that adds over repeated looks is her own law. Risk: s051 found "templates
-need a still eye" on pixels [spec.md:4167]; whether shifted looks blur score-row signatures is not known.
-**Stop:** accept on RESOLVED-named; at most 2 hops; after the cap answer the leading name and count it "unsure".
+## 3. The smallest first trial
 
-## 3. Teaching as a stream (matron style)
+**Data, per seed (0-3):** Fashion-MNIST. 3,000 training images are her stream (192,000 patches,
+192 sittings); 20,000 other training images train the decider; the 10,000 test images are
+read once at the end.
 
-- One moment = one image -> frozen G (or a returned specialist row) -> one row of C + 2 columns. Images arrive one
-  at a time in a fixed order per seed; a boundary (her sleep) every 500 moments. She is never batch-trained; the conv
-  nets are organs outside her, trained before her birth, frozen.
-- Order of a moment: she answers first with the read-only path (`classify` / the per-image resolver, no deposit);
-  then the matron replies; then the rows of that image (G's row and any returned rows) are deposited with or without
-  the label. This order is supported by the code [mixed.py:1651-1655 then 262-297].
-- The matron's reply becomes the label `"c<true class>"` on those rows. **Correction alone is not enough:** if only
-  her errors are labelled, a class's tags are made of its mistakes only and its name flips to the wrong one
-  [follows from mixed.py:659-679; guess, not run]. So the matron also says "yes" (label = her right answer).
-  Stage a: every moment answered; stage b: thinned (the s034 record: 5% labels stayed at baseline,
-  mixed.py:603-610, so thinning is a measured risk).
-- Unsupervised: her divisions, her class count, which patterns of doubt become classes, the settling of each division
-  on later deposits. Labels never create a class [code mixed.py:683-687].
-- "I do not know" (rule 20: a learned reply, not a threshold): foreign images (MNIST digits shown to a Fashion
-  organism) are answered by the matron with the label `"c<unknown>"`; EMPTY by the floor is read beside it, separately.
-- Toy leaves only. No living organism is touched.
+**Her:** one `PhasecyteLeaf`, 50 columns, `class_cap` 256 (headroom for part B; her live count
+is reported, and whether she stopped by herself or at the cap), composer off, manifold on.
 
-## 4. Smallest first trial
+**Part A, closed set (10 classes).** Arms, all with the same decider, budget and images:
+1. hers, class only;
+2. hers, class + top-two;
+3. k-means codebook on the same 49 pixel values, k = her live class count, fitted on her
+   3,000 images; bare index;
+4. the same k-means with its two nearest centres blended by their distances (the control is
+   given the same help as arm 2);
+5. a codebook of k random patches (does finding the classes matter at all);
+6. no codebook: the same net on pixels through a learned 7x7 step-3 first layer (the ordinary
+   small conv net);
+7. her tokens as a bag (counts per class, a linear layer): does the grid matter.
 
-- **Data:** Fashion-MNIST (on disk). 60K train split per seed: 20K pre-training (conv nets only), 2K calibration,
-  30K her stream, 8K spare; 10K test read frozen. Foreign set: 2K MNIST digits.
-- **Nets:** G about 6K parameters [guess: ~.85 alone]; 2 specialists of about 14K (tops: T-shirt, pullover, dress,
-  coat, shirt; footwear: sandal, sneaker, boot), each with "not mine". Total about 34K.
-- **Her:** one `PhasecyteLeaf`, 12 columns (10 scores, who spoke, pilot), composer off in arm 1 and on in arm 2
-  (pair cells are the only thing she has for columns that go together), class_cap 128, window 500, V = 8.
-- **Controls on the same numbers** (same frozen nets, same rows, same labels, same loop where a router is needed):
-  1. G alone (argmax of its scores).
-  2. One conv net of the same total parameters (about 34K), trained on the same 20K.
-  3. k-means router on the same score rows, k = her live class count, clusters named by the same labels.
-  4. Random router sending the same share of images to specialists.
-  5. The ordinary cascade: send when top1 - top2 of the scores is under a cut chosen on the calibration split.
-     This is the honest rival; I expect it to be hard to beat on a closed set of classes. [guess]
-  6. Oracle router (ceiling: send exactly when G is wrong and a specialist owns the truth).
-- **Read (frozen test, per seed and mean of seeds 0-3):** final accuracy of each arm; share sent; of those sent, share
-  that needed it and share that were mended; "I do not know" on Fashion against on MNIST digits; her class count and
-  wall-clock; accuracy on the first 5K of the stream re-read at the end (rule 22, early memories).
-- **Part B, same nets, the only place she may earn her keep:** G and the specialists are trained WITHOUT two classes
-  (bag, trouser). They enter the stream at moment 15K. Read: do their rows go EMPTY or divide off; after the matron
-  names them and a third specialist is attached to that class, are they answered, with nothing lost on the old eight.
-  Controls 3 and 5 on the same rows (5 cannot name an unseen class; 3, refitted online, can).
-- **Cost [guess]:** conv training 4 nets x 4 seeds, a few minutes in all; her stream 30K rows x 12 columns, 60 sleeps,
-  minutes per seed; under 1 hour and under 1.5 GB for everything. Run one seed first and time it.
+Said beforehand: arm 6 will be highest [guess: .88-.90]; arms 1-4 under it, by the s052
+record. On a closed set she should only TIE arm 3. A pass in part A shows the pipe works,
+not that she is worth having.
 
-## 5. Not known, risks, and Rocky's decisions
+**Read, per seed and mean:** test accuracy per arm; her class count; share of patches
+RESOLVED / FRUSTRATED / EMPTY; share of patches whose token changes when the image is moved 1
+pixel (hers against k-means: the shift caution, measured); wall-clock of her life.
 
-**Where the design does not fit her (plainly)**
-- On class scores the routing rule is nearly trivial: argmax and the top-two gap already hold it. She adds at most
-  named patterns of doubt, "I do not know", and growth without forgetting. On a closed class set she may only tie control 5.
-- Scores sit at the two ends (0 and 1), exactly where bare receptors deposit nothing and the circle wraps; the pilot is a patch.
-- A single look carries too little evidence for a parameter-free FRUSTRATED; V looks are needed, or a tuned threshold
-  (which is a parameter, against her law).
-- She cannot hold "this image was already sent"; the harness carries it. The loop is the harness's, the decisions hers.
-- Softmax columns sum to 1, so they are not independent; not measured whether that harms her.
-- The specialists are not grown by her (matron rule 12: "she grows her own organs") and conv is against the s051
-  no-convolution principle (docs/design/retina_phasecyte.md:42-56) and the pure-trioron scope note.
+**Part B, the open part (where she may earn her keep).** The same trial with two classes
+(bag, trouser) taken out of her stream and the decider's images. Then 1,000 images holding
+all ten classes go through her and she lives them (192 -> 256 sittings). Read:
+- classes born after the new garments arrive; the new garments' patches by state before and
+  after (do they read FRUSTRATED or EMPTY before she has grown for them);
+- **old tokens held:** share of old-class test patches whose token is the same, or a child
+  of the same, after her growth;
+- the decider with a child's embedding copied from its parent and ONLY the new rows and the
+  last layer trained on 500 labelled images of all ten: accuracy on the old eight and the new two.
+- Controls on the same numbers: k-means kept as it was (cannot grow); k-means refitted on
+  everything (every token changes; decider trained again in full: the ceiling for a codebook).
 
-**Not known**
-- Whether the pilot column behaves as reasoned (frame, starve rule, lock-in mask): read from code, not run.
-- Whether shifted looks keep signatures tight; whether 12 columns give division enough to work with (ceiling
-  margin sqrt(2W) = 4.9 against a floor of .6 of it, mixed.py:576-601).
-- Whether "yes" labels on every moment make her a plain nearest-class-mean (then control 3 equals her).
-- Whether the per-image resolver can be driven from outside without a core change.
+**Cost [guess]:** her life 192,000 moments x 50 columns: s049 lived 90,000 moments in about
+2 minutes, so minutes per seed; reading 30,000 images x 64 patches in chunks, minutes; seven
+small nets, minutes. Under 1 hour and under 2 GB for four seeds. One seed is run and timed first.
 
-**Rocky's decisions**
-1. Is a frozen gradient conv net allowed as her eye and as specialists (s051 principle, pure-trioron scope)?
-2. Pilot column (no core change) or a fixed-frame receptor option in the core (spec change first)?
-3. One image = V looks (a short period), or a single look with a set threshold?
-4. The matron says "yes" as well as correcting? At what rate, and does thinning belong to the first trial?
-5. "I do not know": learned from the matron's label, the floor, or both read side by side?
-6. Fashion-MNIST for trial 1, or straight to CIFAR-100 superclasses (heavier; the 0.05 record is there)?
-7. Is Part B (new classes mid-stream, a specialist attached to one of her classes) in the first trial or a second stage?
-8. The gates: which reading must beat which control, fixed before anything runs.
+## 4. Gates proposed (the bars are Rocky's; fixed before anything runs)
+- G1 (the pipe): arm 1 is not under arm 3 by more than .02, on all four seeds.
+- G2 (his top-two reading pays): arm 2 above arm 1 on all four seeds.
+- G3 (growth): in part B, old tokens held above the refitted k-means, and the new two
+  classes above the k-means kept as it was, on all four seeds.
+- Reported beside, not gated: arm 6 (expected above everything), arm 5, arm 7, the shift share.
+
+## 5. Where it does not fit her, and what is not known
+- A class of hers is one centre and one width per pixel, the pixels independent (handoff
+  s078 section 2). For patches that is what k-means holds too; nothing she does here is
+  beyond a codebook except growing it mid-stream without refitting.
+- A bare class throws away how the patch fitted; the s052 record prices that at 7-10 pp. The
+  top-two reading gives back two classes and one number, not the patch.
+- Step 3 leaves a shape up to 1 pixel off its nearest patch; a class per offset is likely.
+  Not measured until the shift share is read.
+- Not known: whether the jittered reference behaves as reasoned; how many patch classes she
+  grows and whether division stops by itself on real patches or runs to the cap; whether a stream in scan order (64 patches of one garment in a row) harms
+  division against a shuffled one; whether the blank class swallows faint patches.
+- Not designed: any path from the matron's word on an image back to her patch classes.
+  His answer (a), "she picks, judges, and picks again", has a native form here that is NOT in
+  this trial: a patch that reads FRUSTRATED is looked at again one pixel aside, and the look
+  that resolves is kept. Her own reading says "failed"; the cost is up to 9 looks per patch.
+
+## 6. Rocky's decisions
+1. The reference column: 2.0 with a tiny jitter (no core change), or a fixed-frame option in
+   the core first (rule 25)?
+2. Patch 7x7, step 3 (64 per image). Or without overlap (16 per image)?
+3. The decider is a plain conv net trained by gradient in batches. The s051 no-convolution
+   principle (`docs/design/retina_phasecyte.md` 1.1) is set aside for it, on his s078 words. Yes?
+4. Codebook ceiling 256, her stream 3,000 images.
+5. Part B in the first trial (Chloe's proposal: yes, it is the only part that tests her), or after.
+6. The gates of section 4.
+7. The second look on a FRUSTRATED patch: a second stage, or never.
+8. The top-two reading as its own file `trioron/pcll/reading.py`.
