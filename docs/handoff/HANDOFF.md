@@ -247,7 +247,9 @@ logic (cheapest; no conv, no Qwen), then image part B, then language.
     patch is stretched to full contrast by her frame (reference column); the plain
     control is a k-means codebook of the same size and on a closed set she should only
     tie it. Rocky then: "it will be phasecytes leaves" (the scanner is a phasecyte
-    leaf, not a gradient trioron). Proposed first trial: Fashion-MNIST, 7×7 patches. NOT SIGNED; the image
+    leaf, not a gradient trioron). **Then settled by Rocky: the classes are her own
+    (found by her, not named), and her output per patch is the class plus the top-two
+    reading.** Proposed first trial: Fashion-MNIST, 7×7 patches. NOT SIGNED; the image
     draft in `docs/design/router_drafts/image_s078.md` does not yet say this.
 - **Then: is section 1 right?** If yes, Chloe proposes one read-only check before any
   draft: on the four day-70 bodies (`call_s{0..3}_court`, only read), tag her 70 kicker
@@ -275,9 +277,15 @@ logic (cheapest; no conv, no Qwen), then image part B, then language.
    earn a place; from s074: the blurred ear's first division failing in a third of raisings.
 
 ## NEXT (s079)
-1. Rocky's answers to section 4 (a–f), then to section 1. Nothing is built before them. A
-   new session: this one was heavy. On his yes, draft the router design into the plan (a
-   new section; the plan's last is §32.11) for his signature before any build (rule 4).
+1. Rocky answered a–f (see "Rocky's answers" under Decisions). Settled: b yes (top-two
+   reading, a readout); c (`unknown` taught only); e (a phasecyte leaf scans patches, her
+   own classes, output = class plus top-two, a small conv net decides). Still open: who
+   says "failed" in (a); the value of the reference column (d); section 1. In a new
+   session (this one was heavy): rewrite `docs/design/router_drafts/image_s078.md` to
+   his patch-scanner idea, then draft the whole design into the plan (a new section; the
+   plan's last is §32.11) for his signature before any build (rule 4). Order once
+   signed: top-two reading and reference column on a toy leaf, then logic, image,
+   language.
 2. If he says yes to the check: the mark's procedure with any given class function is the
    `minds` loop of `fetal_choose.py` (rows of `needs`); her pockets are
    `m.pockets_of(body.seen("soma", body.part("soma", X)))`; tags from `felt_of` and the
