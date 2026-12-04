@@ -246,7 +246,8 @@ logic (cheapest; no conv, no Qwen), then image part B, then language.
     unless someone labels patches; a shape shifted two pixels is another class; a flat
     patch is stretched to full contrast by her frame (reference column); the plain
     control is a k-means codebook of the same size and on a closed set she should only
-    tie it. Proposed first trial: Fashion-MNIST, 7×7 patches. NOT SIGNED; the image
+    tie it. Rocky then: "it will be phasecytes leaves" (the scanner is a phasecyte
+    leaf, not a gradient trioron). Proposed first trial: Fashion-MNIST, 7×7 patches. NOT SIGNED; the image
     draft in `docs/design/router_drafts/image_s078.md` does not yet say this.
 - **Then: is section 1 right?** If yes, Chloe proposes one read-only check before any
   draft: on the four day-70 bodies (`call_s{0..3}_court`, only read), tag her 70 kicker
