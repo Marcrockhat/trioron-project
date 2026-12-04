@@ -84,13 +84,41 @@ changed).
   against its √N band. One test per class and act, no cut search, no shuffled bar.
 - If resolved, the class divides into the two tag signatures. Membership then holds the
   division by construction, since the signatures are what it was made from; columns that
-  do not differ between them do not vote; a quantity across two columns needs no cell.
+  do not differ between them do not vote. CORRECTED the same session (section 2): two
+  signatures hold a two-column quantity only in part (.92); a cell on the pair is still
+  needed for the rest.
 - The division is a bet: settled on later moments (does she feel better choosing by it),
   taken back if not. That is the "cut tried by living it" of the s077 handoff, already
   her law.
 - Not known: whether a pair of signatures holds the reader's distinction on her data
   (memory less what she holds, about 2.5 to 1); whether tags at 8 moments carry enough;
   how the circle's wrap (pockets 1 and 999 are neighbours) treats a low / high split.
+
+## 2. Checked by running, after Rocky asked (s078; scratch scripts, not kept; synthetic data, no body read)
+Rocky: "Have you check the code base and make sure it is right? Because what I worried
+about is with 1000 quanta and 8 columns feeded to him for example, the amount of signatur
+for an event is very limiting compared to what can be available in the real world."
+Section 1 was written from reading only. Then run: the phasecyte's test files
+(`test_pcll`, `test_division`, `test_composer`, `test_pcll_manifold`, `test_response`):
+62 pass. And a probe with the learner's own math (`receptor.quantize`, the matched filter
+of `_margins`, `try_divide`):
+- **The NUMBER of signatures is not the limit.** 8 columns, noise 40 pockets: 1,024
+  classes told apart .999, 4,096 classes .995, the same as the nearest mean on the raw
+  values (.999, .996). One moment's margin with 8 columns has a ceiling of 4.0 (81
+  columns: 12.7); with clean classes no member fell under the gate's floor.
+- **The FORM is the limit.** A signature is one centre and one width per column, the
+  columns independent. Two classes that differ only in how two columns go together
+  (x1 = x0 against x1 = 1000 − x0): .48, chance. Two classes of two modes each (both low
+  or both high, against one low and one high): .47, chance; division does find the two
+  modes in each. The reader's kind of quantity (memory less 100 a thing held, balanced):
+  two signatures .91–.92, the best cut on memory alone .83, a rule on the pair 1.00.
+- **One frame for all columns.** With one column 50–100 times the others, the other
+  seven fall in pockets 0–20 of 1,000. Read in the code, not measured on a body: her
+  feelings ride channels 141 / 142 at up to 3.0 while her other body-sense columns lie
+  in −1..1 (`fetal.py`), so a strong feeling halves the pockets every other continuous
+  column gets in that moment, and her canonical frame gives them about half the circle.
+- Nothing at all for time: a signature is of one moment. An event that is a sequence has
+  no signature (the sense of change sees one step).
 
 ## Decisions waiting on Rocky
 - **First: is section 1 right?** If yes, Chloe proposes one read-only check before any
