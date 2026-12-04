@@ -227,6 +227,27 @@ logic (cheapest; no conv, no Qwen), then image part B, then language.
     7,000 places is a conv layer (s040: needs a shared lineage). OPEN: shared or
     separate; trioron (gradient) or phasecyte leaves; what she reads to choose where.
   - (f) "see b": the order waits on (b).
+  - **Later the same session: (b) YES** (the top-two reading per moment may be built, as
+    a readout). **(e) corrected by Rocky: Chloe had misread him.** His words: "in conv
+    layer, you have a moving frames as an input ... We just turn the moving frames into
+    a classified discreet signals instead and put that into a smaller convolution layer.
+    For example instead of giving a reading of 9x9 area, it gave 'curve' as an input or
+    'star' ... We will have massive trained nerve at the beginning but smaller conv
+    layer for decision ... a pre-trained triorons that able to distinguish obects can be
+    used as an input (even sequentially moving to scan)." Reading (Chloe's): one
+    pre-trained classifier scans the image patch by patch and gives each patch a class;
+    the grid of classes is the input of a small conv net that decides. Here she is a
+    sense (a tokenizer), not a router; one scanner shared over all places answers
+    Chloe's objection about 7,000 separate networks. Chloe's view, told to him: sound
+    and a known shape (a codebook of patches); it fits what the s078 probe showed she
+    does well (thousands of classes in few columns, found without labels, grown
+    mid-stream). Cautions told: a bare class name throws away how well the patch fitted
+    (pass the top-two reading too); her classes will be her own, not "curve"/"star",
+    unless someone labels patches; a shape shifted two pixels is another class; a flat
+    patch is stretched to full contrast by her frame (reference column); the plain
+    control is a k-means codebook of the same size and on a closed set she should only
+    tie it. Proposed first trial: Fashion-MNIST, 7×7 patches. NOT SIGNED; the image
+    draft in `docs/design/router_drafts/image_s078.md` does not yet say this.
 - **Then: is section 1 right?** If yes, Chloe proposes one read-only check before any
   draft: on the four day-70 bodies (`call_s{0..3}_court`, only read), tag her 70 kicker
   days as above, form the two tag signatures at the root, and read (a) the gap against
