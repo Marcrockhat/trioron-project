@@ -261,3 +261,57 @@ name. Least squares simply gives the other 14 columns no weight. That is the dif
 and it is her form (every column votes), not a lack of teaching time alone. Not tried,
 and not tuned after the fact: a row of only the 7 columns that matter (it would say the
 loop works when the row is chosen for her, which is the harness doing the reasoning).
+
+## 11. The image trial, run and read (s079; toy leaves; G1 passed, G2 and G3 NOT passed)
+Rocky to the draft's six open decisions (`router_drafts/image_s078.md` section 6): "Yes to
+all, go ahead." `experiments/progenitor/router_image.py`, Fashion-MNIST, four seeds,
+11,400 s (the draft guessed under one hour; her life alone is 14–18 minutes per leaf, and
+there are two leaves per seed). Log `outputs/router_image_s079.log`.
+
+**Part A, test accuracy (10,000 images), seeds 0–3 and mean:**
+
+| arm | 0 | 1 | 2 | 3 | mean |
+|---|---|---|---|---|---|
+| 1 hers, class only | .798 | .801 | .803 | .808 | .803 |
+| 2 hers, class + top-two | .802 | .812 | .810 | .807 | .808 |
+| 3 k-means, index | .799 | .792 | .807 | .806 | .801 |
+| 4 k-means, two nearest blended | .822 | .810 | .822 | .820 | .819 |
+| 5 random patches as codebook | .792 | .788 | .800 | .794 | .794 |
+| 6 pixels, learned 7x7 layer | .820 | .800 | .815 | .821 | .814 |
+| 7 hers, bag of tokens | .718 | .716 | .720 | .718 | .718 |
+
+- **G1 PASS:** her tokens are level with k-means' on every seed (−.004 to +.009).
+- **G2 NOT PASSED:** the top-two reading adds +.004, +.011, +.007, −.002; seed 3 is under.
+  The same help given to k-means (arm 4) adds +.014 to +.023 on every seed.
+- She ran to the ceiling of 256 classes within the first quarter of her life on every seed
+  and stayed there. Division did not stop by itself on real patches.
+- Test patches by state: RESOLVED .35, FRUSTRATED .65, EMPTY .00 (with ink: .27–.29 / .71–.73).
+- Token changes when the image moves one pixel: hers .53, k-means .55. Half of all tokens
+  change either way; the still-eye caution of s051 holds for both.
+- Random patches as a codebook lose only .01; the grid matters (bag −.085).
+- Arm 6 was guessed at .88–.90 and read .80–.82: this small net at 15 epochs is the
+  ceiling here, and her tokens sit .01 under it, not 7–10 pp as the s052 record priced.
+
+**Part B (bag and trouser withheld, then 1,000 images of all ten):**
+- **No class was born** on any seed: she was at the ceiling before the new garments came.
+  The open part was therefore not tested as meant. The smoke had shown this; it was run as
+  signed.
+- Old tokens held: hers .78, .73, .74, .79; k-means refitted .67, .68, .70, .72 (hers
+  above on every seed). But with no class born, a quarter of her old tokens changed from
+  living 1,000 more images alone: her signatures move.
+- Inked patches of the new garments: FRUSTRATED .73–.76 before, .72–.74 after; the old
+  garments read the same (.70–.73). Her reading does not mark the unknown garments.
+- Decider, new two garments, after new rows + last layer on 500 labelled images: hers
+  .60, .71, .63, .49; k-means kept (last layer only) .76, .63, .70, .55. Hers above on
+  one seed of four. Old eight: hers .70–.74, k-means kept .71–.74. k-means refitted with
+  the decider trained in full: .76–.78 / .93–.96.
+- **G3 NOT PASSED** (first half holds on every seed, second half on one).
+
+**Chloe's reading.** As a tokenizer of patches she is a codebook as good as k-means and no
+better; the draft had said a class of hers is one centre per pixel, as k-means' is. The
+top-two reading helps a little and less than the same blend helps k-means: on real patches
+two thirds of her moments read FRUSTRATED, so her blend weight sits near one half for most
+patches and carries little; k-means' distance ratio is a finer number. What she was to add,
+growing without a refit, could not show at this ceiling. Not tried, and not tuned after the
+fact: a higher or no ceiling (then part B could be read, but she may divide without end on
+patches); a stop to her division on patches is not designed.

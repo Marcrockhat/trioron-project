@@ -1,6 +1,6 @@
 # Trioron Handoff
 
-**Session date:** 2026-12-04
+**Session date:** 2026-12-04 to 2026-12-06
 **Session number:** 079
 **Session title:** The router experiment split from Vee (Rocky: a new experiment); image draft rewritten to his patch scanner; the top-two reading built and checked on toy leaves: it works as a graded number, its state only on wide rows; the reference column mends the wrap and breaks EMPTY
 
@@ -10,7 +10,7 @@ frustration, 3. Okay. 4. This is a new experiment have nothing to do with Vee or
 On that the frame was moved out of the Vee plan into `docs/design/phasecyte_router.md`,
 the top-two reading was built (`trioron/pcll/reading.py`, spec §9.15 row, test) and the
 synthetic check was run on four seeds. Two rows did not pass as written and are brought
-to him as they are (section "The check" below). **No organism, copy or incubator code was
+to him as they are (section "The check" below). Then the logic trial and the image trial were signed and run on four seeds each: the logic gate did not pass; of the image gates G1 passed, G2 and G3 did not (sections below). **No organism, copy or incubator code was
 touched. Full suite: 180 pass, the same four v2 tests fail as before.**
 
 ## READ THIS FIRST (s080)
@@ -44,7 +44,7 @@ touched. Full suite: 180 pass, the same four v2 tests fail as before.**
 - **Image draft rewritten** (`docs/design/router_drafts/image_s078.md`): one leaf scans
   Fashion-MNIST in 7x7 patches at step 3 with no labels and gives each patch her class
   plus the top-two reading; a conv net of about 7 K numbers decides on the 8x8 grid;
-  part B brings two withheld garment classes in late. Its own 8 decisions are not yet asked.
+  part B brings two withheld garment classes in late. Signed and run (section below).
 - **The frame** is `docs/design/phasecyte_router.md` (first appended to the Vee plan as
   §34, moved out on his answer 4; the Vee plan ends at §32.11 again).
 - **Built:** `trioron/pcll/reading.py` (`read_moments`, `read_phasors`: top class, second,
@@ -211,10 +211,25 @@ the dense code is the cause. Proposed, not drafted: a toy-leaf comparison of the
 sentences fed as the 64 dense numbers against a feed whose columns each mean one thing
 (rule 24: a new language sense means a new organism, his decision).
 
+## The image trial (design file §11; log `outputs/router_image_s079.log`): G1 passed, G2 and G3 NOT passed
+Rocky to the image draft's six open decisions: "Yes to all, go ahead."
+`experiments/progenitor/router_image.py`, Fashion-MNIST, four seeds, 11,400 s (3.2 hours).
+- Part A, mean test accuracy: hers class only .803; hers + top-two .808; k-means .801;
+  k-means blended .819; random patches .794; pixels with a learned layer .814; bag .718.
+- G1 PASS (level with k-means every seed). G2 NOT PASSED (top-two +.004, +.011, +.007,
+  −.002; the same blend gives k-means +.014 to +.023).
+- She ran to the 256 ceiling in the first quarter of her life on every seed. In part B no
+  class was born when bag and trouser arrived; the open part was not tested as meant.
+- Part B: old tokens held hers .73–.79 against refitted k-means .67–.72; new two garments
+  hers .49–.71 against k-means kept .55–.76 (hers above on one seed). G3 NOT PASSED.
+- Her reading on patches: FRUSTRATED about .65–.73 everywhere, the same on unknown garments.
+- Chloe's reading: as a patch tokenizer she equals k-means and no more; the ceiling hid
+  the only thing she could add. Nothing tuned after the fact.
+
 ## Decisions waiting on Rocky
 - (A) and (B) of design file §7 are SETTLED: spread band built; the reference column stays, no EMPTY.
-- The logic draft's own 7 decisions, then the image draft's 8 (its section 6), then the
-  language draft's 7: each asked when its turn comes, gates fixed before it runs.
+- The logic and image drafts are signed and run. The language draft's 7 decisions are
+  asked when its turn comes, gates fixed before it runs.
 - Settled and carried: the top-two reading is a readout (built); `unknown` is taught only;
   the scanner is a phasecyte leaf, classes hers, output class plus top-two; jitter; her
   own frustration says failed; order logic, image, language.
@@ -247,8 +262,10 @@ sentences fed as the 64 dense numbers against a feed whose columns each mean one
    earn a place; from s074: the blurred ear's first division failing in a third of raisings.
 
 ## NEXT (s080)
-1. The logic trial is run and did not pass (above). Rocky decides what follows: the image
-   trial as drafted (its 8 decisions first), or something for the logic row first.
+1. Logic and image trials are run; neither passed its gates (above). Rocky decides what
+   follows: the image part B again with a higher or no ceiling (his word first; she may
+   divide without end on patches), the language trial as drafted (its 7 decisions first),
+   or a stop. Nothing is built before his answer.
 3. Vee / Xofie, only if he turns back to them: the check of section 1 as in the s078
    handoff (`88d43d5`, NEXT item 2); s077 reads: `AIM=1
    VEE_HOME=outputs/incubator/copies/call_s0_resp3_canon python3

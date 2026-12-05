@@ -1,0 +1,46 @@
+# images by patch scan: Fashion-MNIST, her stream 3000 images, decider 20000, test 10000, cap 256, epochs 15, seeds 0..3
+A | seed 0 | 1 hers class 0.7984 | 2 hers class+top-two 0.8024 | 3 k-means 0.7994 | 4 k-means blended 0.8220 | 5 random patches 0.7923 | 6 pixels, learned layer 0.8202 | 7 hers, bag 0.7183
+    her classes 256 (at quarter marks [256, 256, 256, 256]; same count for the last 153 sittings; AT THE CAP); test patches: all resolved 0.35 frustrated 0.65 empty 0.00; with ink resolved 0.27 frustrated 0.73 empty 0.00
+    token changes when the image moves 1 pixel: hers 0.532, k-means 0.551; her life 1033 s, reading 76 s
+B | seed 0 | her classes before 256, born after the new garments 0, live 256; 256 (at quarter marks [256, 256, 256, 256]; same count for the last 227 sittings; AT THE CAP)
+    inked patches of the NEW garments: before resolved 0.25 frustrated 0.75 empty 0.00; after resolved 0.27 frustrated 0.73 empty 0.00
+    inked patches of the old garments: before resolved 0.27 frustrated 0.73 empty 0.00; after resolved 0.28 frustrated 0.72 empty 0.00
+    old tokens held: hers 0.776; k-means refitted 0.670 (kept: 1 by construction)
+    decider, old eight / new two: hers before growth 0.7667 / -; grown, nothing trained 0.7654 / -; new rows + last layer on 500 images 0.7218 / 0.5955
+    k-means kept: before 0.7650 / -; last layer on 500 images 0.7355 / 0.7570; k-means refitted, decider trained in full 0.7676 / 0.9470
+# seed 0 done at 3296 s
+A | seed 1 | 1 hers class 0.8014 | 2 hers class+top-two 0.8122 | 3 k-means 0.7921 | 4 k-means blended 0.8103 | 5 random patches 0.7880 | 6 pixels, learned layer 0.7998 | 7 hers, bag 0.7158
+    her classes 256 (at quarter marks [256, 256, 256, 256]; same count for the last 156 sittings; AT THE CAP); test patches: all resolved 0.35 frustrated 0.65 empty 0.00; with ink resolved 0.28 frustrated 0.72 empty 0.00
+    token changes when the image moves 1 pixel: hers 0.537, k-means 0.552; her life 1059 s, reading 70 s
+B | seed 1 | her classes before 256, born after the new garments 0, live 256; 256 (at quarter marks [256, 256, 256, 256]; same count for the last 226 sittings; AT THE CAP)
+    inked patches of the NEW garments: before resolved 0.24 frustrated 0.76 empty 0.00; after resolved 0.26 frustrated 0.74 empty 0.00
+    inked patches of the old garments: before resolved 0.27 frustrated 0.73 empty 0.00; after resolved 0.27 frustrated 0.73 empty 0.00
+    old tokens held: hers 0.733; k-means refitted 0.681 (kept: 1 by construction)
+    decider, old eight / new two: hers before growth 0.7776 / -; grown, nothing trained 0.7669 / -; new rows + last layer on 500 images 0.7312 / 0.7100
+    k-means kept: before 0.7796 / -; last layer on 500 images 0.7321 / 0.6340; k-means refitted, decider trained in full 0.7619 / 0.9335
+# seed 1 done at 6162 s
+A | seed 2 | 1 hers class 0.8025 | 2 hers class+top-two 0.8097 | 3 k-means 0.8071 | 4 k-means blended 0.8224 | 5 random patches 0.8004 | 6 pixels, learned layer 0.8152 | 7 hers, bag 0.7195
+    her classes 256 (at quarter marks [256, 256, 256, 256]; same count for the last 151 sittings; AT THE CAP); test patches: all resolved 0.35 frustrated 0.65 empty 0.00; with ink resolved 0.27 frustrated 0.73 empty 0.00
+    token changes when the image moves 1 pixel: hers 0.536, k-means 0.555; her life 855 s, reading 66 s
+B | seed 2 | her classes before 256, born after the new garments 0, live 256; 256 (at quarter marks [256, 256, 256, 256]; same count for the last 221 sittings; AT THE CAP)
+    inked patches of the NEW garments: before resolved 0.27 frustrated 0.73 empty 0.00; after resolved 0.28 frustrated 0.72 empty 0.00
+    inked patches of the old garments: before resolved 0.30 frustrated 0.70 empty 0.00; after resolved 0.29 frustrated 0.71 empty 0.00
+    old tokens held: hers 0.744; k-means refitted 0.696 (kept: 1 by construction)
+    decider, old eight / new two: hers before growth 0.7674 / -; grown, nothing trained 0.7566 / -; new rows + last layer on 500 images 0.7023 / 0.6325
+    k-means kept: before 0.7769 / -; last layer on 500 images 0.7144 / 0.7045; k-means refitted, decider trained in full 0.7837 / 0.9415
+# seed 2 done at 8765 s
+A | seed 3 | 1 hers class 0.8084 | 2 hers class+top-two 0.8065 | 3 k-means 0.8060 | 4 k-means blended 0.8204 | 5 random patches 0.7939 | 6 pixels, learned layer 0.8210 | 7 hers, bag 0.7175
+    her classes 256 (at quarter marks [256, 256, 256, 256]; same count for the last 160 sittings; AT THE CAP); test patches: all resolved 0.36 frustrated 0.64 empty 0.00; with ink resolved 0.29 frustrated 0.71 empty 0.00
+    token changes when the image moves 1 pixel: hers 0.535, k-means 0.552; her life 866 s, reading 72 s
+B | seed 3 | her classes before 256, born after the new garments 0, live 256; 256 (at quarter marks [256, 256, 256, 256]; same count for the last 219 sittings; AT THE CAP)
+    inked patches of the NEW garments: before resolved 0.26 frustrated 0.74 empty 0.00; after resolved 0.28 frustrated 0.72 empty 0.00
+    inked patches of the old garments: before resolved 0.28 frustrated 0.72 empty 0.00; after resolved 0.30 frustrated 0.70 empty 0.00
+    old tokens held: hers 0.790; k-means refitted 0.722 (kept: 1 by construction)
+    decider, old eight / new two: hers before growth 0.7834 / -; grown, nothing trained 0.7655 / -; new rows + last layer on 500 images 0.7355 / 0.4925
+    k-means kept: before 0.7824 / -; last layer on 500 images 0.7396 / 0.5490; k-means refitted, decider trained in full 0.7628 / 0.9570
+# seed 3 done at 11400 s
+# mean over seeds: 1 hers class 0.8027 | 2 hers class+top-two 0.8077 | 3 k-means 0.8011 | 4 k-means blended 0.8188 | 5 random patches 0.7937 | 6 pixels, learned layer 0.8140 | 7 hers, bag 0.7178
+# G1 (arm 1 not more than .02 under arm 3, every seed): PASS
+# G2 (arm 2 above arm 1, every seed): NOT PASSED
+# G3 (old tokens held above refitted k-means AND new two above k-means kept, every seed): NOT PASSED
+# 11400 s
