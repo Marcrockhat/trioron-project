@@ -223,8 +223,13 @@ Rocky to the image draft's six open decisions: "Yes to all, go ahead."
 - Part B: old tokens held hers .73–.79 against refitted k-means .67–.72; new two garments
   hers .49–.71 against k-means kept .55–.76 (hers above on one seed). G3 NOT PASSED.
 - Her reading on patches: FRUSTRATED about .65–.73 everywhere, the same on unknown garments.
-- Chloe's reading: as a patch tokenizer she equals k-means and no more; the ceiling hid
-  the only thing she could add. Nothing tuned after the fact.
+- **Part B again at ceiling 1,024, one seed** (Rocky: "Okay lets try 1. And the whatever
+  the result, go to 2."; log `outputs/router_image_cap1024_s079.log`, 6,935 s): she filled
+  1,024 classes before mid-life, no class born for the new garments; held .769 against
+  .667; new two .629 against k-means kept .640. G3 not passed.
+- Chloe's reading: as a patch tokenizer she equals k-means and no more. She divides on
+  real patches up to any ceiling given and is full before anything new comes, so the open
+  part cannot be read there. Nothing tuned after the fact.
 
 ## Decisions waiting on Rocky
 - (A) and (B) of design file §7 are SETTLED: spread band built; the reference column stays, no EMPTY.
@@ -262,10 +267,17 @@ Rocky to the image draft's six open decisions: "Yes to all, go ahead."
    earn a place; from s074: the blurred ear's first division failing in a third of raisings.
 
 ## NEXT (s080)
-1. Logic and image trials are run; neither passed its gates (above). Rocky decides what
-   follows: the image part B again with a higher or no ceiling (his word first; she may
-   divide without end on patches), the language trial as drafted (its 7 decisions first),
-   or a stop. Nothing is built before his answer.
+1. Logic and image trials are run; neither passed its gates (above). Language is next by
+   his word, but **the language draft is not signed and its design is open**: Rocky thinks
+   Qwen alone is the wrong design for language and logic (it answers simple questions and
+   cannot work a hard one out); text is a lossy carrier and the working medium should be
+   formal, with a translation layer. He raised a syntax parser plus Qwen asked per part,
+   then himself objected that it fails in a multilingual setup. Chloe's last proposal,
+   NOT answered: Qwen extracts a language-free graph (entity, relation, value) by small
+   direct questions, lookups and exact experts fill it, Qwen translates out; first check
+   without any phasecyte: nested questions, Qwen alone against the scaffold. Asked him
+   which languages. No parser is installed (no spaCy / Stanza / NLTK). Nothing is built
+   before his answer.
 3. Vee / Xofie, only if he turns back to them: the check of section 1 as in the s078
    handoff (`88d43d5`, NEXT item 2); s077 reads: `AIM=1
    VEE_HOME=outputs/incubator/copies/call_s0_resp3_canon python3

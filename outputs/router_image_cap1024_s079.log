@@ -1,0 +1,10 @@
+# images by patch scan: Fashion-MNIST, her stream 3000 images, decider 20000, test 10000, cap 1024, epochs 15, seeds 0..0
+B | seed 0 | her classes before 1024, born after the new garments 0, live 1024; 1024 (at quarter marks [754, 1024, 1024, 1024]; same count for the last 110 sittings; AT THE CAP)
+    inked patches of the NEW garments: before resolved 0.24 frustrated 0.76 empty 0.00; after resolved 0.24 frustrated 0.76 empty 0.00
+    inked patches of the old garments: before resolved 0.26 frustrated 0.74 empty 0.00; after resolved 0.25 frustrated 0.75 empty 0.00
+    old tokens held: hers 0.769; k-means refitted 0.667 (kept: 1 by construction)
+    decider, old eight / new two: hers before growth 0.7644 / -; grown, nothing trained 0.7549 / -; new rows + last layer on 500 images 0.7329 / 0.6290
+    k-means kept: before 0.7781 / -; last layer on 500 images 0.7404 / 0.6395; k-means refitted, decider trained in full 0.7699 / 0.9485
+# seed 0 done at 6935 s
+# G3 (old tokens held above refitted k-means AND new two above k-means kept, every seed): NOT PASSED
+# 6935 s

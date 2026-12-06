@@ -315,3 +315,12 @@ patches and carries little; k-means' distance ratio is a finer number. What she 
 growing without a refit, could not show at this ceiling. Not tried, and not tuned after the
 fact: a higher or no ceiling (then part B could be read, but she may divide without end on
 patches); a stop to her division on patches is not designed.
+
+**Part B again at a ceiling of 1,024, one seed (Rocky: "Okay lets try 1."; log
+`outputs/router_image_cap1024_s079.log`, 6,935 s).** She reached 1,024 classes before the
+middle of her life (754 at the first quarter) and stayed there; again no class was born
+when bag and trouser came. Old tokens held .769 (refitted k-means .667); new two garments
+.629 against k-means kept .640; old eight .733 against .740. G3 not passed. So the
+ceiling was not what hid her growth: on real patches she divides until whatever ceiling
+she is given, and is full before anything new arrives. The open part cannot be read on
+patches until her division stops by itself there; that is not designed.
